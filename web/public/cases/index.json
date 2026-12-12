@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "ganga-expressway-hardoi",
+    "area": "roads",
+    "claimId": "ganga-expressway",
+    "dossierId": "audit-539b866fdd8b",
+    "claim": {
+      "id": "ganga-expressway",
+      "type": "road",
+      "text": "CM Yogi Adityanath, October 2025 review: the 594 km Ganga Expressway from Meerut to Prayagraj is to be completed by December 2025",
+      "place": "Hardoi district, Uttar Pradesh",
+      "quantity": null,
+      "completion_date": "2025-12-31",
+      "sources": [
+        {
+          "title": "Swarajya, 30 Oct 2025: December 2025 deadline set for the Ganga Expressway",
+          "url": "https://swarajyamag.com/news-brief/yogi-adityanath-sets-december-2025-deadline-for-completion-of-ganga-expressway-construction"
+        },
+        {
+          "title": "News On AIR, 29 Apr 2026: PM inaugurates 594-km Ganga Expressway",
+          "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bellandur",
+    "area": "water",
+    "claimId": "bellandur-water-comparison",
+    "dossierId": "audit-826bd1231554",
+    "claim": {
+      "id": "bellandur-water-comparison",
+      "type": "lake_restoration",
+      "text": "Assess changes in surface water around Bellandur Lake, Bengaluru, using available satellite imagery.",
+      "place": "Bellandur Lake, Bengaluru",
+      "quantity": null,
+      "completion_date": null,
+      "sources": [
+        {
+          "title": "Bellandur and Varthur Lakes Rejuvenation Blueprint",
+          "url": "https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ETR/ETR116/content.html"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "c103-drain",
+    "area": "water",
+    "claimId": "c103-drain-profile",
+    "dossierId": "audit-3f2c14d6b579",
+    "claim": {
+      "id": "c103-drain-profile",
+      "type": "drain",
+      "text": "Assess the terrain profile along the mapped C103 drain near Bellandur, Bengaluru.",
+      "place": "C103 drain near Bellandur, Bengaluru",
+      "quantity": null,
+      "completion_date": null,
+      "sources": [
+        {
+          "title": "OpenStreetMap C103 drain",
+          "url": "https://www.openstreetmap.org/way/133882608"
+        }
+      ]
+    }
+  }
+]

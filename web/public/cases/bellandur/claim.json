@@ -1,0 +1,9 @@
+{
+  "id": "bellandur-water-comparison",
+  "type": "lake_restoration",
+  "text": "Assess changes in surface water around Bellandur Lake, Bengaluru, using available satellite imagery.",
+  "place": "Bellandur Lake, Bengaluru",
+  "quantity": null,
+  "completion_date": null,
+  "sources": [{"title": "Bellandur and Varthur Lakes Rejuvenation Blueprint", "url": "https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ETR/ETR116/content.html"}]
+}

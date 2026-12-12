@@ -1,5 +1,11 @@
 // The browser talks to the audit service through this origin, so no CORS setup is needed.
-const api = process.env.GEOAUDIT_API ?? "http://127.0.0.1:8000";
+const api = (
+  process.env.NEXT_PUBLIC_GEOAUDIT_API ||
+  process.env.GEOAUDIT_API ||
+  (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "")
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 export default {
   // compression would buffer the server-sent audit stream
@@ -12,6 +18,6 @@ export default {
     agentUpgrade: false,
   },
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${api}/:path*` }];
+    return api ? [{ source: "/api/:path*", destination: `${api}/:path*` }] : [];
   },
 };

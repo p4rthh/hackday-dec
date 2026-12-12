@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 
 import Check from "@/components/Check";
-import { claim, TOOL_LABELS, toolCalls } from "@/lib/case";
+import { hasLiveApi } from "@/lib/api";
+import { TOOL_LABELS, toolCalls } from "@/lib/case";
+import { CACHED_CASES, findStaticCase, type CaseUiId } from "@/lib/cases";
 
 import { drainSite, lakeSite, roadSite, siteOf, type Site } from "./imagery";
 import MapPane from "./MapPane";
@@ -11,21 +13,15 @@ import { useAudit } from "./useAudit";
 import VerdictPanel from "./VerdictPanel";
 import WaterSlot from "./WaterSlot";
 
-const CASES = [
-  { id: "road", title: "Ganga Expressway, Hardoi", note: "Road, recorded audit" },
-  { id: "lake", title: "Bellandur Lake, Bengaluru", note: "Lake, water seen on two dates" },
-  { id: "drain", title: "C103 drain, Bengaluru", note: "Drain, ground profile" },
-] as const;
-
-type CaseId = (typeof CASES)[number]["id"];
-const SITES: Record<CaseId, Site> = { road: roadSite, lake: lakeSite, drain: drainSite };
+const SITES: Record<CaseUiId, Site> = { road: roadSite, lake: lakeSite, drain: drainSite };
+const DEFAULT_CASE = CACHED_CASES[0];
 /** width of the floating panel plus its margin, which the map has to fit around */
 const PANEL = 396;
 
 export default function AuditDesk() {
   const { audit, run, reset } = useAudit();
-  const [picked, setPicked] = useState<CaseId | null>("road");
-  const [text, setText] = useState(claim.text);
+  const [picked, setPicked] = useState<CaseUiId | null>(DEFAULT_CASE?.uiId ?? "road");
+  const [text, setText] = useState(DEFAULT_CASE?.claimText ?? "");
   const [site, setSite] = useState<Site>(roadSite);
 
   useEffect(() => {
@@ -38,12 +34,15 @@ export default function AuditDesk() {
   const calls = toolCalls(audit.events);
   const running = audit.status === "running";
   // measured layers stay hidden while the audit is still measuring them
-  const measured = !running || calls.some((c) => c.tool === "road_corridor" && c.done);
+  const measured =
+    !running ||
+    calls.some((c) => (c.tool === "road_corridor" || c.tool === "lake_audit" || c.tool === "flow_check") && c.done);
 
-  const pick = (id: CaseId) => {
+  const pick = (id: CaseUiId) => {
+    const selected = CACHED_CASES.find((c) => c.uiId === id);
     reset();
     setPicked(id);
-    setText(id === "road" ? claim.text : "");
+    setText(selected?.claimText ?? "");
     setSite(SITES[id]);
   };
 
@@ -54,7 +53,8 @@ export default function AuditDesk() {
           className="rail-part"
           onSubmit={(event) => {
             event.preventDefault();
-            run(text.trim() === claim.text ? { case: claim.id } : { text: text.trim() });
+            const matched = findStaticCase({ text: text.trim() });
+            run(matched ? { case: matched.slug } : { text: text.trim() });
           }}
         >
           <h1>Check a claim</h1>
@@ -67,8 +67,9 @@ export default function AuditDesk() {
             value={text}
             placeholder="Paste a news line, a tender notice or a post about a road, lake, dam or drain."
             onChange={(event) => {
-              setText(event.target.value);
-              setPicked(event.target.value === claim.text ? "road" : null);
+              const value = event.target.value;
+              setText(value);
+              setPicked(findStaticCase({ text: value })?.uiId ?? null);
             }}
           />
           <button className="button" disabled={!text.trim() || running}>
@@ -79,8 +80,8 @@ export default function AuditDesk() {
         <section className="rail-part">
           <h2>Cached cases</h2>
           <div className="cases">
-            {CASES.map((c) => (
-              <button key={c.id} type="button" aria-pressed={picked === c.id} onClick={() => pick(c.id)}>
+            {CACHED_CASES.map((c) => (
+              <button key={c.uiId} type="button" aria-pressed={picked === c.uiId} onClick={() => pick(c.uiId)}>
                 <span>{c.title}</span>
                 <small>{c.note}</small>
               </button>
@@ -88,14 +89,18 @@ export default function AuditDesk() {
           </div>
         </section>
 
-        {picked === "lake" || picked === "drain" ? (
+        {(picked === "lake" || picked === "drain") && audit.status === "idle" ? (
           <WaterSlot key={picked} kind={picked} />
         ) : (
           <section className="rail-part">
             <h2>Audit log</h2>
             {audit.status === "idle" && <p className="muted">Run the audit to watch each tool call as it happens.</p>}
             {audit.source === "replay" && (
-              <p className="muted">The audit service is not running. Replaying the recorded audit of this case.</p>
+              <p className="muted">
+                {hasLiveApi
+                  ? "The audit service is not running. Replaying the recorded audit of this case."
+                  : "Demo mode: replaying the recorded audit of this case from static data."}
+              </p>
             )}
             {calls.length > 0 && (
               <ol className="log">
@@ -106,7 +111,7 @@ export default function AuditDesk() {
                     </span>
                     <span className="log-tool">{call.tool}</span>
                     <span className="log-time">{call.done ? "" : "running"}</span>
-                    <span className="log-summary">{call.summary || TOOL_LABELS[call.tool]}</span>
+                    <span className="log-summary">{call.summary || TOOL_LABELS[call.tool] || call.tool}</span>
                   </li>
                 ))}
               </ol>

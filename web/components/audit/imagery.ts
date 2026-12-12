@@ -1,7 +1,9 @@
 // What the map draws for a site: georeferenced before/after imagery and measured layers.
 import segments from "@/data/ganga/segments.json";
 import drainLine from "@/data/water/c103-line.json";
+import { apiUrl, hasLiveApi } from "@/lib/api";
 import { claim, result } from "@/lib/case";
+import { staticCaseForDossier } from "@/lib/cases";
 import type { Dossier } from "@/lib/contract";
 import { lake } from "@/lib/water";
 
@@ -73,15 +75,20 @@ export const drainSite: Site = {
 
 /** The site of a finished audit. Files of a live audit are read from the service. */
 export async function siteOf(dossier: Dossier): Promise<Site> {
+  const cached = staticCaseForDossier(dossier);
+  if (cached?.uiId === "road") return roadSite;
+  if (cached?.uiId === "lake") return lakeSite;
+  if (cached?.uiId === "drain") return drainSite;
+
   const before = dossier.change?.before;
   if (before?.image_url?.includes("/cases/ganga-expressway-hardoi/")) return roadSite;
   const area: Feature = { type: "Feature", properties: { kind: "area" }, geometry: dossier.aoi.geometry as GeoJSON.Geometry };
   const site: Site = { key: dossier.id, bounds: dossier.aoi.bbox, imagery: null, features: [area] };
   const folder = before?.image_url?.match(/^(\/(?:roads|water)\/files\/\w+\/[\w-]+)\//)?.[1];
-  if (!folder || !dossier.change) return site;
+  if (!hasLiveApi || !folder || !dossier.change) return site;
   try {
     const read = async (name: string) => {
-      const response = await fetch(`/api${folder}/${name}`);
+      const response = await fetch(apiUrl(`${folder}/${name}`));
       if (!response.ok) throw new Error(name);
       return response.json();
     };
@@ -90,8 +97,8 @@ export async function siteOf(dossier: Dossier): Promise<Site> {
     return {
       ...site,
       imagery: {
-        before: `/api${before!.image_url}`,
-        after: `/api${dossier.change.after.image_url}`,
+        before: apiUrl(before!.image_url!),
+        after: apiUrl(dossier.change.after.image_url!),
         beforeDate: before!.date,
         afterDate: dossier.change.after.date,
         corners: detail.detail.image_corners,

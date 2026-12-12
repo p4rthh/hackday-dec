@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "copy:maplibre": "node scripts/copy-maplibre.mjs",
-    "predev": "npm run copy:maplibre",
+    "copy:cases": "node scripts/copy-cases.mjs",
+    "predev": "npm run copy:maplibre && npm run copy:cases",
     "dev": "next dev",
-    "prebuild": "npm run copy:maplibre",
+    "prebuild": "npm run copy:maplibre && npm run copy:cases",
     "build": "next build",
     "start": "next start"
   },
