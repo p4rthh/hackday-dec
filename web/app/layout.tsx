@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
 
 import Logo from "@/components/Logo";
+import WarmService from "@/components/WarmService";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </header>
         {children}
+        <WarmService />
       </body>
     </html>
   );

@@ -3,7 +3,7 @@
 // One scan at a time: streamed from the hunter service, or an example when it is not there.
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { apiUrl, hasLiveApi } from "@/lib/api";
+import { apiUrl, checkService, hasLiveApi } from "@/lib/api";
 import type { AuditEvent } from "@/lib/contract";
 import { EXAMPLE, readScan, type Watchlist } from "@/lib/hunter";
 
@@ -37,13 +37,16 @@ export function useHunt() {
   }, []);
 
   const run = useCallback(
-    async (region: string) => {
+    async (region: string, live = false) => {
       cancel.current();
-      // the static deployment has no service to ask
-      if (!hasLiveApi) return example(region);
+      // the recorded district replays at once; the static deployment has no service to ask
+      if (!hasLiveApi || (!live && region.toLowerCase() === EXAMPLE.region.toLowerCase())) return example(region);
       const abort = new AbortController();
       cancel.current = () => abort.abort();
       setHunt({ ...IDLE, status: "running", source: "service", region });
+      const { up } = await checkService();
+      if (abort.signal.aborted) return;
+      if (!up) return example(region);
       const fail = (error: string) => setHunt((h) => ({ ...h, status: "failed", error }));
       try {
         const response = await fetch(apiUrl("/hunter/scan"), {

@@ -7,7 +7,7 @@ import { useState } from "react";
 import Check from "@/components/Check";
 import Profile from "@/components/Profile";
 import drainLine from "@/data/water/c103-line.json";
-import { apiUrl, hasLiveApi } from "@/lib/api";
+import { apiUrl, checkService } from "@/lib/api";
 import { formatDate } from "@/lib/case";
 import { drain, lake, lakeFigures, type DrainResult, type LakeResult } from "@/lib/water";
 
@@ -18,11 +18,11 @@ function useRun<T>(initial: T, path: string, body: () => unknown) {
   const [result, setResult] = useState(initial);
   const [state, setState] = useState<Run>("cached");
   const run = async () => {
-    if (!hasLiveApi) {
+    setState("running");
+    if (!(await checkService()).up) {
       setState("failed");
       return;
     }
-    setState("running");
     try {
       const response = await fetch(apiUrl(path), {
         method: "POST",

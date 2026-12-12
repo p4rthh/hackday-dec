@@ -11,7 +11,9 @@ import type { Hunt } from "./useHunt";
 
 interface Props {
   hunt: Hunt;
-  run: (region: string) => void;
+  run: (region: string, live?: boolean) => void;
+  /** the service can search for real */
+  live: boolean;
   example: (region: string) => void;
   open: (item: WatchItem) => void;
 }
@@ -29,7 +31,7 @@ function useRecorded(): string[] {
   return regions;
 }
 
-export default function HuntPanel({ hunt, run, example, open }: Props) {
+export default function HuntPanel({ hunt, run, example, open, live }: Props) {
   const [region, setRegion] = useState(hunt.region);
   const recorded = useRecorded();
   const steps = huntSteps(hunt.events);
@@ -67,6 +69,16 @@ export default function HuntPanel({ hunt, run, example, open }: Props) {
         <button className="button" disabled={!region.trim() || running}>
           {running ? "Hunting" : "Hunt for claims"}
         </button>
+        {live && (
+          <button
+            type="button"
+            className="button button-line"
+            disabled={!region.trim() || running}
+            onClick={() => run(region.trim(), true)}
+          >
+            Run live with Gemini
+          </button>
+        )}
         {hunt.status === "idle" && (
           <p className="muted">
             The hunter reads local news, throws out what cannot be checked and queues the rest for audit.

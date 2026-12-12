@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import Check from "@/components/Check";
-import { apiUrl, hasLiveApi } from "@/lib/api";
+import { apiUrl } from "@/lib/api";
 import { TOOL_LABELS, toolCalls } from "@/lib/case";
 import { CACHED_CASES, findStaticCase, type CaseUiId } from "@/lib/cases";
 import type { WatchItem } from "@/lib/hunter";
@@ -13,6 +13,7 @@ import { drainSite, lakeSite, roadSite, siteOf, type Site } from "./imagery";
 import MapPane from "./MapPane";
 import { useAudit } from "./useAudit";
 import { useHunt } from "./useHunt";
+import { useService } from "./useService";
 import VerdictPanel from "./VerdictPanel";
 import WaterSlot from "./WaterSlot";
 
@@ -28,6 +29,7 @@ export default function AuditDesk() {
   const [site, setSite] = useState<Site>(roadSite);
   const [tab, setTab] = useState<"check" | "hunt">("check");
   const { hunt, run: scan, example } = useHunt();
+  const service = useService();
 
   // the story links straight to the hunt
   useEffect(() => {
@@ -85,7 +87,7 @@ export default function AuditDesk() {
         </div>
 
         {tab === "hunt" ? (
-          <HuntPanel hunt={hunt} run={scan} example={example} open={open} />
+          <HuntPanel hunt={hunt} run={scan} example={example} open={open} live={service.live} />
         ) : (
           <>
             <form
@@ -114,6 +116,19 @@ export default function AuditDesk() {
               <button className="button" disabled={!text.trim() || running}>
                 {running ? "Auditing" : "Run audit"}
               </button>
+              {service.live && (
+                <button
+                  type="button"
+                  className="button button-line"
+                  disabled={!text.trim() || running}
+                  onClick={() => {
+                    const matched = findStaticCase({ text: text.trim() });
+                    run(matched ? { case: matched.slug } : { text: text.trim() }, { live: true });
+                  }}
+                >
+                  Run live with Gemini
+                </button>
+              )}
                 </form>
 
             <section className="rail-part">
@@ -136,9 +151,7 @@ export default function AuditDesk() {
                 {audit.status === "idle" && <p className="muted">Run the audit to watch each tool call as it happens.</p>}
                 {audit.source === "replay" && (
                   <p className="muted">
-                    {hasLiveApi
-                      ? "The audit service is not running. Replaying the recorded audit of this case."
-                      : "Demo mode: replaying the recorded audit of this case from static data."}
+                    {audit.note ?? "Replaying the recorded audit of this case."}
                   </p>
                 )}
                 {calls.length > 0 && (
