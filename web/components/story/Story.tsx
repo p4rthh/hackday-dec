@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { preload } from "react-dom";
 
 import Check from "@/components/Check";
 import HuntFeed from "@/components/HuntFeed";
 import Profile from "@/components/Profile";
+import { BUNDLE } from "@/lib/basemap";
 import { drain, lake, lakeFigures } from "@/lib/water";
 import { claim, dossier, downloadText, formatDate, gate, metric, result } from "@/lib/case";
 import { EXAMPLE, EXAMPLE_NOTE, watchRows } from "@/lib/hunter";
@@ -18,6 +20,7 @@ import {
   BEATS,
   beatIndex,
   emit,
+  onStory,
   progressOf,
   range,
   shownIndex,
@@ -98,15 +101,23 @@ function ClaimCard() {
 }
 
 function Scrubber() {
-  const value = useStory(() => Math.round(wipePosition() * 1000), 0);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(
+    () =>
+      onStory(() => {
+        input.current!.value = `${Math.round(wipePosition() * 1000)}`;
+      }),
+    [],
+  );
   return (
     <div className="scrubber">
       <span className="num">{formatDate(result.change.before.date)}</span>
       <input
+        ref={input}
         type="range"
         min={0}
         max={1000}
-        value={value}
+        defaultValue={0}
         aria-label="Wipe from the before image to the after image"
         onChange={(event) => {
           story.wipe = Number(event.target.value) / 1000;
@@ -215,6 +226,10 @@ function HuntScan() {
 }
 
 export default function Story() {
+  // asked for with the page itself, ahead of the script that draws the map
+  preload(`${BUNDLE}/style.json`, { as: "fetch", crossOrigin: "anonymous" });
+  preload(`${BUNDLE}/img/ganga-before.jpg`, { as: "image" });
+  preload(`${BUNDLE}/img/ganga-after.jpg`, { as: "image" });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => trackScroll(Array.from(root.current!.querySelectorAll<HTMLElement>("[data-beat-track]"))), []);
 

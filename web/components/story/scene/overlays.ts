@@ -5,7 +5,7 @@ import lake from "@/data/water/bellandur.json";
 import segments from "@/data/ganga/segments.json";
 import centreline from "@/data/ganga/centreline.json";
 import { dossier, result, toolCalls } from "@/lib/case";
-import { PALETTE } from "@/lib/basemap";
+import { BUNDLE, PALETTE } from "@/lib/basemap";
 
 import { auditRows, range, smooth, wipePosition } from "../progress";
 import { DRAIN, SITE } from "./camera";
@@ -17,7 +17,7 @@ type Corners = [[number, number], [number, number], [number, number], [number, n
 const load = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
-    image.onload = () => resolve(image);
+    image.onload = () => image.decode().then(() => resolve(image), () => resolve(image));
     image.onerror = reject;
     image.src = src;
   });
@@ -85,7 +85,8 @@ function addTile(map: MapLibreMap, id: string, image: HTMLImageElement, corners:
       source.pause();
     },
     show(amount: number, set: Setter) {
-      set(id, "raster-opacity", amount);
+      // never quite zero, so the texture is already on the GPU when its beat arrives
+      set(id, "raster-opacity", Math.max(amount, 0.002));
       set(`${id}-edge`, "line-opacity", amount);
       set(`${id}-shadow`, "line-opacity", amount * 0.3);
     },
@@ -116,11 +117,11 @@ function partOf(path: number[][], t: number): number[][] {
 export async function addOverlays(map: MapLibreMap) {
   const [before, after, lakeBefore, lakeAfter, lakeClasses] = await Promise.all(
     [
-      "/data/ganga/before.jpg",
-      "/data/ganga/after.jpg",
-      "/data/bellandur/before.png",
-      "/data/bellandur/after.png",
-      "/data/bellandur/overlay.png",
+      `${BUNDLE}/img/ganga-before.jpg`,
+      `${BUNDLE}/img/ganga-after.jpg`,
+      `${BUNDLE}/img/bellandur-before.png`,
+      `${BUNDLE}/img/bellandur-after.png`,
+      `${BUNDLE}/img/bellandur-overlay.png`,
     ].map(load),
   );
   const road = addTile(map, "road", before, result.detail.image_corners as Corners);

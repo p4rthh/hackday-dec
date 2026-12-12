@@ -35,6 +35,9 @@ const subscribe = (fn: () => void) => {
   return () => void listeners.delete(fn);
 };
 
+/** For parts that write to the DOM themselves instead of re-rendering. */
+export const onStory = subscribe;
+
 export function useStory<T extends string | number | boolean>(select: () => T, initial: T): T {
   return useSyncExternalStore(subscribe, select, () => initial);
 }
@@ -91,9 +94,14 @@ export function trackScroll(sections: HTMLElement[]): () => void {
     });
     update();
   };
+  // scroll events can outpace the screen: do the work once per frame
+  let queued = 0;
   const onScroll = () => {
-    story.wipe = null;
-    update();
+    queued ||= requestAnimationFrame(() => {
+      queued = 0;
+      story.wipe = null;
+      update();
+    });
   };
   measure();
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -101,6 +109,7 @@ export function trackScroll(sections: HTMLElement[]): () => void {
   observer.observe(document.body);
   return () => {
     window.removeEventListener("scroll", onScroll);
+    cancelAnimationFrame(queued);
     observer.disconnect();
   };
 }

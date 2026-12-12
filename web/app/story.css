@@ -56,6 +56,18 @@ body:has(.story) .bar {
     0 0 2px #fff;
 }
 
+.perf-meter {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  z-index: 5;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.6875rem;
+}
+
 .no-scene {
   display: grid;
   place-items: center;

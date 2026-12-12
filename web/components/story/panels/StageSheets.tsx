@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 // The dossier beat: the two documents an audit produces.
+import { BUNDLE } from "@/lib/basemap";
 import { claim, dossier, formatDate, metric, result } from "@/lib/case";
 
 export function DossierSheets({ active }: { active: boolean }) {
@@ -21,7 +22,7 @@ export function DossierSheets({ active }: { active: boolean }) {
         <div className="sheet-pair">
           {(["before", "after"] as const).map((side) => (
             <figure key={side}>
-              <img src={`/data/ganga/${side}.jpg`} alt={`Satellite image ${side} the works`} />
+              <img src={`${BUNDLE}/img/ganga-${side}.jpg`} alt={`Satellite image ${side} the works`} />
               <figcaption className="num">{formatDate(result.change[side].date)}</figcaption>
             </figure>
           ))}

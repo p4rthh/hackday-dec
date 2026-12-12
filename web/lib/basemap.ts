@@ -4,6 +4,9 @@ import { setWorkerUrl, type LayerSpecification, type StyleSpecification } from "
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
+/** Everything the story's map loads, bundled by scripts/bundle-map.mjs and cached for good. */
+export const BUNDLE = "/map/v1";
+
 export const PALETTE = {
   land: "#f3f4f2",
   water: "#a6d4f5",
@@ -67,10 +70,10 @@ const BLANK: StyleSpecification = {
 };
 
 /** `quiet` drops street names, whose placement is the costliest thing to redo while the camera moves. */
-export async function basemap({ globe = false, quiet = false } = {}): Promise<StyleSpecification> {
+export async function basemap({ globe = false, quiet = false, local = false } = {}): Promise<StyleSpecification> {
   let style = BLANK;
   try {
-    const response = await fetch(STYLE, { signal: AbortSignal.timeout(8000) });
+    const response = await fetch(local ? `${BUNDLE}/style.json` : STYLE, { signal: AbortSignal.timeout(8000) });
     const loaded = (await response.json()) as StyleSpecification;
     const layers = loaded.layers
       .filter((layer) => !/boundary|admin|shield|airport/.test(layer.id))
@@ -79,6 +82,18 @@ export async function basemap({ globe = false, quiet = false } = {}): Promise<St
     const labels = layers.findIndex((layer) => layer.type === "symbol");
     layers.splice(labels < 0 ? layers.length : labels, 0, BUILDINGS);
     style = { ...loaded, layers };
+    if (local) {
+      // the map's worker needs absolute addresses
+      const at = `${location.origin}${BUNDLE}`;
+      const openmaptiles = { type: "vector" as const, tiles: [`${at}/tiles/{z}/{x}/{y}.pbf`], maxzoom: 14 };
+      style = {
+        ...style,
+        sources: { openmaptiles },
+        layers: style.layers.filter((layer) => !("source" in layer) || layer.source === "openmaptiles"),
+        glyphs: `${at}/fonts/{fontstack}/{range}.pbf`,
+        sprite: `${at}/sprite/ofm`,
+      };
+    }
   } catch {
     // offline: the audit layers still draw on plain land
   }

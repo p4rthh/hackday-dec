@@ -17,7 +17,22 @@ export default {
     proxyTimeout: 600_000,
     agentUpgrade: false,
   },
+  async headers() {
+    return [
+      // versioned: a changed bundle gets a new folder
+      { source: "/map/v1/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/maplibre/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+    ];
+  },
   async rewrites() {
-    return api ? [{ source: "/api/:path*", destination: `${api}/:path*` }] : [];
+    const ofm = "https://tiles.openfreemap.org";
+    return {
+      afterFiles: api ? [{ source: "/api/:path*", destination: `${api}/:path*` }] : [],
+      // only reached when a file is not in the bundle, such as on an unusual screen size
+      fallback: [
+        { source: "/map/v1/tiles/:path*", destination: `${ofm}/planet/20261122_124456_pt/:path*` },
+        { source: "/map/v1/fonts/:path*", destination: `${ofm}/fonts/:path*` },
+      ],
+    };
   },
 };
