@@ -1,0 +1,3137 @@
+{
+ "id": "audit-f2672955e7de",
+ "generated_at": "2026-12-12T10:59:16.853504Z",
+ "claim": {
+  "id": "claim-3b8637bd7b",
+  "type": "road",
+  "text": "road at Ganga Expressway, Hardoi, completed 2026-04-29",
+  "place": "Ganga Expressway, Hardoi",
+  "quantity": null,
+  "completion_date": "2026-04-29",
+  "sources": [
+   {
+    "title": "Ganga Expressway boosts business for transporters and tour and travel operators",
+    "url": "https://www.prokerala.com/news/articles/a1827751.html"
+   }
+  ]
+ },
+ "aoi": {
+  "id": "aoi-5279deb63f",
+  "claim_id": "claim-3b8637bd7b",
+  "name": "Ganga Expressway, Hardoi",
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     79.8330268,
+     27.3598512
+    ],
+    [
+     79.834502,
+     27.357703499999996
+    ],
+    [
+     79.8357642,
+     27.356050599999996
+    ],
+    [
+     79.8384296,
+     27.353035500000004
+    ],
+    [
+     79.854017,
+     27.3375705
+    ],
+    [
+     79.8575223,
+     27.334218599999996
+    ],
+    [
+     79.8755858,
+     27.3174004
+    ],
+    [
+     79.8784904,
+     27.314546299999996
+    ],
+    [
+     79.8829933,
+     27.3097378
+    ],
+    [
+     79.8962639,
+     27.2948524
+    ],
+    [
+     79.9101832,
+     27.2779614
+    ],
+    [
+     79.91266590000001,
+     27.274530200000004
+    ],
+    [
+     79.9140788,
+     27.2722396
+    ],
+    [
+     79.9155838,
+     27.26940859999999
+    ],
+    [
+     79.92418510000002,
+     27.251148999999995
+    ],
+    [
+     79.9247332,
+     27.250112299999994
+    ],
+    [
+     79.9259428,
+     27.2480842
+    ],
+    [
+     79.9272962,
+     27.246129299999993
+    ],
+    [
+     79.928788,
+     27.244255500000005
+    ],
+    [
+     79.9300179,
+     27.242881499999992
+    ],
+    [
+     79.9313201,
+     27.241560899999996
+    ],
+    [
+     79.9330475,
+     27.239988199999996
+    ],
+    [
+     79.9361972,
+     27.237576899999997
+    ],
+    [
+     79.9475569,
+     27.2301178
+    ],
+    [
+     79.9487571,
+     27.229408399999997
+    ],
+    [
+     79.9520213,
+     27.2276779
+    ],
+    [
+     79.95492260000002,
+     27.226425899999995
+    ],
+    [
+     79.9579278,
+     27.225385899999996
+    ],
+    [
+     79.9613361881067,
+     27.224494672755167
+    ]
+   ]
+  },
+  "bbox": [
+   79.8330268,
+   27.224494672755167,
+   79.9613361881067,
+   27.3598512
+  ],
+  "origin": "osm",
+  "width_m": 10.5
+ },
+ "change": {
+  "aoi_id": "aoi-5279deb63f",
+  "before": {
+   "date": "2022-12-12",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/audits/audit-f2672955e7de/before.png"
+  },
+  "after": {
+   "date": "2026-11-18",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/audits/audit-f2672955e7de/after.png"
+  },
+  "changed_fraction": 0.0,
+  "changed_area_ha": 0.39,
+  "changed_length_km": 0.0,
+  "metrics": [
+   {
+    "name": "claimed_length_km",
+    "value": 19.999,
+    "unit": "km"
+   },
+   {
+    "name": "audited_length_km",
+    "value": 19.999,
+    "unit": "km"
+   },
+   {
+    "name": "changed_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "unchanged_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "inconclusive_length_km",
+    "value": 19.999,
+    "unit": "km"
+   },
+   {
+    "name": "unobserved_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "corridor_half_width_m",
+    "value": 15.0,
+    "unit": "m"
+   },
+   {
+    "name": "corridor_area_ha",
+    "value": 60.0,
+    "unit": "ha"
+   },
+   {
+    "name": "background_changed_fraction",
+    "value": 0.35,
+    "unit": "fraction"
+   },
+   {
+    "name": "background_segment_fraction",
+    "value": 0.439,
+    "unit": "fraction"
+   },
+   {
+    "name": "delta_ndbi",
+    "value": -0.0461,
+    "unit": "index"
+   },
+   {
+    "name": "delta_ndvi",
+    "value": 0.008,
+    "unit": "index"
+   },
+   {
+    "name": "delta_brightness",
+    "value": -0.0585,
+    "unit": "reflectance"
+   },
+   {
+    "name": "mean_gradient_pct",
+    "value": 0.15,
+    "unit": "%"
+   }
+  ],
+  "gaps": [],
+  "water_area_series": [],
+  "overlay_url": "/roads/files/audits/audit-f2672955e7de/overlay.png"
+ },
+ "terrain": {
+  "aoi_id": "aoi-5279deb63f",
+  "dem": "cop-dem-glo-30",
+  "resolution_m": 30.0,
+  "elevation_min_m": 126.2,
+  "elevation_max_m": 133.3,
+  "mean_slope_deg": 0.52,
+  "max_gradient_pct": 2.37,
+  "profile": [
+   {
+    "distance_m": 0.0,
+    "elevation_m": 132.83
+   },
+   {
+    "distance_m": 30.0,
+    "elevation_m": 132.76
+   },
+   {
+    "distance_m": 60.0,
+    "elevation_m": 132.66
+   },
+   {
+    "distance_m": 89.9,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 119.9,
+    "elevation_m": 132.48
+   },
+   {
+    "distance_m": 149.9,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 179.9,
+    "elevation_m": 132.5
+   },
+   {
+    "distance_m": 209.9,
+    "elevation_m": 132.52
+   },
+   {
+    "distance_m": 239.9,
+    "elevation_m": 132.56
+   },
+   {
+    "distance_m": 269.8,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 299.8,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 329.8,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 359.8,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 389.8,
+    "elevation_m": 132.6
+   },
+   {
+    "distance_m": 419.8,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 449.7,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 479.7,
+    "elevation_m": 132.56
+   },
+   {
+    "distance_m": 509.7,
+    "elevation_m": 132.51
+   },
+   {
+    "distance_m": 539.7,
+    "elevation_m": 132.5
+   },
+   {
+    "distance_m": 569.7,
+    "elevation_m": 132.47
+   },
+   {
+    "distance_m": 599.7,
+    "elevation_m": 132.42
+   },
+   {
+    "distance_m": 629.6,
+    "elevation_m": 132.43
+   },
+   {
+    "distance_m": 659.6,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 689.6,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 719.6,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 749.6,
+    "elevation_m": 132.6
+   },
+   {
+    "distance_m": 779.6,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 809.5,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 839.5,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 869.5,
+    "elevation_m": 132.53
+   },
+   {
+    "distance_m": 899.5,
+    "elevation_m": 132.51
+   },
+   {
+    "distance_m": 929.5,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 959.5,
+    "elevation_m": 132.48
+   },
+   {
+    "distance_m": 989.4,
+    "elevation_m": 132.46
+   },
+   {
+    "distance_m": 1019.4,
+    "elevation_m": 132.41
+   },
+   {
+    "distance_m": 1049.4,
+    "elevation_m": 132.38
+   },
+   {
+    "distance_m": 1079.4,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 1109.4,
+    "elevation_m": 132.37
+   },
+   {
+    "distance_m": 1139.3,
+    "elevation_m": 132.41
+   },
+   {
+    "distance_m": 1169.3,
+    "elevation_m": 132.5
+   },
+   {
+    "distance_m": 1199.3,
+    "elevation_m": 132.57
+   },
+   {
+    "distance_m": 1229.3,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 1259.3,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 1289.3,
+    "elevation_m": 132.6
+   },
+   {
+    "distance_m": 1319.2,
+    "elevation_m": 132.53
+   },
+   {
+    "distance_m": 1349.2,
+    "elevation_m": 132.43
+   },
+   {
+    "distance_m": 1379.2,
+    "elevation_m": 132.38
+   },
+   {
+    "distance_m": 1409.2,
+    "elevation_m": 132.41
+   },
+   {
+    "distance_m": 1439.2,
+    "elevation_m": 132.41
+   },
+   {
+    "distance_m": 1469.2,
+    "elevation_m": 132.45
+   },
+   {
+    "distance_m": 1499.1,
+    "elevation_m": 132.53
+   },
+   {
+    "distance_m": 1529.1,
+    "elevation_m": 132.57
+   },
+   {
+    "distance_m": 1559.1,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 1589.1,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 1619.1,
+    "elevation_m": 132.56
+   },
+   {
+    "distance_m": 1649.1,
+    "elevation_m": 132.57
+   },
+   {
+    "distance_m": 1679.0,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 1709.0,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 1739.0,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 1769.0,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 1799.0,
+    "elevation_m": 132.52
+   },
+   {
+    "distance_m": 1829.0,
+    "elevation_m": 132.45
+   },
+   {
+    "distance_m": 1858.9,
+    "elevation_m": 132.46
+   },
+   {
+    "distance_m": 1888.9,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 1918.9,
+    "elevation_m": 132.66
+   },
+   {
+    "distance_m": 1948.9,
+    "elevation_m": 132.79
+   },
+   {
+    "distance_m": 1978.9,
+    "elevation_m": 133.06
+   },
+   {
+    "distance_m": 2008.9,
+    "elevation_m": 133.18
+   },
+   {
+    "distance_m": 2038.8,
+    "elevation_m": 133.16
+   },
+   {
+    "distance_m": 2068.8,
+    "elevation_m": 133.22
+   },
+   {
+    "distance_m": 2098.8,
+    "elevation_m": 133.19
+   },
+   {
+    "distance_m": 2128.8,
+    "elevation_m": 133.0
+   },
+   {
+    "distance_m": 2158.8,
+    "elevation_m": 132.89
+   },
+   {
+    "distance_m": 2188.7,
+    "elevation_m": 132.79
+   },
+   {
+    "distance_m": 2218.7,
+    "elevation_m": 132.66
+   },
+   {
+    "distance_m": 2248.7,
+    "elevation_m": 132.6
+   },
+   {
+    "distance_m": 2278.7,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 2308.7,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 2338.7,
+    "elevation_m": 132.55
+   },
+   {
+    "distance_m": 2368.6,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 2398.6,
+    "elevation_m": 132.56
+   },
+   {
+    "distance_m": 2428.6,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 2458.6,
+    "elevation_m": 132.44
+   },
+   {
+    "distance_m": 2488.6,
+    "elevation_m": 132.42
+   },
+   {
+    "distance_m": 2518.6,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 2548.5,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 2578.5,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 2608.5,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 2638.5,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 2668.5,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 2698.5,
+    "elevation_m": 132.37
+   },
+   {
+    "distance_m": 2728.4,
+    "elevation_m": 132.35
+   },
+   {
+    "distance_m": 2758.4,
+    "elevation_m": 132.39
+   },
+   {
+    "distance_m": 2788.4,
+    "elevation_m": 132.42
+   },
+   {
+    "distance_m": 2818.4,
+    "elevation_m": 132.42
+   },
+   {
+    "distance_m": 2848.4,
+    "elevation_m": 132.4
+   },
+   {
+    "distance_m": 2878.4,
+    "elevation_m": 132.35
+   },
+   {
+    "distance_m": 2908.3,
+    "elevation_m": 132.33
+   },
+   {
+    "distance_m": 2938.3,
+    "elevation_m": 132.28
+   },
+   {
+    "distance_m": 2968.3,
+    "elevation_m": 132.26
+   },
+   {
+    "distance_m": 2998.3,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 3028.3,
+    "elevation_m": 132.31
+   },
+   {
+    "distance_m": 3058.3,
+    "elevation_m": 132.3
+   },
+   {
+    "distance_m": 3088.2,
+    "elevation_m": 132.31
+   },
+   {
+    "distance_m": 3118.2,
+    "elevation_m": 132.27
+   },
+   {
+    "distance_m": 3148.2,
+    "elevation_m": 132.24
+   },
+   {
+    "distance_m": 3178.2,
+    "elevation_m": 132.2
+   },
+   {
+    "distance_m": 3208.2,
+    "elevation_m": 132.14
+   },
+   {
+    "distance_m": 3238.1,
+    "elevation_m": 132.12
+   },
+   {
+    "distance_m": 3268.1,
+    "elevation_m": 132.21
+   },
+   {
+    "distance_m": 3298.1,
+    "elevation_m": 132.29
+   },
+   {
+    "distance_m": 3328.1,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 3358.1,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 3388.1,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 3418.0,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 3448.0,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 3478.0,
+    "elevation_m": 132.24
+   },
+   {
+    "distance_m": 3508.0,
+    "elevation_m": 132.27
+   },
+   {
+    "distance_m": 3538.0,
+    "elevation_m": 132.3
+   },
+   {
+    "distance_m": 3568.0,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 3597.9,
+    "elevation_m": 132.29
+   },
+   {
+    "distance_m": 3627.9,
+    "elevation_m": 132.26
+   },
+   {
+    "distance_m": 3657.9,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 3687.9,
+    "elevation_m": 132.21
+   },
+   {
+    "distance_m": 3717.9,
+    "elevation_m": 132.16
+   },
+   {
+    "distance_m": 3747.9,
+    "elevation_m": 132.18
+   },
+   {
+    "distance_m": 3777.8,
+    "elevation_m": 132.17
+   },
+   {
+    "distance_m": 3807.8,
+    "elevation_m": 132.12
+   },
+   {
+    "distance_m": 3837.8,
+    "elevation_m": 132.07
+   },
+   {
+    "distance_m": 3867.8,
+    "elevation_m": 132.05
+   },
+   {
+    "distance_m": 3897.8,
+    "elevation_m": 132.05
+   },
+   {
+    "distance_m": 3927.8,
+    "elevation_m": 132.06
+   },
+   {
+    "distance_m": 3957.7,
+    "elevation_m": 132.09
+   },
+   {
+    "distance_m": 3987.7,
+    "elevation_m": 132.13
+   },
+   {
+    "distance_m": 4017.7,
+    "elevation_m": 132.18
+   },
+   {
+    "distance_m": 4047.7,
+    "elevation_m": 132.2
+   },
+   {
+    "distance_m": 4077.7,
+    "elevation_m": 132.2
+   },
+   {
+    "distance_m": 4107.7,
+    "elevation_m": 132.23
+   },
+   {
+    "distance_m": 4137.6,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 4167.6,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 4197.6,
+    "elevation_m": 132.22
+   },
+   {
+    "distance_m": 4227.6,
+    "elevation_m": 132.21
+   },
+   {
+    "distance_m": 4257.6,
+    "elevation_m": 132.16
+   },
+   {
+    "distance_m": 4287.5,
+    "elevation_m": 132.06
+   },
+   {
+    "distance_m": 4317.5,
+    "elevation_m": 131.99
+   },
+   {
+    "distance_m": 4347.5,
+    "elevation_m": 131.98
+   },
+   {
+    "distance_m": 4377.5,
+    "elevation_m": 131.98
+   },
+   {
+    "distance_m": 4407.5,
+    "elevation_m": 132.0
+   },
+   {
+    "distance_m": 4437.5,
+    "elevation_m": 132.06
+   },
+   {
+    "distance_m": 4467.4,
+    "elevation_m": 132.13
+   },
+   {
+    "distance_m": 4497.4,
+    "elevation_m": 132.14
+   },
+   {
+    "distance_m": 4527.4,
+    "elevation_m": 132.11
+   },
+   {
+    "distance_m": 4557.4,
+    "elevation_m": 132.13
+   },
+   {
+    "distance_m": 4587.4,
+    "elevation_m": 132.2
+   },
+   {
+    "distance_m": 4617.4,
+    "elevation_m": 132.24
+   },
+   {
+    "distance_m": 4647.3,
+    "elevation_m": 132.27
+   },
+   {
+    "distance_m": 4677.3,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 4707.3,
+    "elevation_m": 132.33
+   },
+   {
+    "distance_m": 4737.3,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 4767.3,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 4797.3,
+    "elevation_m": 132.3
+   },
+   {
+    "distance_m": 4827.2,
+    "elevation_m": 132.3
+   },
+   {
+    "distance_m": 4857.2,
+    "elevation_m": 132.27
+   },
+   {
+    "distance_m": 4887.2,
+    "elevation_m": 132.24
+   },
+   {
+    "distance_m": 4917.2,
+    "elevation_m": 132.26
+   },
+   {
+    "distance_m": 4947.2,
+    "elevation_m": 132.33
+   },
+   {
+    "distance_m": 4977.2,
+    "elevation_m": 132.4
+   },
+   {
+    "distance_m": 5007.1,
+    "elevation_m": 132.42
+   },
+   {
+    "distance_m": 5037.1,
+    "elevation_m": 132.4
+   },
+   {
+    "distance_m": 5067.1,
+    "elevation_m": 132.39
+   },
+   {
+    "distance_m": 5097.1,
+    "elevation_m": 132.43
+   },
+   {
+    "distance_m": 5127.1,
+    "elevation_m": 132.48
+   },
+   {
+    "distance_m": 5157.1,
+    "elevation_m": 132.57
+   },
+   {
+    "distance_m": 5187.0,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 5217.0,
+    "elevation_m": 132.67
+   },
+   {
+    "distance_m": 5247.0,
+    "elevation_m": 132.63
+   },
+   {
+    "distance_m": 5277.0,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 5307.0,
+    "elevation_m": 132.69
+   },
+   {
+    "distance_m": 5336.9,
+    "elevation_m": 132.71
+   },
+   {
+    "distance_m": 5366.9,
+    "elevation_m": 132.67
+   },
+   {
+    "distance_m": 5396.9,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 5426.9,
+    "elevation_m": 132.64
+   },
+   {
+    "distance_m": 5456.9,
+    "elevation_m": 132.54
+   },
+   {
+    "distance_m": 5486.9,
+    "elevation_m": 132.54
+   },
+   {
+    "distance_m": 5516.8,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 5546.8,
+    "elevation_m": 132.85
+   },
+   {
+    "distance_m": 5576.8,
+    "elevation_m": 132.92
+   },
+   {
+    "distance_m": 5606.8,
+    "elevation_m": 132.9
+   },
+   {
+    "distance_m": 5636.8,
+    "elevation_m": 132.91
+   },
+   {
+    "distance_m": 5666.8,
+    "elevation_m": 132.91
+   },
+   {
+    "distance_m": 5696.7,
+    "elevation_m": 132.75
+   },
+   {
+    "distance_m": 5726.7,
+    "elevation_m": 132.68
+   },
+   {
+    "distance_m": 5756.7,
+    "elevation_m": 132.66
+   },
+   {
+    "distance_m": 5786.7,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 5816.7,
+    "elevation_m": 132.43
+   },
+   {
+    "distance_m": 5846.7,
+    "elevation_m": 132.17
+   },
+   {
+    "distance_m": 5876.6,
+    "elevation_m": 131.97
+   },
+   {
+    "distance_m": 5906.6,
+    "elevation_m": 131.88
+   },
+   {
+    "distance_m": 5936.6,
+    "elevation_m": 131.88
+   },
+   {
+    "distance_m": 5966.6,
+    "elevation_m": 131.96
+   },
+   {
+    "distance_m": 5996.6,
+    "elevation_m": 132.15
+   },
+   {
+    "distance_m": 6026.6,
+    "elevation_m": 132.31
+   },
+   {
+    "distance_m": 6056.5,
+    "elevation_m": 132.39
+   },
+   {
+    "distance_m": 6086.5,
+    "elevation_m": 132.44
+   },
+   {
+    "distance_m": 6116.5,
+    "elevation_m": 132.45
+   },
+   {
+    "distance_m": 6146.5,
+    "elevation_m": 132.46
+   },
+   {
+    "distance_m": 6176.5,
+    "elevation_m": 132.41
+   },
+   {
+    "distance_m": 6206.5,
+    "elevation_m": 132.38
+   },
+   {
+    "distance_m": 6236.4,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 6266.4,
+    "elevation_m": 132.77
+   },
+   {
+    "distance_m": 6296.4,
+    "elevation_m": 132.94
+   },
+   {
+    "distance_m": 6326.4,
+    "elevation_m": 133.02
+   },
+   {
+    "distance_m": 6356.4,
+    "elevation_m": 133.03
+   },
+   {
+    "distance_m": 6386.3,
+    "elevation_m": 132.93
+   },
+   {
+    "distance_m": 6416.3,
+    "elevation_m": 132.7
+   },
+   {
+    "distance_m": 6446.3,
+    "elevation_m": 132.66
+   },
+   {
+    "distance_m": 6476.3,
+    "elevation_m": 132.72
+   },
+   {
+    "distance_m": 6506.3,
+    "elevation_m": 132.67
+   },
+   {
+    "distance_m": 6536.3,
+    "elevation_m": 132.65
+   },
+   {
+    "distance_m": 6566.2,
+    "elevation_m": 132.59
+   },
+   {
+    "distance_m": 6596.2,
+    "elevation_m": 132.44
+   },
+   {
+    "distance_m": 6626.2,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 6656.2,
+    "elevation_m": 132.31
+   },
+   {
+    "distance_m": 6686.2,
+    "elevation_m": 132.27
+   },
+   {
+    "distance_m": 6716.2,
+    "elevation_m": 132.23
+   },
+   {
+    "distance_m": 6746.1,
+    "elevation_m": 132.18
+   },
+   {
+    "distance_m": 6776.1,
+    "elevation_m": 132.13
+   },
+   {
+    "distance_m": 6806.1,
+    "elevation_m": 132.09
+   },
+   {
+    "distance_m": 6836.1,
+    "elevation_m": 132.05
+   },
+   {
+    "distance_m": 6866.1,
+    "elevation_m": 132.02
+   },
+   {
+    "distance_m": 6896.1,
+    "elevation_m": 132.0
+   },
+   {
+    "distance_m": 6926.0,
+    "elevation_m": 131.99
+   },
+   {
+    "distance_m": 6956.0,
+    "elevation_m": 131.99
+   },
+   {
+    "distance_m": 6986.0,
+    "elevation_m": 132.01
+   },
+   {
+    "distance_m": 7016.0,
+    "elevation_m": 132.02
+   },
+   {
+    "distance_m": 7046.0,
+    "elevation_m": 132.01
+   },
+   {
+    "distance_m": 7076.0,
+    "elevation_m": 132.01
+   },
+   {
+    "distance_m": 7105.9,
+    "elevation_m": 132.03
+   },
+   {
+    "distance_m": 7135.9,
+    "elevation_m": 132.04
+   },
+   {
+    "distance_m": 7165.9,
+    "elevation_m": 132.02
+   },
+   {
+    "distance_m": 7195.9,
+    "elevation_m": 132.04
+   },
+   {
+    "distance_m": 7225.9,
+    "elevation_m": 132.01
+   },
+   {
+    "distance_m": 7255.9,
+    "elevation_m": 131.99
+   },
+   {
+    "distance_m": 7285.8,
+    "elevation_m": 132.01
+   },
+   {
+    "distance_m": 7315.8,
+    "elevation_m": 132.15
+   },
+   {
+    "distance_m": 7345.8,
+    "elevation_m": 132.28
+   },
+   {
+    "distance_m": 7375.8,
+    "elevation_m": 132.36
+   },
+   {
+    "distance_m": 7405.8,
+    "elevation_m": 132.38
+   },
+   {
+    "distance_m": 7435.7,
+    "elevation_m": 132.24
+   },
+   {
+    "distance_m": 7465.7,
+    "elevation_m": 131.96
+   },
+   {
+    "distance_m": 7495.7,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 7525.7,
+    "elevation_m": 131.55
+   },
+   {
+    "distance_m": 7555.7,
+    "elevation_m": 131.52
+   },
+   {
+    "distance_m": 7585.7,
+    "elevation_m": 131.59
+   },
+   {
+    "distance_m": 7615.6,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 7645.6,
+    "elevation_m": 131.78
+   },
+   {
+    "distance_m": 7675.6,
+    "elevation_m": 131.83
+   },
+   {
+    "distance_m": 7705.6,
+    "elevation_m": 131.77
+   },
+   {
+    "distance_m": 7735.6,
+    "elevation_m": 131.74
+   },
+   {
+    "distance_m": 7765.6,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 7795.5,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 7825.5,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 7855.5,
+    "elevation_m": 131.76
+   },
+   {
+    "distance_m": 7885.5,
+    "elevation_m": 131.75
+   },
+   {
+    "distance_m": 7915.5,
+    "elevation_m": 131.77
+   },
+   {
+    "distance_m": 7945.5,
+    "elevation_m": 131.76
+   },
+   {
+    "distance_m": 7975.4,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 8005.4,
+    "elevation_m": 131.63
+   },
+   {
+    "distance_m": 8035.4,
+    "elevation_m": 131.57
+   },
+   {
+    "distance_m": 8065.4,
+    "elevation_m": 131.49
+   },
+   {
+    "distance_m": 8095.4,
+    "elevation_m": 131.41
+   },
+   {
+    "distance_m": 8125.4,
+    "elevation_m": 131.38
+   },
+   {
+    "distance_m": 8155.3,
+    "elevation_m": 131.4
+   },
+   {
+    "distance_m": 8185.3,
+    "elevation_m": 131.45
+   },
+   {
+    "distance_m": 8215.3,
+    "elevation_m": 131.48
+   },
+   {
+    "distance_m": 8245.3,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 8275.3,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 8305.3,
+    "elevation_m": 131.48
+   },
+   {
+    "distance_m": 8335.2,
+    "elevation_m": 131.44
+   },
+   {
+    "distance_m": 8365.2,
+    "elevation_m": 131.42
+   },
+   {
+    "distance_m": 8395.2,
+    "elevation_m": 131.37
+   },
+   {
+    "distance_m": 8425.2,
+    "elevation_m": 131.33
+   },
+   {
+    "distance_m": 8455.2,
+    "elevation_m": 131.3
+   },
+   {
+    "distance_m": 8485.1,
+    "elevation_m": 131.3
+   },
+   {
+    "distance_m": 8515.1,
+    "elevation_m": 131.28
+   },
+   {
+    "distance_m": 8545.1,
+    "elevation_m": 131.27
+   },
+   {
+    "distance_m": 8575.1,
+    "elevation_m": 131.32
+   },
+   {
+    "distance_m": 8605.1,
+    "elevation_m": 131.31
+   },
+   {
+    "distance_m": 8635.1,
+    "elevation_m": 131.25
+   },
+   {
+    "distance_m": 8665.0,
+    "elevation_m": 131.23
+   },
+   {
+    "distance_m": 8695.0,
+    "elevation_m": 131.26
+   },
+   {
+    "distance_m": 8725.0,
+    "elevation_m": 131.29
+   },
+   {
+    "distance_m": 8755.0,
+    "elevation_m": 131.33
+   },
+   {
+    "distance_m": 8785.0,
+    "elevation_m": 131.41
+   },
+   {
+    "distance_m": 8815.0,
+    "elevation_m": 131.45
+   },
+   {
+    "distance_m": 8844.9,
+    "elevation_m": 131.43
+   },
+   {
+    "distance_m": 8874.9,
+    "elevation_m": 131.49
+   },
+   {
+    "distance_m": 8904.9,
+    "elevation_m": 131.53
+   },
+   {
+    "distance_m": 8934.9,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 8964.9,
+    "elevation_m": 131.59
+   },
+   {
+    "distance_m": 8994.9,
+    "elevation_m": 131.68
+   },
+   {
+    "distance_m": 9024.8,
+    "elevation_m": 131.56
+   },
+   {
+    "distance_m": 9054.8,
+    "elevation_m": 131.45
+   },
+   {
+    "distance_m": 9084.8,
+    "elevation_m": 131.37
+   },
+   {
+    "distance_m": 9114.8,
+    "elevation_m": 131.28
+   },
+   {
+    "distance_m": 9144.8,
+    "elevation_m": 131.22
+   },
+   {
+    "distance_m": 9174.8,
+    "elevation_m": 131.26
+   },
+   {
+    "distance_m": 9204.7,
+    "elevation_m": 131.34
+   },
+   {
+    "distance_m": 9234.7,
+    "elevation_m": 131.41
+   },
+   {
+    "distance_m": 9264.7,
+    "elevation_m": 131.41
+   },
+   {
+    "distance_m": 9294.7,
+    "elevation_m": 131.46
+   },
+   {
+    "distance_m": 9324.7,
+    "elevation_m": 131.49
+   },
+   {
+    "distance_m": 9354.7,
+    "elevation_m": 131.53
+   },
+   {
+    "distance_m": 9384.6,
+    "elevation_m": 131.56
+   },
+   {
+    "distance_m": 9414.6,
+    "elevation_m": 131.56
+   },
+   {
+    "distance_m": 9444.6,
+    "elevation_m": 131.58
+   },
+   {
+    "distance_m": 9474.6,
+    "elevation_m": 131.65
+   },
+   {
+    "distance_m": 9504.6,
+    "elevation_m": 131.65
+   },
+   {
+    "distance_m": 9534.5,
+    "elevation_m": 131.68
+   },
+   {
+    "distance_m": 9564.5,
+    "elevation_m": 131.74
+   },
+   {
+    "distance_m": 9594.5,
+    "elevation_m": 131.75
+   },
+   {
+    "distance_m": 9624.5,
+    "elevation_m": 131.7
+   },
+   {
+    "distance_m": 9654.5,
+    "elevation_m": 131.68
+   },
+   {
+    "distance_m": 9684.5,
+    "elevation_m": 131.66
+   },
+   {
+    "distance_m": 9714.4,
+    "elevation_m": 131.7
+   },
+   {
+    "distance_m": 9744.4,
+    "elevation_m": 131.73
+   },
+   {
+    "distance_m": 9774.4,
+    "elevation_m": 131.58
+   },
+   {
+    "distance_m": 9804.4,
+    "elevation_m": 131.49
+   },
+   {
+    "distance_m": 9834.4,
+    "elevation_m": 131.52
+   },
+   {
+    "distance_m": 9864.4,
+    "elevation_m": 131.47
+   },
+   {
+    "distance_m": 9894.3,
+    "elevation_m": 131.4
+   },
+   {
+    "distance_m": 9924.3,
+    "elevation_m": 131.55
+   },
+   {
+    "distance_m": 9954.3,
+    "elevation_m": 131.66
+   },
+   {
+    "distance_m": 9984.3,
+    "elevation_m": 131.68
+   },
+   {
+    "distance_m": 10014.3,
+    "elevation_m": 131.73
+   },
+   {
+    "distance_m": 10044.3,
+    "elevation_m": 131.78
+   },
+   {
+    "distance_m": 10074.2,
+    "elevation_m": 131.73
+   },
+   {
+    "distance_m": 10104.2,
+    "elevation_m": 131.71
+   },
+   {
+    "distance_m": 10134.2,
+    "elevation_m": 131.69
+   },
+   {
+    "distance_m": 10164.2,
+    "elevation_m": 131.75
+   },
+   {
+    "distance_m": 10194.2,
+    "elevation_m": 131.79
+   },
+   {
+    "distance_m": 10224.2,
+    "elevation_m": 131.72
+   },
+   {
+    "distance_m": 10254.1,
+    "elevation_m": 131.63
+   },
+   {
+    "distance_m": 10284.1,
+    "elevation_m": 131.48
+   },
+   {
+    "distance_m": 10314.1,
+    "elevation_m": 131.21
+   },
+   {
+    "distance_m": 10344.1,
+    "elevation_m": 131.03
+   },
+   {
+    "distance_m": 10374.1,
+    "elevation_m": 130.94
+   },
+   {
+    "distance_m": 10404.1,
+    "elevation_m": 130.95
+   },
+   {
+    "distance_m": 10434.0,
+    "elevation_m": 131.03
+   },
+   {
+    "distance_m": 10464.0,
+    "elevation_m": 131.12
+   },
+   {
+    "distance_m": 10494.0,
+    "elevation_m": 131.18
+   },
+   {
+    "distance_m": 10524.0,
+    "elevation_m": 131.34
+   },
+   {
+    "distance_m": 10554.0,
+    "elevation_m": 131.43
+   },
+   {
+    "distance_m": 10583.9,
+    "elevation_m": 131.48
+   },
+   {
+    "distance_m": 10613.9,
+    "elevation_m": 131.55
+   },
+   {
+    "distance_m": 10643.9,
+    "elevation_m": 131.62
+   },
+   {
+    "distance_m": 10673.9,
+    "elevation_m": 131.63
+   },
+   {
+    "distance_m": 10703.9,
+    "elevation_m": 131.65
+   },
+   {
+    "distance_m": 10733.9,
+    "elevation_m": 131.77
+   },
+   {
+    "distance_m": 10763.8,
+    "elevation_m": 131.98
+   },
+   {
+    "distance_m": 10793.8,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 10823.8,
+    "elevation_m": 132.6
+   },
+   {
+    "distance_m": 10853.8,
+    "elevation_m": 132.87
+   },
+   {
+    "distance_m": 10883.8,
+    "elevation_m": 132.8
+   },
+   {
+    "distance_m": 10913.8,
+    "elevation_m": 132.51
+   },
+   {
+    "distance_m": 10943.7,
+    "elevation_m": 132.13
+   },
+   {
+    "distance_m": 10973.7,
+    "elevation_m": 131.67
+   },
+   {
+    "distance_m": 11003.7,
+    "elevation_m": 131.26
+   },
+   {
+    "distance_m": 11033.7,
+    "elevation_m": 131.11
+   },
+   {
+    "distance_m": 11063.7,
+    "elevation_m": 131.12
+   },
+   {
+    "distance_m": 11093.7,
+    "elevation_m": 131.25
+   },
+   {
+    "distance_m": 11123.6,
+    "elevation_m": 131.28
+   },
+   {
+    "distance_m": 11153.6,
+    "elevation_m": 131.35
+   },
+   {
+    "distance_m": 11183.6,
+    "elevation_m": 131.37
+   },
+   {
+    "distance_m": 11213.6,
+    "elevation_m": 131.27
+   },
+   {
+    "distance_m": 11243.6,
+    "elevation_m": 131.06
+   },
+   {
+    "distance_m": 11273.6,
+    "elevation_m": 130.99
+   },
+   {
+    "distance_m": 11303.5,
+    "elevation_m": 130.91
+   },
+   {
+    "distance_m": 11333.5,
+    "elevation_m": 130.85
+   },
+   {
+    "distance_m": 11363.5,
+    "elevation_m": 130.82
+   },
+   {
+    "distance_m": 11393.5,
+    "elevation_m": 130.78
+   },
+   {
+    "distance_m": 11423.5,
+    "elevation_m": 130.72
+   },
+   {
+    "distance_m": 11453.5,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 11483.4,
+    "elevation_m": 130.64
+   },
+   {
+    "distance_m": 11513.4,
+    "elevation_m": 130.7
+   },
+   {
+    "distance_m": 11543.4,
+    "elevation_m": 130.85
+   },
+   {
+    "distance_m": 11573.4,
+    "elevation_m": 131.26
+   },
+   {
+    "distance_m": 11603.4,
+    "elevation_m": 131.94
+   },
+   {
+    "distance_m": 11633.4,
+    "elevation_m": 132.28
+   },
+   {
+    "distance_m": 11663.3,
+    "elevation_m": 132.48
+   },
+   {
+    "distance_m": 11693.3,
+    "elevation_m": 132.72
+   },
+   {
+    "distance_m": 11723.3,
+    "elevation_m": 133.0
+   },
+   {
+    "distance_m": 11753.3,
+    "elevation_m": 132.81
+   },
+   {
+    "distance_m": 11783.3,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 11813.2,
+    "elevation_m": 132.52
+   },
+   {
+    "distance_m": 11843.2,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 11873.2,
+    "elevation_m": 131.72
+   },
+   {
+    "distance_m": 11903.2,
+    "elevation_m": 131.2
+   },
+   {
+    "distance_m": 11933.2,
+    "elevation_m": 130.94
+   },
+   {
+    "distance_m": 11963.2,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 11993.1,
+    "elevation_m": 130.44
+   },
+   {
+    "distance_m": 12023.1,
+    "elevation_m": 130.33
+   },
+   {
+    "distance_m": 12053.1,
+    "elevation_m": 130.28
+   },
+   {
+    "distance_m": 12083.1,
+    "elevation_m": 130.3
+   },
+   {
+    "distance_m": 12113.1,
+    "elevation_m": 130.33
+   },
+   {
+    "distance_m": 12143.1,
+    "elevation_m": 130.38
+   },
+   {
+    "distance_m": 12173.0,
+    "elevation_m": 130.43
+   },
+   {
+    "distance_m": 12203.0,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 12233.0,
+    "elevation_m": 130.55
+   },
+   {
+    "distance_m": 12263.0,
+    "elevation_m": 130.57
+   },
+   {
+    "distance_m": 12293.0,
+    "elevation_m": 130.53
+   },
+   {
+    "distance_m": 12323.0,
+    "elevation_m": 130.48
+   },
+   {
+    "distance_m": 12352.9,
+    "elevation_m": 130.44
+   },
+   {
+    "distance_m": 12382.9,
+    "elevation_m": 130.45
+   },
+   {
+    "distance_m": 12412.9,
+    "elevation_m": 130.49
+   },
+   {
+    "distance_m": 12442.9,
+    "elevation_m": 130.6
+   },
+   {
+    "distance_m": 12472.9,
+    "elevation_m": 130.71
+   },
+   {
+    "distance_m": 12502.9,
+    "elevation_m": 130.75
+   },
+   {
+    "distance_m": 12532.8,
+    "elevation_m": 130.73
+   },
+   {
+    "distance_m": 12562.8,
+    "elevation_m": 130.72
+   },
+   {
+    "distance_m": 12592.8,
+    "elevation_m": 130.68
+   },
+   {
+    "distance_m": 12622.8,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 12652.8,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 12682.8,
+    "elevation_m": 130.71
+   },
+   {
+    "distance_m": 12712.7,
+    "elevation_m": 130.67
+   },
+   {
+    "distance_m": 12742.7,
+    "elevation_m": 130.64
+   },
+   {
+    "distance_m": 12772.7,
+    "elevation_m": 130.59
+   },
+   {
+    "distance_m": 12802.7,
+    "elevation_m": 130.56
+   },
+   {
+    "distance_m": 12832.7,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 12862.6,
+    "elevation_m": 130.61
+   },
+   {
+    "distance_m": 12892.6,
+    "elevation_m": 130.64
+   },
+   {
+    "distance_m": 12922.6,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 12952.6,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 12982.6,
+    "elevation_m": 130.6
+   },
+   {
+    "distance_m": 13012.6,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 13042.5,
+    "elevation_m": 130.56
+   },
+   {
+    "distance_m": 13072.5,
+    "elevation_m": 130.56
+   },
+   {
+    "distance_m": 13102.5,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 13132.5,
+    "elevation_m": 130.61
+   },
+   {
+    "distance_m": 13162.5,
+    "elevation_m": 130.62
+   },
+   {
+    "distance_m": 13192.5,
+    "elevation_m": 130.62
+   },
+   {
+    "distance_m": 13222.4,
+    "elevation_m": 130.66
+   },
+   {
+    "distance_m": 13252.4,
+    "elevation_m": 130.72
+   },
+   {
+    "distance_m": 13282.4,
+    "elevation_m": 130.77
+   },
+   {
+    "distance_m": 13312.4,
+    "elevation_m": 130.74
+   },
+   {
+    "distance_m": 13342.4,
+    "elevation_m": 130.71
+   },
+   {
+    "distance_m": 13372.4,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 13402.3,
+    "elevation_m": 130.55
+   },
+   {
+    "distance_m": 13432.3,
+    "elevation_m": 130.44
+   },
+   {
+    "distance_m": 13462.3,
+    "elevation_m": 130.41
+   },
+   {
+    "distance_m": 13492.3,
+    "elevation_m": 130.37
+   },
+   {
+    "distance_m": 13522.3,
+    "elevation_m": 130.36
+   },
+   {
+    "distance_m": 13552.3,
+    "elevation_m": 130.38
+   },
+   {
+    "distance_m": 13582.2,
+    "elevation_m": 130.46
+   },
+   {
+    "distance_m": 13612.2,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 13642.2,
+    "elevation_m": 130.71
+   },
+   {
+    "distance_m": 13672.2,
+    "elevation_m": 130.85
+   },
+   {
+    "distance_m": 13702.2,
+    "elevation_m": 131.01
+   },
+   {
+    "distance_m": 13732.2,
+    "elevation_m": 131.02
+   },
+   {
+    "distance_m": 13762.1,
+    "elevation_m": 130.99
+   },
+   {
+    "distance_m": 13792.1,
+    "elevation_m": 130.91
+   },
+   {
+    "distance_m": 13822.1,
+    "elevation_m": 130.82
+   },
+   {
+    "distance_m": 13852.1,
+    "elevation_m": 130.68
+   },
+   {
+    "distance_m": 13882.1,
+    "elevation_m": 130.67
+   },
+   {
+    "distance_m": 13912.0,
+    "elevation_m": 130.66
+   },
+   {
+    "distance_m": 13942.0,
+    "elevation_m": 130.67
+   },
+   {
+    "distance_m": 13972.0,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 14002.0,
+    "elevation_m": 130.68
+   },
+   {
+    "distance_m": 14032.0,
+    "elevation_m": 130.66
+   },
+   {
+    "distance_m": 14062.0,
+    "elevation_m": 130.64
+   },
+   {
+    "distance_m": 14091.9,
+    "elevation_m": 130.62
+   },
+   {
+    "distance_m": 14121.9,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 14151.9,
+    "elevation_m": 130.68
+   },
+   {
+    "distance_m": 14181.9,
+    "elevation_m": 130.71
+   },
+   {
+    "distance_m": 14211.9,
+    "elevation_m": 130.72
+   },
+   {
+    "distance_m": 14241.9,
+    "elevation_m": 130.7
+   },
+   {
+    "distance_m": 14271.8,
+    "elevation_m": 130.63
+   },
+   {
+    "distance_m": 14301.8,
+    "elevation_m": 130.55
+   },
+   {
+    "distance_m": 14331.8,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 14361.8,
+    "elevation_m": 130.45
+   },
+   {
+    "distance_m": 14391.8,
+    "elevation_m": 130.4
+   },
+   {
+    "distance_m": 14421.8,
+    "elevation_m": 130.35
+   },
+   {
+    "distance_m": 14451.7,
+    "elevation_m": 130.31
+   },
+   {
+    "distance_m": 14481.7,
+    "elevation_m": 130.29
+   },
+   {
+    "distance_m": 14511.7,
+    "elevation_m": 130.31
+   },
+   {
+    "distance_m": 14541.7,
+    "elevation_m": 130.36
+   },
+   {
+    "distance_m": 14571.7,
+    "elevation_m": 130.41
+   },
+   {
+    "distance_m": 14601.7,
+    "elevation_m": 130.42
+   },
+   {
+    "distance_m": 14631.6,
+    "elevation_m": 130.41
+   },
+   {
+    "distance_m": 14661.6,
+    "elevation_m": 130.38
+   },
+   {
+    "distance_m": 14691.6,
+    "elevation_m": 130.31
+   },
+   {
+    "distance_m": 14721.6,
+    "elevation_m": 130.23
+   },
+   {
+    "distance_m": 14751.6,
+    "elevation_m": 130.18
+   },
+   {
+    "distance_m": 14781.6,
+    "elevation_m": 130.16
+   },
+   {
+    "distance_m": 14811.5,
+    "elevation_m": 130.16
+   },
+   {
+    "distance_m": 14841.5,
+    "elevation_m": 130.2
+   },
+   {
+    "distance_m": 14871.5,
+    "elevation_m": 130.27
+   },
+   {
+    "distance_m": 14901.5,
+    "elevation_m": 130.32
+   },
+   {
+    "distance_m": 14931.5,
+    "elevation_m": 130.39
+   },
+   {
+    "distance_m": 14961.4,
+    "elevation_m": 130.48
+   },
+   {
+    "distance_m": 14991.4,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 15021.4,
+    "elevation_m": 130.53
+   },
+   {
+    "distance_m": 15051.4,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 15081.4,
+    "elevation_m": 130.56
+   },
+   {
+    "distance_m": 15111.4,
+    "elevation_m": 130.51
+   },
+   {
+    "distance_m": 15141.3,
+    "elevation_m": 130.49
+   },
+   {
+    "distance_m": 15171.3,
+    "elevation_m": 130.45
+   },
+   {
+    "distance_m": 15201.3,
+    "elevation_m": 130.45
+   },
+   {
+    "distance_m": 15231.3,
+    "elevation_m": 130.47
+   },
+   {
+    "distance_m": 15261.3,
+    "elevation_m": 130.45
+   },
+   {
+    "distance_m": 15291.3,
+    "elevation_m": 130.39
+   },
+   {
+    "distance_m": 15321.2,
+    "elevation_m": 130.32
+   },
+   {
+    "distance_m": 15351.2,
+    "elevation_m": 130.22
+   },
+   {
+    "distance_m": 15381.2,
+    "elevation_m": 130.12
+   },
+   {
+    "distance_m": 15411.2,
+    "elevation_m": 130.08
+   },
+   {
+    "distance_m": 15441.2,
+    "elevation_m": 130.05
+   },
+   {
+    "distance_m": 15471.2,
+    "elevation_m": 130.04
+   },
+   {
+    "distance_m": 15501.1,
+    "elevation_m": 130.04
+   },
+   {
+    "distance_m": 15531.1,
+    "elevation_m": 130.02
+   },
+   {
+    "distance_m": 15561.1,
+    "elevation_m": 129.99
+   },
+   {
+    "distance_m": 15591.1,
+    "elevation_m": 130.01
+   },
+   {
+    "distance_m": 15621.1,
+    "elevation_m": 130.06
+   },
+   {
+    "distance_m": 15651.1,
+    "elevation_m": 130.09
+   },
+   {
+    "distance_m": 15681.0,
+    "elevation_m": 130.12
+   },
+   {
+    "distance_m": 15711.0,
+    "elevation_m": 130.14
+   },
+   {
+    "distance_m": 15741.0,
+    "elevation_m": 130.18
+   },
+   {
+    "distance_m": 15771.0,
+    "elevation_m": 130.18
+   },
+   {
+    "distance_m": 15801.0,
+    "elevation_m": 130.18
+   },
+   {
+    "distance_m": 15831.0,
+    "elevation_m": 130.2
+   },
+   {
+    "distance_m": 15860.9,
+    "elevation_m": 130.23
+   },
+   {
+    "distance_m": 15890.9,
+    "elevation_m": 130.24
+   },
+   {
+    "distance_m": 15920.9,
+    "elevation_m": 130.3
+   },
+   {
+    "distance_m": 15950.9,
+    "elevation_m": 130.38
+   },
+   {
+    "distance_m": 15980.9,
+    "elevation_m": 130.47
+   },
+   {
+    "distance_m": 16010.8,
+    "elevation_m": 130.55
+   },
+   {
+    "distance_m": 16040.8,
+    "elevation_m": 130.58
+   },
+   {
+    "distance_m": 16070.8,
+    "elevation_m": 130.63
+   },
+   {
+    "distance_m": 16100.8,
+    "elevation_m": 130.7
+   },
+   {
+    "distance_m": 16130.8,
+    "elevation_m": 130.76
+   },
+   {
+    "distance_m": 16160.8,
+    "elevation_m": 130.84
+   },
+   {
+    "distance_m": 16190.7,
+    "elevation_m": 130.96
+   },
+   {
+    "distance_m": 16220.7,
+    "elevation_m": 131.07
+   },
+   {
+    "distance_m": 16250.7,
+    "elevation_m": 131.12
+   },
+   {
+    "distance_m": 16280.7,
+    "elevation_m": 131.14
+   },
+   {
+    "distance_m": 16310.7,
+    "elevation_m": 131.18
+   },
+   {
+    "distance_m": 16340.7,
+    "elevation_m": 131.19
+   },
+   {
+    "distance_m": 16370.6,
+    "elevation_m": 131.13
+   },
+   {
+    "distance_m": 16400.6,
+    "elevation_m": 131.09
+   },
+   {
+    "distance_m": 16430.6,
+    "elevation_m": 131.07
+   },
+   {
+    "distance_m": 16460.6,
+    "elevation_m": 131.02
+   },
+   {
+    "distance_m": 16490.6,
+    "elevation_m": 130.94
+   },
+   {
+    "distance_m": 16520.6,
+    "elevation_m": 130.82
+   },
+   {
+    "distance_m": 16550.5,
+    "elevation_m": 130.64
+   },
+   {
+    "distance_m": 16580.5,
+    "elevation_m": 130.33
+   },
+   {
+    "distance_m": 16610.5,
+    "elevation_m": 129.92
+   },
+   {
+    "distance_m": 16640.5,
+    "elevation_m": 129.63
+   },
+   {
+    "distance_m": 16670.5,
+    "elevation_m": 129.47
+   },
+   {
+    "distance_m": 16700.5,
+    "elevation_m": 129.3
+   },
+   {
+    "distance_m": 16730.4,
+    "elevation_m": 129.21
+   },
+   {
+    "distance_m": 16760.4,
+    "elevation_m": 129.39
+   },
+   {
+    "distance_m": 16790.4,
+    "elevation_m": 129.66
+   },
+   {
+    "distance_m": 16820.4,
+    "elevation_m": 130.01
+   },
+   {
+    "distance_m": 16850.4,
+    "elevation_m": 130.46
+   },
+   {
+    "distance_m": 16880.4,
+    "elevation_m": 131.01
+   },
+   {
+    "distance_m": 16910.3,
+    "elevation_m": 131.37
+   },
+   {
+    "distance_m": 16940.3,
+    "elevation_m": 131.63
+   },
+   {
+    "distance_m": 16970.3,
+    "elevation_m": 131.78
+   },
+   {
+    "distance_m": 17000.3,
+    "elevation_m": 131.76
+   },
+   {
+    "distance_m": 17030.3,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 17060.2,
+    "elevation_m": 131.1
+   },
+   {
+    "distance_m": 17090.2,
+    "elevation_m": 130.09
+   },
+   {
+    "distance_m": 17120.2,
+    "elevation_m": 128.88
+   },
+   {
+    "distance_m": 17150.2,
+    "elevation_m": 127.8
+   },
+   {
+    "distance_m": 17180.2,
+    "elevation_m": 126.93
+   },
+   {
+    "distance_m": 17210.2,
+    "elevation_m": 126.22
+   },
+   {
+    "distance_m": 17240.1,
+    "elevation_m": 126.5
+   },
+   {
+    "distance_m": 17270.1,
+    "elevation_m": 127.43
+   },
+   {
+    "distance_m": 17300.1,
+    "elevation_m": 128.54
+   },
+   {
+    "distance_m": 17330.1,
+    "elevation_m": 129.63
+   },
+   {
+    "distance_m": 17360.1,
+    "elevation_m": 130.67
+   },
+   {
+    "distance_m": 17390.1,
+    "elevation_m": 131.31
+   },
+   {
+    "distance_m": 17420.0,
+    "elevation_m": 131.85
+   },
+   {
+    "distance_m": 17450.0,
+    "elevation_m": 132.71
+   },
+   {
+    "distance_m": 17480.0,
+    "elevation_m": 133.25
+   },
+   {
+    "distance_m": 17510.0,
+    "elevation_m": 133.31
+   },
+   {
+    "distance_m": 17540.0,
+    "elevation_m": 133.35
+   },
+   {
+    "distance_m": 17570.0,
+    "elevation_m": 133.01
+   },
+   {
+    "distance_m": 17599.9,
+    "elevation_m": 132.18
+   },
+   {
+    "distance_m": 17629.9,
+    "elevation_m": 131.67
+   },
+   {
+    "distance_m": 17659.9,
+    "elevation_m": 131.64
+   },
+   {
+    "distance_m": 17689.9,
+    "elevation_m": 131.61
+   },
+   {
+    "distance_m": 17719.9,
+    "elevation_m": 131.55
+   },
+   {
+    "distance_m": 17749.9,
+    "elevation_m": 131.5
+   },
+   {
+    "distance_m": 17779.8,
+    "elevation_m": 131.47
+   },
+   {
+    "distance_m": 17809.8,
+    "elevation_m": 131.49
+   },
+   {
+    "distance_m": 17839.8,
+    "elevation_m": 131.46
+   },
+   {
+    "distance_m": 17869.8,
+    "elevation_m": 131.46
+   },
+   {
+    "distance_m": 17899.8,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 17929.8,
+    "elevation_m": 131.62
+   },
+   {
+    "distance_m": 17959.7,
+    "elevation_m": 131.68
+   },
+   {
+    "distance_m": 17989.7,
+    "elevation_m": 131.77
+   },
+   {
+    "distance_m": 18019.7,
+    "elevation_m": 131.8
+   },
+   {
+    "distance_m": 18049.7,
+    "elevation_m": 131.69
+   },
+   {
+    "distance_m": 18079.7,
+    "elevation_m": 131.52
+   },
+   {
+    "distance_m": 18109.6,
+    "elevation_m": 131.42
+   },
+   {
+    "distance_m": 18139.6,
+    "elevation_m": 131.29
+   },
+   {
+    "distance_m": 18169.6,
+    "elevation_m": 131.34
+   },
+   {
+    "distance_m": 18199.6,
+    "elevation_m": 131.46
+   },
+   {
+    "distance_m": 18229.6,
+    "elevation_m": 131.43
+   },
+   {
+    "distance_m": 18259.6,
+    "elevation_m": 131.36
+   },
+   {
+    "distance_m": 18289.5,
+    "elevation_m": 131.31
+   },
+   {
+    "distance_m": 18319.5,
+    "elevation_m": 131.18
+   },
+   {
+    "distance_m": 18349.5,
+    "elevation_m": 131.23
+   },
+   {
+    "distance_m": 18379.5,
+    "elevation_m": 131.55
+   },
+   {
+    "distance_m": 18409.5,
+    "elevation_m": 131.74
+   },
+   {
+    "distance_m": 18439.5,
+    "elevation_m": 131.84
+   },
+   {
+    "distance_m": 18469.4,
+    "elevation_m": 131.82
+   },
+   {
+    "distance_m": 18499.4,
+    "elevation_m": 131.7
+   },
+   {
+    "distance_m": 18529.4,
+    "elevation_m": 131.44
+   },
+   {
+    "distance_m": 18559.4,
+    "elevation_m": 131.25
+   },
+   {
+    "distance_m": 18589.4,
+    "elevation_m": 131.18
+   },
+   {
+    "distance_m": 18619.4,
+    "elevation_m": 131.26
+   },
+   {
+    "distance_m": 18649.3,
+    "elevation_m": 131.28
+   },
+   {
+    "distance_m": 18679.3,
+    "elevation_m": 131.31
+   },
+   {
+    "distance_m": 18709.3,
+    "elevation_m": 131.36
+   },
+   {
+    "distance_m": 18739.3,
+    "elevation_m": 131.34
+   },
+   {
+    "distance_m": 18769.3,
+    "elevation_m": 131.32
+   },
+   {
+    "distance_m": 18799.3,
+    "elevation_m": 131.45
+   },
+   {
+    "distance_m": 18829.2,
+    "elevation_m": 131.38
+   },
+   {
+    "distance_m": 18859.2,
+    "elevation_m": 131.27
+   },
+   {
+    "distance_m": 18889.2,
+    "elevation_m": 131.19
+   },
+   {
+    "distance_m": 18919.2,
+    "elevation_m": 131.05
+   },
+   {
+    "distance_m": 18949.2,
+    "elevation_m": 130.77
+   },
+   {
+    "distance_m": 18979.2,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 19009.1,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 19039.1,
+    "elevation_m": 130.66
+   },
+   {
+    "distance_m": 19069.1,
+    "elevation_m": 130.61
+   },
+   {
+    "distance_m": 19099.1,
+    "elevation_m": 130.57
+   },
+   {
+    "distance_m": 19129.1,
+    "elevation_m": 130.53
+   },
+   {
+    "distance_m": 19159.0,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 19189.0,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 19219.0,
+    "elevation_m": 130.49
+   },
+   {
+    "distance_m": 19249.0,
+    "elevation_m": 130.49
+   },
+   {
+    "distance_m": 19279.0,
+    "elevation_m": 130.52
+   },
+   {
+    "distance_m": 19309.0,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 19338.9,
+    "elevation_m": 130.51
+   },
+   {
+    "distance_m": 19368.9,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 19398.9,
+    "elevation_m": 130.5
+   },
+   {
+    "distance_m": 19428.9,
+    "elevation_m": 130.43
+   },
+   {
+    "distance_m": 19458.9,
+    "elevation_m": 130.39
+   },
+   {
+    "distance_m": 19488.9,
+    "elevation_m": 130.29
+   },
+   {
+    "distance_m": 19518.8,
+    "elevation_m": 130.23
+   },
+   {
+    "distance_m": 19548.8,
+    "elevation_m": 130.15
+   },
+   {
+    "distance_m": 19578.8,
+    "elevation_m": 130.1
+   },
+   {
+    "distance_m": 19608.8,
+    "elevation_m": 130.08
+   },
+   {
+    "distance_m": 19638.8,
+    "elevation_m": 130.12
+   },
+   {
+    "distance_m": 19668.8,
+    "elevation_m": 130.17
+   },
+   {
+    "distance_m": 19698.7,
+    "elevation_m": 130.25
+   },
+   {
+    "distance_m": 19728.7,
+    "elevation_m": 130.34
+   },
+   {
+    "distance_m": 19758.7,
+    "elevation_m": 130.38
+   },
+   {
+    "distance_m": 19788.7,
+    "elevation_m": 130.31
+   },
+   {
+    "distance_m": 19818.7,
+    "elevation_m": 130.2
+   },
+   {
+    "distance_m": 19848.7,
+    "elevation_m": 130.07
+   },
+   {
+    "distance_m": 19878.6,
+    "elevation_m": 129.97
+   },
+   {
+    "distance_m": 19908.6,
+    "elevation_m": 129.95
+   },
+   {
+    "distance_m": 19938.6,
+    "elevation_m": 130.03
+   },
+   {
+    "distance_m": 19968.6,
+    "elevation_m": 130.15
+   },
+   {
+    "distance_m": 19998.6,
+    "elevation_m": 130.28
+   }
+  ],
+  "full_tank_level_m": null,
+  "buildings_inside_ftl": null,
+  "contours_url": null
+ },
+ "flow": null,
+ "gate": {
+  "passed": false,
+  "max_verdict": "Cannot tell from space",
+  "checks": [
+   {
+    "name": "feature_width",
+    "passed": false,
+    "detail": "The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.",
+    "value": 10.5,
+    "threshold": 20.0
+   },
+   {
+    "name": "cloud_cover",
+    "passed": true,
+    "detail": "0% of the area has no clear view; the limit is 30%.",
+    "value": 0.0,
+    "threshold": 30.0
+   },
+   {
+    "name": "recency",
+    "passed": true,
+    "detail": "The latest clear image is 203 days after the claimed completion; at least 60 days are needed.",
+    "value": 203.0,
+    "threshold": 60.0
+   }
+  ]
+ },
+ "verdict": {
+  "claim_id": "claim-3b8637bd7b",
+  "value": "Cannot tell from space",
+  "confidence": 0.2,
+  "summary": "Satellite evidence does not show either way whether the 19.999 km audited was built.",
+  "reasons": [
+   "The claim states no length, so this covers only the line that was audited.",
+   "The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.",
+   "Ground beside the road changed almost as often as a new road would: the two dates differ by season, so this pair of images cannot tell. Compare the same green-crop season."
+  ]
+ },
+ "narrative": "Satellite evidence does not show either way whether the 19.999 km audited was built.\n\nThis evidence dossier reviews the road at Ganga Expressway, Hardoi, completed on 2026-04-29. Satellite evidence does not show either way whether the 19.999 km audited was built. The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m. The latest clear image is 203 days after the claimed completion; at least 60 days are needed. The verdict is Cannot tell from space, and its main limitation is that the feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.\n\nNote: 1 statement(s) were removed by the automated evidence check.",
+ "rti_draft": "To: The Public Information Officer, [name of the department or implementing agency], Ganga Expressway, Hardoi\n\nSubject: Application under section 6(1) of the Right to Information Act, 2005\n\nSir/Madam,\n\nI request information about the following public work: \"road at Ganga Expressway, Hardoi, completed 2026-04-29\"\nLocation: Ganga Expressway, Hardoi (area between latitude 27.2245 to 27.3599, longitude 79.8330 to 79.9613), stated completion date 2026-04-29.\n\nSatellite evidence does not show whether this work was carried out. Satellite evidence does not show either way whether the 19.999 km audited was built. The images compared are Sentinel-2 scenes dated 2022-12-12 and 2026-11-18. This is a request for records, not an allegation.\n\nPlease provide certified copies of:\n1. The completion certificate of the work, with its date and the certifying officer.\n2. The measurement book entries for the work.\n3. The administrative and technical sanction, with the sanctioned length, area or depth.\n4. The work order, the name of the contractor and the payments made to date.\n5. The latitude and longitude of the start and end points, and any geo-tagged photographs.\n\nIf any of this information is held by another public authority, please transfer the application under section 6(3) and inform me. Please reply within 30 days as required by section 7(1). I enclose the application fee prescribed under the applicable RTI rules.\n\nName: [your name]\nAddress: [your address]\nDate: [date]\nSignature:\n",
+ "sources": [
+  {
+   "title": "Ganga Expressway boosts business for transporters and tour and travel operators",
+   "url": "https://www.prokerala.com/news/articles/a1827751.html"
+  }
+ ],
+ "events": [
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 1,
+   "timestamp": "2026-12-12T10:51:38.503851Z",
+   "tool": "find_claim_sources",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 2,
+   "timestamp": "2026-12-12T10:51:38.504379Z",
+   "tool": "find_claim_sources",
+   "status": "ok",
+   "args": {},
+   "summary": "1 source(s). Sources supplied with the claim.",
+   "duration_ms": 0
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 3,
+   "timestamp": "2026-12-12T10:51:38.508096Z",
+   "tool": "get_geometry",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 4,
+   "timestamp": "2026-12-12T10:51:38.517916Z",
+   "tool": "get_geometry",
+   "status": "ok",
+   "args": {},
+   "summary": "OSM road matched by name, 20.0 km (first part of a 31.8 km line)",
+   "duration_ms": 9
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 5,
+   "timestamp": "2026-12-12T10:51:39.341491Z",
+   "tool": "fetch_imagery",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 6,
+   "timestamp": "2026-12-12T10:57:57.421442Z",
+   "tool": "fetch_imagery",
+   "status": "ok",
+   "args": {},
+   "summary": "Sentinel-2 L2A cloud-masked composites: before 2022-12-12, after 2026-11-18",
+   "duration_ms": 394351
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 7,
+   "timestamp": "2026-12-12T10:57:58.334900Z",
+   "tool": "road_corridor",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 8,
+   "timestamp": "2026-12-12T10:58:58.205632Z",
+   "tool": "road_corridor",
+   "status": "ok",
+   "args": {},
+   "summary": "New surface on 0.0 km; steepest gradient 2.37%",
+   "duration_ms": 62308
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 9,
+   "timestamp": "2026-12-12T10:58:58.928412Z",
+   "tool": "decide_verdict",
+   "status": "ok",
+   "args": {},
+   "summary": "Cannot tell from space: Satellite evidence does not show either way whether the 19.999 km audited was built.",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 10,
+   "timestamp": "2026-12-12T10:58:58.928448Z",
+   "tool": "look_at_images",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 11,
+   "timestamp": "2026-12-12T10:59:15.878484Z",
+   "tool": "look_at_images",
+   "status": "ok",
+   "args": {
+    "observations": [
+     {
+      "image": "overlay",
+      "description": "Orange line showing a linear construction with labeled kilometer markers from km 1 to km 19.",
+      "box_2d": [
+       72,
+       70,
+       966,
+       946
+      ]
+     }
+    ]
+   },
+   "summary": "Gemini described 1 visible feature(s)",
+   "duration_ms": 18194
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 12,
+   "timestamp": "2026-12-12T10:59:15.879131Z",
+   "tool": "write_narrative",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 13,
+   "timestamp": "2026-12-12T10:59:16.852636Z",
+   "tool": "write_narrative",
+   "status": "ok",
+   "args": {},
+   "summary": "Findings drafted",
+   "duration_ms": 973
+  },
+  {
+   "run_id": "audit-f2672955e7de",
+   "seq": 14,
+   "timestamp": "2026-12-12T10:59:16.853432Z",
+   "tool": "check_numbers",
+   "status": "ok",
+   "args": {
+    "flags": [
+     "Removed a sentence with figures no measurement produced: 19"
+    ]
+   },
+   "summary": "1 sentence(s) removed",
+   "duration_ms": null
+  }
+ ]
+}
