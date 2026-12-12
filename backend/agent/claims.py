@@ -21,7 +21,7 @@ from . import cases, config
 from .llm import Gemini, GeminiUnavailable
 from .numbers import number_values
 
-MAX_TEXT = 8000
+MAX_TEXT = 300
 MAX_SOURCES = 5
 
 

@@ -14,6 +14,7 @@ import httpx
 
 from backend.agent import auditor, geometry
 from backend.agent.llm import Gemini, GeminiUnavailable
+from backend.core.quota import redact_secrets
 from backend.contract import (
     AuditEvent,
     CandidateClaim,
@@ -52,6 +53,7 @@ def run_hunt(
     audit_fn=None,
     emit: Callable[[AuditEvent], None] | None = None,
     today: dt.date | None = None,
+    raise_on_gemini_error: bool = False,
 ) -> Watchlist:
     """Discover, validate, score, and queue top N checkable claims for a region."""
     active_locate = locate_fn if locate_fn is not None else geometry.locate
@@ -178,7 +180,9 @@ def run_hunt(
         try:
             result = extract.extract_from_window(window, gemini, seen_keys=seen_keys)
         except GeminiUnavailable as error:
-            emit_event("extracted", "error", str(error)[:200], {"url": window.url}, started=t3)
+            if raise_on_gemini_error:
+                raise
+            emit_event("extracted", "error", redact_secrets(str(error))[:200], {"url": window.url}, started=t3)
             continue
         for rej in result.rejected:
             rejected.append(rej)
@@ -264,7 +268,7 @@ def run_hunt(
                 started=t_audit,
             )
         except Exception as error:
-            msg = str(error)[:200] or type(error).__name__
+            msg = redact_secrets(str(error))[:200] or type(error).__name__
             items[idx] = item.model_copy(
                 update={"queued": True, "claim_id": structured_claim.id, "audit_error": msg}
             )

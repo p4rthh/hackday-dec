@@ -2,24 +2,25 @@
 
 from __future__ import annotations
 
-import json
+import concurrent.futures
 import logging
-import queue
 import threading
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, ValidationError
 
-from backend.contract import Claim, Dossier, Geometry
+from backend.contract import AuditEvent, Claim, Dossier, Geometry
+from backend.core import quota
+from backend.core.quota import redact_secrets
+from backend.core.stream import replay_events, stream_sse
 from backend.dossier import store
 
-from . import claims, config, demo
+from . import cases, claims, config, demo, geometry
 from .auditor import run_audit
 from .llm import GeminiUnavailable
 
-KEEPALIVE_S = 10
 router = APIRouter(prefix="/agent", tags=["agent"])
 log = logging.getLogger(__name__)
 
@@ -41,25 +42,91 @@ def _claim_from_text(text: str) -> Claim:
     try:
         claim = claims.extract_claim(text)
     except claims.NotAClaim as error:
-        raise HTTPException(422, str(error)) from error
+        raise HTTPException(422, redact_secrets(str(error))) from error
     except GeminiUnavailable as error:
-        raise HTTPException(503, f"Claim reading needs Gemini. {error}") from error
+        raise HTTPException(503, redact_secrets(f"Claim reading needs Gemini. {error}")) from error
     store.save_claim(claim)
     return claim
 
 
 @router.post("/claim")
-def post_claim(request: ClaimRequest) -> Claim:
+def post_claim(request: ClaimRequest, http_request: Request) -> Claim:
     if config.demo():
         try:
             return demo.pick(text=request.text).claim
         except LookupError as error:
             raise HTTPException(404, str(error)) from error
+    if config.live_requested():
+        matched = cases.match_text(request.text)
+        if matched:
+            return matched.claim
+        lease, reason = quota.quota.acquire("claim", quota.client_ip(http_request))
+        if lease is None:
+            status = 503 if reason == "missing_key" else 429
+            raise HTTPException(status, "Live claim extraction quota reached")
+        try:
+            return _claim_from_text(request.text)
+        except HTTPException:
+            raise
+        except Exception as error:
+            log.error("Claim intake failed: %s", redact_secrets(str(error)))
+            raise HTTPException(503, "Claim reading is temporarily unavailable") from error
+        finally:
+            lease.release()
     return _claim_from_text(request.text)
 
 
-def _prepare(request: AuditRequest):
-    """A function that runs the audit, after rejecting anything that can be rejected up front."""
+def _validate_request(request: AuditRequest) -> dict[str, tuple[str, str]]:
+    if request.claim is not None and len(request.claim.text) > claims.MAX_TEXT:
+        raise HTTPException(422, f"Claim text must be at most {claims.MAX_TEXT} characters")
+    if request.geometry is not None:
+        try:
+            geometry.validate_geometry(request.geometry)
+        except LookupError as error:
+            raise HTTPException(422, str(error)) from error
+    windows: dict[str, tuple[str, str]] = {}
+    for name in ("before", "after"):
+        window = getattr(request, name)
+        if window:
+            if window[0] > window[1]:
+                raise HTTPException(422, f"The {name} window starts after it ends")
+            windows[name] = tuple(d.isoformat() for d in window)
+    return windows
+
+
+def _find_known_recording(request: AuditRequest) -> Dossier | None:
+    key = request.case or (request.claim.id if request.claim else None)
+    try:
+        return demo.pick(key, text=request.text)
+    except LookupError:
+        return None
+
+
+def _replay_fallback(
+    emit,
+    known: Dossier | None,
+    *,
+    announce_quota: bool,
+    start_seq: int = 1,
+) -> Dossier:
+    recorded = known or demo.pick()
+    store.save(recorded)
+    replay_events(
+        recorded.events,
+        emit,
+        run_id=recorded.id,
+        delay_fn=demo.delay,
+        sleep_fn=demo.time.sleep,
+        announce_quota=announce_quota,
+        start_seq=start_seq,
+    )
+    return recorded
+
+
+def _prepare(request: AuditRequest, client_ip: str = "unknown"):
+    """Return a runner after validating inputs and checking demo/live mode."""
+    windows = _validate_request(request)
+
     if config.demo():
         try:
             recorded = demo.pick(
@@ -75,6 +142,70 @@ def _prepare(request: AuditRequest):
 
         return replay
 
+    if config.live_requested():
+        known = _find_known_recording(request)
+        lease, _ = quota.quota.acquire("audit", client_ip)
+        if lease is None:
+            return lambda emit: _replay_fallback(emit, known, announce_quota=(known is None))
+
+        claim_from_case: Claim | None = None
+        if request.claim is None and request.case:
+            claim_from_case = store.case_claim(request.case)
+            if claim_from_case is None:
+                lease.release()
+                raise HTTPException(404, f"There is no case or claim '{request.case}'")
+        elif request.claim is None and not request.text:
+            lease.release()
+            raise HTTPException(422, "Send a claim, its text, or a case id")
+
+        def live_run(emit):
+            seq_lock = threading.Lock()
+            emitted = 0
+
+            def tracked_emit(event: AuditEvent) -> None:
+                nonlocal emitted
+                with seq_lock:
+                    emitted += 1
+                emit(event)
+
+            try:
+                claim = request.claim or claim_from_case
+                if claim is None and request.text:
+                    matched = cases.match_text(request.text)
+                    claim = matched.claim if matched else claims.extract_claim(request.text)
+                    store.save_claim(claim)
+                return run_audit(
+                    claim,
+                    geometry=request.geometry,
+                    emit=tracked_emit,
+                    raise_on_initial_gemini_error=True,
+                    **windows,
+                )
+            except GeminiUnavailable:
+                return _replay_fallback(
+                    tracked_emit,
+                    known,
+                    announce_quota=(known is None),
+                    start_seq=emitted + 1,
+                )
+            except claims.NotAClaim as error:
+                raise LookupError(redact_secrets(str(error))) from error
+            except LookupError:
+                raise
+            except Exception as error:
+                log.error("Live audit failed, falling back to recorded run: %s", redact_secrets(str(error)))
+                return _replay_fallback(
+                    tracked_emit,
+                    known,
+                    announce_quota=(known is None),
+                    start_seq=emitted + 1,
+                )
+            finally:
+                lease.release()
+
+        live_run._live_known = known  # type: ignore[attr-defined]
+        return live_run
+
     claim = request.claim
     if claim is None and request.case:
         claim = store.case_claim(request.case)
@@ -84,62 +215,37 @@ def _prepare(request: AuditRequest):
         claim = _claim_from_text(request.text)
     if claim is None:
         raise HTTPException(422, "Send a claim, its text, or a case id")
-    windows = {}
-    for name in ("before", "after"):
-        window = getattr(request, name)
-        if window:
-            if window[0] > window[1]:
-                raise HTTPException(422, f"The {name} window starts after it ends")
-            windows[name] = tuple(d.isoformat() for d in window)
     return lambda emit: run_audit(claim, geometry=request.geometry, emit=emit, **windows)
 
 
 @router.post("/audit")
-def post_audit(request: AuditRequest) -> Dossier:
-    run = _prepare(request)
+def post_audit(request: AuditRequest, http_request: Request) -> Dossier:
+    run = _prepare(request, quota.client_ip(http_request))
+    if config.live_requested():
+        known = getattr(run, "_live_known", _find_known_recording(request))
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        future = executor.submit(run, lambda event: None)
+        try:
+            return future.result(timeout=quota.run_timeout_s())
+        except LookupError as error:
+            raise HTTPException(422, redact_secrets(str(error))) from error
+        except (concurrent.futures.TimeoutError, Exception) as error:
+            log.error("Live audit fallback: %s", redact_secrets(str(error) or type(error).__name__))
+            try:
+                return _replay_fallback(lambda event: None, known, announce_quota=(known is None))
+            except LookupError as fallback_error:
+                raise HTTPException(503, "Live quota reached and no recorded run is available") from fallback_error
+        finally:
+            executor.shutdown(wait=False)
     try:
         return run(lambda event: None)
     except LookupError as error:
-        raise HTTPException(422, str(error)) from error
-
-
-def _sse(event: str, data: str) -> str:
-    return f"event: {event}\ndata: {data}\n\n"
-
-
-def _stream(run):
-    """Run the audit on a thread and yield each event as it is emitted."""
-    items: queue.Queue = queue.Queue()
-
-    def work():
-        try:
-            dossier = run(lambda e: items.put(_sse("audit", e.model_dump_json())))
-            items.put(_sse("dossier", dossier.model_dump_json()))
-        except LookupError as error:
-            items.put(_sse("failed", _message(str(error))))
-        except Exception:
-            log.exception("Audit failed")
-            items.put(_sse("failed", _message("The audit failed unexpectedly")))
-        items.put(None)
-
-    threading.Thread(target=work, daemon=True).start()
-    while True:
-        try:
-            item = items.get(timeout=KEEPALIVE_S)
-        except queue.Empty:
-            yield ": keep-alive\n\n"
-            continue
-        if item is None:
-            return
-        yield item
-
-
-def _message(text: str) -> str:
-    return json.dumps({"message": text})
+        raise HTTPException(422, redact_secrets(str(error))) from error
 
 
 @router.get("/audit/stream")
 def get_audit_stream(
+    http_request: Request,
     case: str | None = None,
     text: str | None = Query(None, max_length=claims.MAX_TEXT),
     claim_id: str | None = None,
@@ -149,7 +255,25 @@ def get_audit_stream(
         request = AuditRequest(text=text, case=claim_id or case)
     except ValidationError as error:
         raise HTTPException(422, "Invalid request") from error
+    runner = _prepare(request, quota.client_ip(http_request))
+    live_mode = config.live_requested()
+    known = getattr(runner, "_live_known", None)
     return StreamingResponse(
-        _stream(_prepare(request)), media_type="text/event-stream",
+        stream_sse(
+            runner,
+            result_event="dossier",
+            user_errors=(LookupError,),
+            unexpected_message="The audit failed unexpectedly",
+            log=log,
+            redact_fn=redact_secrets,
+            timeout_s=quota.run_timeout_s() if live_mode else None,
+            on_timeout=(
+                (lambda emit, seq: _replay_fallback(emit, known, announce_quota=(known is None), start_seq=seq))
+                if live_mode
+                else None
+            ),
+            timeout_message="The audit timed out",
+        ),
+        media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

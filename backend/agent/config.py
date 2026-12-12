@@ -5,26 +5,30 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-
+from backend.core import quota
 from backend.core.stac import cache_dir
 
 DEV_MODEL = "gemini-3.5-flash-lite"
-SHARED_ENV = Path.home() / ".config" / ".env"
 
 
 def api_key() -> str | None:
-    if not os.environ.get("GEMINI_API_KEY") and SHARED_ENV.is_file():
-        load_dotenv(SHARED_ENV)
-    return os.environ.get("GEMINI_API_KEY") or None
+    return quota.env_api_key()
 
 
 def model() -> str:
-    return os.environ.get("GEMINI_MODEL") or DEV_MODEL
+    return (os.environ.get("GEMINI_MODEL") or "").strip() or DEV_MODEL
+
+
+def live_requested() -> bool:
+    return quota.live_requested()
+
+
+def live() -> bool:
+    return quota.is_live()
 
 
 def demo() -> bool:
-    return os.environ.get("GEOAUDIT_DEMO") == "1"
+    return os.environ.get("GEOAUDIT_DEMO") == "1" and not live_requested()
 
 
 def subdir(name: str) -> Path:

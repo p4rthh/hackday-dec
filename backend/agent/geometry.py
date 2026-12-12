@@ -14,10 +14,11 @@ import threading
 import time
 
 import httpx
-from shapely.geometry import LineString, Point, mapping, shape
+from shapely.geometry import LineString, Point, box, mapping, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
 from backend.contract import AOI, Claim, ClaimType, Geometry
+from backend.core.bounds import MAX_AOI_AREA_M2, MAX_AOI_BBOX_AREA_M2, is_inside_india
 from backend.core.indices import utm_crs_for
 from backend.core.stac import project_aoi
 from backend.roads.corridor import to_lonlat, to_utm
@@ -53,7 +54,7 @@ def _get_json(method: str, url: str, **kwargs):
             time.sleep(max(0.0, 1.0 - (time.monotonic() - _last_request)))
             _last_request = time.monotonic()
         try:
-            response = httpx.request(method, url, headers={"User-Agent": USER_AGENT}, timeout=90, **kwargs)
+            response = httpx.request(method, url, headers={"User-Agent": USER_AGENT}, timeout=30, **kwargs)
         except httpx.HTTPError as error:
             raise NotLocated(f"OpenStreetMap could not be reached ({type(error).__name__})") from error
         if response.status_code < 500 and response.status_code != 429:
@@ -207,14 +208,35 @@ def _waterway(claim: Claim, lat: float, lon: float, words: list[str]):
     return longest, _typical(widths), "OSM waterway matched by name"
 
 
-def _build(claim: Claim, geom, origin: str, width: float | None) -> AOI:
-    if geom.geom_type in ("Polygon", "MultiPolygon", "LineString", "MultiLineString"):
-        geom = geom.simplify(0.00005)
+def _check_bounds(geom) -> tuple[float, float, float, float]:
     west, south, east, north = geom.bounds
     if not (math.isfinite(west) and -180 <= west <= east <= 180 and -80 <= south <= north <= 84):
         raise NotLocated("Geometry coordinates must be [longitude, latitude]")
+    if not is_inside_india(west, south, east, north):
+        raise NotLocated("Audit area must be inside India")
     if (east - west) > 0.5 or (north - south) > 0.5:
         raise NotLocated("The area is too large to audit (more than about 50 km across)")
+    if geom.geom_type in ("Polygon", "MultiPolygon") and to_utm_area(geom) > MAX_AOI_AREA_M2:
+        raise NotLocated("The area is too large to audit (over 50 sq km)")
+    if to_utm_area(box(west, south, east, north)) > MAX_AOI_BBOX_AREA_M2:
+        raise NotLocated("The area bounding box is too large to audit")
+    return west, south, east, north
+
+
+def validate_geometry(geometry: Geometry) -> None:
+    try:
+        geom = shape(geometry.model_dump())
+    except (ValueError, TypeError, IndexError, AttributeError) as error:
+        raise NotLocated("The supplied geometry is not valid GeoJSON") from error
+    if geom.is_empty:
+        raise NotLocated("The supplied geometry is empty")
+    _check_bounds(geom)
+
+
+def _build(claim: Claim, geom, origin: str, width: float | None) -> AOI:
+    if geom.geom_type in ("Polygon", "MultiPolygon", "LineString", "MultiLineString"):
+        geom = geom.simplify(0.00005)
+    west, south, east, north = _check_bounds(geom)
     geometry = json.loads(json.dumps(mapping(geom)))
     digest = hashlib.sha1(json.dumps(geometry, sort_keys=True).encode()).hexdigest()[:10]
     return AOI(

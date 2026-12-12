@@ -12,10 +12,12 @@ FIXTURES = sorted((ROOT / "contract" / "fixtures").glob("*.sample.json"))
 BY_NAME = {m.__name__.lower(): m for m in MODELS}
 
 
-def test_health():
+def test_health(monkeypatch):
+    monkeypatch.delenv("GEOAUDIT_LIVE", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     response = TestClient(app).get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "ok", "live": False, "remaining_today": 0}
 
 
 @pytest.mark.parametrize("path", FIXTURES, ids=lambda p: p.name)

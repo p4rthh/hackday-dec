@@ -18,6 +18,7 @@ import planetary_computer
 import pystac_client
 from odc.stac import configure_rio, load as odc_load
 from pyproj import Transformer
+from pystac_client.stac_api_io import StacApiIO
 from rasterio.features import geometry_mask
 from shapely.geometry import mapping, shape
 from shapely.geometry.base import BaseGeometry
@@ -84,7 +85,7 @@ def _lonlat_bbox(crs: str, bounds) -> list[float]:
 
 
 def _search(collection: str, bbox, window: tuple[str, str] | None = None, query=None) -> list:
-    catalog = pystac_client.Client.open(STAC_URL)
+    catalog = pystac_client.Client.open(STAC_URL, stac_io=StacApiIO(timeout=30))
     search = catalog.search(
         collections=[collection],
         bbox=bbox,

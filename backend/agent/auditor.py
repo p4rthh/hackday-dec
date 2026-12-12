@@ -19,6 +19,7 @@ from backend.contract import (
     AuditEvent, Claim, ClaimType, Dossier, GateResult, Geometry, VerdictValue,
 )
 from backend.core import gate as honesty
+from backend.core.quota import redact_secrets
 from backend.dossier import rti, store
 
 from . import cases, narrative, numbers, tools, verdict
@@ -187,13 +188,16 @@ class Run:
                 for call in calls
             ]))
 
-    def investigate(self) -> None:
+    def investigate(self, *, raise_on_initial_gemini_error: bool = False) -> None:
         try:
             if not self.ctx.llm:
                 raise GeminiUnavailable("Gemini is switched off")
             self.agent_loop()
         except GeminiUnavailable as error:
-            self.event("gemini", "error", f"{error}. Running the fixed audit plan instead."[:300])
+            if raise_on_initial_gemini_error and not self.events:
+                raise
+            msg = redact_secrets(f"{error}. Running the fixed audit plan instead.")[:300]
+            self.event("gemini", "error", msg)
         for name in self.plan:
             if name not in self.ctx.done and name in self.specs:
                 self.call(name)
@@ -239,7 +243,7 @@ def _write(run: Run, verdict_, gate: GateResult) -> str:
             run.event("look_at_images", "ok", f"Gemini described {len(observations)} visible feature(s)",
                       {"observations": [o.model_dump() for o in observations]}, started)
         except GeminiUnavailable as error:
-            run.event("look_at_images", "error", str(error)[:200], started=started)
+            run.event("look_at_images", "error", redact_secrets(str(error))[:200], started=started)
 
     claim = ctx.claim.model_dump(mode="json", include={"text", "place", "type", "quantity", "completion_date"})
     facts = {
@@ -264,7 +268,7 @@ def _write(run: Run, verdict_, gate: GateResult) -> str:
             text = narrative.write(facts, ctx.llm)
             run.event("write_narrative", "ok", "Findings drafted", started=started)
         except GeminiUnavailable as error:
-            run.event("write_narrative", "error", str(error)[:200], started=started)
+            run.event("write_narrative", "error", redact_secrets(str(error))[:200], started=started)
     seen = " ".join(f"In the {o.image} image: {o.description.rstrip('.')}." for o in observations)
     checked, flags = numbers.check_narrative(text, allowed)
     seen, seen_flags = numbers.check_narrative(seen, allowed)
@@ -290,6 +294,7 @@ def run_audit(
     registry: Registry | None = None,
     emit: Callable[[AuditEvent], None] | None = None,
     today: dt.date | None = None,
+    raise_on_initial_gemini_error: bool = False,
 ) -> Dossier:
     """Audit one claim and store the dossier. Raises LookupError when the site cannot be located."""
     ctx = AuditContext(
@@ -297,7 +302,7 @@ def run_audit(
         before=before, after=after, today=today,
     )
     run = Run(ctx, registry or tools.default_registry(), emit)
-    run.investigate()
+    run.investigate(raise_on_initial_gemini_error=raise_on_initial_gemini_error)
     if ctx.aoi is None:
         reason = next((e.summary for e in reversed(run.events)
                        if e.tool == "get_geometry" and e.status == "error"), "")

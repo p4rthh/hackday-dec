@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from shapely.geometry import LineString
 
 from backend.contract import Geometry
+from backend.core.bounds import is_inside_india
 
 from ..core.stac import cache_dir
 from .audit import audit_road
@@ -49,6 +50,8 @@ def _line(geometry: Geometry) -> LineString:
         raise HTTPException(422, "centreline coordinates are not [longitude, latitude] pairs") from error
     if not (-180 <= min_lon <= max_lon <= 180 and -80 <= min_lat <= max_lat <= 84):
         raise HTTPException(422, "centreline coordinates must be [longitude, latitude]")
+    if not is_inside_india(min_lon, min_lat, max_lon, max_lat):
+        raise HTTPException(422, "centreline must be inside India")
     length_km = to_utm(line)[0].length / 1000
     if not MIN_LINE_KM <= length_km <= MAX_LINE_KM:
         raise HTTPException(
