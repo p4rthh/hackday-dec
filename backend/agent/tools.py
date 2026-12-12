@@ -63,8 +63,9 @@ def find_claim_sources(ctx: AuditContext) -> dict:
 
 
 def get_geometry(ctx: AuditContext) -> dict:
-    if ctx.case:
-        ctx.aoi = AOI.model_validate(ctx.case.result()["aoi"])
+    cached = ctx.case.result() if ctx.case else None
+    if cached and cached.get("aoi") is not None:
+        ctx.aoi = AOI.model_validate(cached["aoi"])
         note = "Site geometry from the cached case"
     elif ctx.geometry:
         ctx.aoi = geometry.user_aoi(ctx.claim, ctx.geometry)
@@ -95,7 +96,15 @@ def _scene_data(scene: Scene) -> dict:
 
 def fetch_imagery(ctx: AuditContext) -> dict:
     if ctx.case:
-        change = ChangeResult.model_validate(ctx.case.result()["change"])
+        cached = ctx.case.result() or {}
+        if cached.get("change") is None:
+            why = (
+                "Drain/flow case uses terrain elevation profile and has no cached change imagery."
+                if ctx.claim.type in FLOWS or "flow" in cached
+                else "Cached case has no satellite change imagery."
+            )
+            return {"skipped": True, "reason": why, "summary": f"Skipped imagery: {why}"}
+        change = ChangeResult.model_validate(cached["change"])
         ctx.use_case_images()
         before, after = change.before, change.after
         note = "Cached Sentinel-2 composites"
@@ -179,9 +188,11 @@ def compute_change(ctx: AuditContext) -> dict:
     for mask, colour in ((gained, (0, 150, 255)), (lost, (255, 61, 61)), (built, (255, 193, 7))):
         big = np.kron(mask, np.ones((scale, scale), dtype=bool))
         image[big] = (image[big] * 0.4 + np.array(colour) * 0.6).astype("uint8")
-    ctx.out_dir.mkdir(parents=True, exist_ok=True)
-    ctx.images["overlay"] = ctx.out_dir / "overlay.png"
-    Image.fromarray(image).save(ctx.images["overlay"], optimize=True)
+    preserve_authoritative = ctx.change_tool == "lake_audit"
+    if not preserve_authoritative:
+        ctx.out_dir.mkdir(parents=True, exist_ok=True)
+        ctx.images["overlay"] = ctx.out_dir / "overlay.png"
+        Image.fromarray(image).save(ctx.images["overlay"], optimize=True)
 
     ha_before, ha_after = round(area_ha(water_before, grid), 2), round(area_ha(water_after, grid), 2)
     numbers = [
@@ -197,11 +208,12 @@ def compute_change(ctx: AuditContext) -> dict:
               image_url=f"{ctx.url_prefix}/{n}.png")
         for n, d, c in zip(("before", "after"), dates, (before, after))
     ]
-    for name, composite in zip(("before", "after"), (before, after)):
-        ctx.images[name] = ctx.out_dir / f"{name}.png"
-        if not ctx.images[name].is_file():
-            true_colour(composite).save(ctx.images[name], optimize=True)
-    ctx.change = ChangeResult(
+    if not preserve_authoritative:
+        for name, composite in zip(("before", "after"), (before, after)):
+            ctx.images[name] = ctx.out_dir / f"{name}.png"
+            if not ctx.images[name].is_file():
+                true_colour(composite).save(ctx.images[name], optimize=True)
+    change = ChangeResult(
         aoi_id=aoi.id, before=scenes[0], after=scenes[1],
         changed_fraction=round(float(changed.sum() / clear.sum()), 4),
         changed_area_ha=round(area_ha(changed, grid), 2),
@@ -209,15 +221,19 @@ def compute_change(ctx: AuditContext) -> dict:
         water_area_series=[TimePoint(date=dates[0], value=ha_before), TimePoint(date=dates[1], value=ha_after)],
         overlay_url=f"{ctx.url_prefix}/overlay.png",
     )
-    ctx.merge_gate(gate.check(
+    gate_result = gate.check(
         feature_width_m=aoi.width_m,
         cloud_fraction=max(before.cloud_fraction, after.cloud_fraction),
         after_date=after.latest_date,
         claim_date=ctx.claim.completion_date,
-    ))
+    )
+    if not preserve_authoritative:
+        ctx.change = change
+        ctx.change_tool = "compute_change"
+        ctx.merge_gate(gate_result)
     return {
-        "change": _measured(ctx.change),
-        "gate": ctx.gate.model_dump(mode="json"),
+        "change": _measured(change),
+        "gate": (gate_result if preserve_authoritative else ctx.gate).model_dump(mode="json"),
         "summary": f"Open water {ha_before} ha before, {ha_after} ha after",
     }
 
@@ -247,7 +263,9 @@ def default_registry(*, plugins: bool = True) -> Registry:
                  fetch_imagery),
         ToolSpec("road_corridor", "Measure how much of the road corridor shows new surface, and its gradient.",
                  road_corridor, claim_types=ROAD),
-        ToolSpec("compute_change", "Measure open-water area and new built surface inside the site, before and after.",
+        ToolSpec("compute_change",
+                 "Measure open-water area and new built surface inside the site, before and after "
+                 "(fallback when lake_audit does not provide water history).",
                  compute_change, claim_types=WATER),
         _stub("lake_audit", "Lake water-spread history and encroachment inside the lake-level contour.",
               LAKES, ("change", "gate")),
