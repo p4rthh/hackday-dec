@@ -597,7 +597,7 @@ p.b-note:not(.card) {
 
 @media (min-width: 861px) and (min-height: 761px) {
   .hunt-card .hunt-feed li {
-    padding: 13px 0;
+    padding: 9px 0;
   }
   .b .hunt-card .hunt-title,
   .b .hunt-card .hunt-head span {
@@ -970,7 +970,7 @@ p.b-note:not(.card) {
   .hunt-card .hunt-feed li {
     padding: 4px 0;
   }
-  .hunt-card .hunt-title small {
+  .hunt-card .hunt-source {
     display: none;
   }
   .hunt-card .hunt-status,
@@ -1052,7 +1052,7 @@ p.b-note:not(.card) {
 
 @media (max-width: 860px) and (max-height: 740px) {
   .hunt-card .hunt-head small,
-  .hunt-card li[data-stage="dropped"],
+  .hunt-card .hunt-feed li:first-child,
   [data-layer="hunt"] .b-a > p:first-child {
     display: none;
   }

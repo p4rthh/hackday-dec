@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import Check from "@/components/Check";
-import { hasLiveApi } from "@/lib/api";
+import { apiUrl, hasLiveApi } from "@/lib/api";
 import { TOOL_LABELS, toolCalls } from "@/lib/case";
 import { CACHED_CASES, findStaticCase, type CaseUiId } from "@/lib/cases";
 import type { WatchItem } from "@/lib/hunter";
@@ -22,7 +22,7 @@ const DEFAULT_CASE = CACHED_CASES[0];
 const PANEL = 396;
 
 export default function AuditDesk() {
-  const { audit, run, reset } = useAudit();
+  const { audit, run, reset, show } = useAudit();
   const [picked, setPicked] = useState<CaseUiId | null>(DEFAULT_CASE?.uiId ?? "road");
   const [text, setText] = useState(DEFAULT_CASE?.claimText ?? "");
   const [site, setSite] = useState<Site>(roadSite);
@@ -57,13 +57,18 @@ export default function AuditDesk() {
   };
 
   /** A watchlist claim opens in the normal audit view. */
-  const open = (item: WatchItem) => {
+  const open = async (item: WatchItem) => {
     reset();
     setPicked(null);
-    setText(item.claim.text);
+    setText(item.candidate.text);
     setTab("check");
     // the example's claims are invented, so there is nothing to audit
-    if (hunt.source === "service") run({ text: item.claim.text });
+    if (hunt.source !== "service") return;
+    if (item.dossier_id) {
+      const response = await fetch(apiUrl(`/dossier/${encodeURIComponent(item.dossier_id)}`)).catch(() => null);
+      if (response?.ok) return show(await response.json());
+    }
+    run({ text: item.candidate.text });
   };
 
   return (

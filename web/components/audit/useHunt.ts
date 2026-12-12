@@ -29,7 +29,7 @@ export function useHunt() {
     );
     timers.push(
       window.setTimeout(
-        () => setHunt((h) => ({ ...h, status: "done", watchlist: EXAMPLE.watchlist })),
+        () => setHunt((h) => ({ ...h, status: "done", watchlist: EXAMPLE })),
         350 * (EXAMPLE.events.length + 1),
       ),
     );
@@ -52,9 +52,18 @@ export function useHunt() {
           body: JSON.stringify({ region }),
           signal: abort.signal,
         });
-        // not deployed (404) or not running (the proxy answers 500 or 502)
-        if ([404, 500, 502].includes(response.status)) return example(region);
-        if (!response.ok || !response.body) return fail("The hunter service did not take this district.");
+        if (!response.ok) {
+          // not running (the proxy answers 500 or 502), or not deployed (no such route)
+          if (response.status === 500 || response.status === 502) return example(region);
+          const detail = await response
+            .json()
+            .then((body) => body.detail)
+            .catch(() => null);
+          if (response.status === 404 && (!detail || detail === "Not Found")) return example(region);
+          // e.g. demo mode, which only replays recorded districts
+          return fail(typeof detail === "string" ? detail : "The hunter service did not take this district.");
+        }
+        if (!response.body) return fail("The hunter service sent nothing back.");
         let finished = false;
         await readScan(response.body, {
           event: (event) => setHunt((h) => ({ ...h, events: [...h.events, event] })),

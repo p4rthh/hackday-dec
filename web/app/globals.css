@@ -387,8 +387,8 @@ a {
     text-decoration-color 260ms ease;
 }
 
-.hunt-title small {
-  flex: none;
+.hunt-feed .hunt-source {
+  margin: 0;
   color: var(--muted);
   font-size: 0.6875rem;
 }
@@ -409,8 +409,7 @@ a {
   font-size: 0.6875rem;
 }
 
-.hunt-feed li[data-stage="rejected"] .hunt-title span,
-.hunt-feed li[data-stage="dropped"] .hunt-title span {
+.hunt-feed li[data-stage="rejected"] .hunt-title span {
   color: var(--muted);
   text-decoration-color: var(--signal);
 }

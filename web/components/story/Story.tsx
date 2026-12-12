@@ -8,7 +8,7 @@ import HuntFeed from "@/components/HuntFeed";
 import Profile from "@/components/Profile";
 import { drain, lake, lakeFigures } from "@/lib/water";
 import { claim, dossier, downloadText, formatDate, gate, metric, result } from "@/lib/case";
-import { EXAMPLE, huntItems } from "@/lib/hunter";
+import { EXAMPLE, EXAMPLE_NOTE, watchRows } from "@/lib/hunter";
 
 import AuditLog from "./panels/AuditLog";
 import Count from "./panels/Count";
@@ -195,19 +195,21 @@ function Dossier() {
   );
 }
 
-/** The scan arrives article by article as you scroll. */
+/** The claims arrive one by one as you scroll: each is read, then kept or struck out. */
 function HuntScan() {
-  const total = EXAMPLE.events.length;
-  const shown = useStory(() => Math.floor(range(progressOf("hunt"), 0, 0.82) * total + 1e-6), 0);
+  const rows = watchRows(EXAMPLE);
+  const shown = useStory(() => Math.floor(range(progressOf("hunt"), 0, 0.82) * (rows.length + 1) + 1e-6), 0);
   // the first few are already there when the beat arrives
-  const items = huntItems(EXAMPLE.events.slice(0, Math.max(shown, 3)));
+  const count = Math.max(shown, 2);
   return (
     <div className="hunt-card card">
       <p className="hunt-head">
-        <span>Example district</span>
-        <small>{EXAMPLE.note}</small>
+        <span>
+          {EXAMPLE.region} · {EXAMPLE.articles_found} articles found
+        </span>
+        <small>{EXAMPLE_NOTE}</small>
       </p>
-      <HuntFeed items={items} />
+      <HuntFeed rows={rows.slice(0, count).map((row, i) => (i === count - 1 && count <= rows.length ? { ...row, stage: "found" } : row))} />
     </div>
   );
 }
@@ -382,8 +384,8 @@ export default function Story() {
             </div>
             <div className="b b-a card">
               <p>
-                The hunter reads local news and keeps only claims that can be checked: a finished work, at a place on the
-                map. Each one set aside shows the rule that did it, and the rest go to audit.
+                The hunter reads local news and keeps only claims that are written in the article and can be checked from
+                space. Each one set aside shows the rule that did it, and the best go to audit.
               </p>
               <p className="actions">
                 <Link className="button" href="/audit?tab=hunt">

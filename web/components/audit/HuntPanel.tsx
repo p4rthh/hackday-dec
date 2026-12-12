@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import Check from "@/components/Check";
 import HuntFeed from "@/components/HuntFeed";
-import { EXAMPLE, huntItems, type WatchItem } from "@/lib/hunter";
+import { apiUrl, hasLiveApi } from "@/lib/api";
+import { EXAMPLE_NOTE, huntSteps, liveRows, watchRows, type WatchItem } from "@/lib/hunter";
 
 import type { Hunt } from "./useHunt";
 
@@ -13,11 +15,26 @@ interface Props {
   open: (item: WatchItem) => void;
 }
 
+/** Districts the service holds a recorded scan for. */
+function useRecorded(): string[] {
+  const [regions, setRegions] = useState<string[]>([]);
+  useEffect(() => {
+    if (!hasLiveApi) return;
+    fetch(apiUrl("/hunter/cases"))
+      .then((response) => (response.ok ? response.json() : []))
+      .then((cases: { region: string }[]) => setRegions(cases.map((c) => c.region)))
+      .catch(() => {});
+  }, []);
+  return regions;
+}
+
 export default function HuntPanel({ hunt, run, open }: Props) {
   const [region, setRegion] = useState(hunt.region);
-  const items = huntItems(hunt.events);
+  const recorded = useRecorded();
+  const steps = huntSteps(hunt.events);
+  const rows = hunt.watchlist ? watchRows(hunt.watchlist) : liveRows(hunt.events);
+  const checkable = hunt.watchlist?.items.filter((item) => item.checkability.checkable) ?? [];
   const running = hunt.status === "running";
-  const rejected = items.filter((i) => i.stage === "rejected" || i.stage === "dropped").length;
 
   return (
     <>
@@ -35,21 +52,29 @@ export default function HuntPanel({ hunt, run, open }: Props) {
         <input
           id="region"
           className="field"
+          list="recorded-regions"
+          maxLength={120}
           value={region}
           placeholder="District or city"
           onChange={(event) => setRegion(event.target.value)}
         />
+        <datalist id="recorded-regions">
+          {recorded.map((name) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
         <button className="button" disabled={!region.trim() || running}>
           {running ? "Hunting" : "Hunt for claims"}
         </button>
         {hunt.status === "idle" && (
           <p className="muted">
             The hunter reads local news, throws out what cannot be checked and queues the rest for audit.
+            {recorded.length > 0 && ` Recorded scans: ${recorded.join(", ")}.`}
           </p>
         )}
         {hunt.source === "example" && (
           <p className="notice" role="status">
-            The hunter service is not available, so nothing was searched for {hunt.region}. {EXAMPLE.note}
+            The hunter service is not available, so nothing was searched for {hunt.region}. {EXAMPLE_NOTE}
           </p>
         )}
         {hunt.error && (
@@ -62,16 +87,16 @@ export default function HuntPanel({ hunt, run, open }: Props) {
       {hunt.watchlist && (
         <section className="rail-part">
           <h2>Watchlist</h2>
-          {hunt.watchlist.items.length === 0 && <p className="muted">No checkable claim was found.</p>}
+          {checkable.length === 0 && <p className="muted">No checkable claim was found.</p>}
           <ol className="watch">
-            {hunt.watchlist.items.map((item) => (
-              <li key={item.claim.id}>
+            {checkable.map((item, i) => (
+              <li key={item.candidate.id}>
                 <button type="button" onClick={() => open(item)}>
-                  <span className="watch-rank num">{item.rank}</span>
-                  <span>{item.claim.text}</span>
+                  <span className="watch-rank num">{i + 1}</span>
+                  <span>{item.candidate.text}</span>
                   <small>
-                    {item.claim.type.replace("_", " ")}
-                    {item.verdict ? ` · ${item.verdict}` : ""} · Open audit
+                    {item.candidate.type.replace("_", " ")}
+                    {item.verdict ? ` · ${item.verdict.value}` : ""} · Open audit
                   </small>
                 </button>
               </li>
@@ -80,13 +105,22 @@ export default function HuntPanel({ hunt, run, open }: Props) {
         </section>
       )}
 
-      {items.length > 0 && (
+      {steps.length > 0 && (
         <section className="rail-part">
           <h2>Scan log</h2>
-          <p className="muted" aria-live="polite">
-            <span className="num">{items.length}</span> articles, <span className="num">{rejected}</span> set aside
-          </p>
-          <HuntFeed items={items} />
+          <ol className="log" aria-live="polite">
+            {steps.map((step) => (
+              <li key={step.tool} data-state={step.done ? "done" : "running"}>
+                <span className="log-mark">
+                  <Check />
+                </span>
+                <span className="log-tool">{step.tool}</span>
+                <span className="log-time">{step.done ? "" : "running"}</span>
+                <span className="log-summary">{step.summary}</span>
+              </li>
+            ))}
+          </ol>
+          <HuntFeed rows={rows} />
         </section>
       )}
     </>
