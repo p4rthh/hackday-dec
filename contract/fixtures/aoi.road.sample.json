@@ -1,0 +1,30 @@
+{
+  "id": "sample-road-aoi",
+  "claim_id": "sample-road",
+  "name": "Sample road",
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        77.5,
+        13.1
+      ],
+      [
+        77.518,
+        13.112
+      ],
+      [
+        77.532,
+        13.124
+      ]
+    ]
+  },
+  "bbox": [
+    77.5,
+    13.1,
+    77.532,
+    13.124
+  ],
+  "origin": "osm",
+  "width_m": 24
+}

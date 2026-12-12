@@ -1,0 +1,42 @@
+{
+  "aoi_id": "sample-road-aoi",
+  "before": {
+    "date": "2025-02-14",
+    "collection": "sentinel-2-l2a",
+    "cloud_cover_pct": 4.0,
+    "image_url": null
+  },
+  "after": {
+    "date": "2026-11-18",
+    "collection": "sentinel-2-l2a",
+    "cloud_cover_pct": 7.5,
+    "image_url": null
+  },
+  "changed_fraction": 0.26,
+  "changed_area_ha": 2.6,
+  "changed_length_km": 1.1,
+  "metrics": [
+    {
+      "name": "delta_ndbi",
+      "value": 0.09,
+      "unit": "index"
+    }
+  ],
+  "gaps": [
+    {
+      "type": "LineString",
+      "coordinates": [
+        [
+          77.518,
+          13.112
+        ],
+        [
+          77.532,
+          13.124
+        ]
+      ]
+    }
+  ],
+  "water_area_series": [],
+  "overlay_url": null
+}

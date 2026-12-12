@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "max_verdict": "Partly visible",
+  "checks": [
+    {
+      "name": "feature_width",
+      "passed": true,
+      "detail": "Feature is at least 20 m wide",
+      "value": 650,
+      "threshold": 20
+    },
+    {
+      "name": "cloud_cover",
+      "passed": true,
+      "detail": "Cloud cover is within the limit",
+      "value": 7.5,
+      "threshold": 30
+    },
+    {
+      "name": "dem_resolution",
+      "passed": false,
+      "detail": "30 m DEM cannot measure desilted depth",
+      "value": 30,
+      "threshold": null
+    }
+  ]
+}

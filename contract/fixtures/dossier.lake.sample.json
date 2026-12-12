@@ -1,0 +1,206 @@
+{
+  "id": "sample-lake-dossier",
+  "generated_at": "2026-12-12T08:01:00Z",
+  "claim": {
+    "id": "sample-lake",
+    "type": "desilting",
+    "text": "SAMPLE: desilting of 18 ha Sample Lake completed",
+    "place": "Sample Lake",
+    "quantity": {
+      "value": 18,
+      "unit": "ha"
+    },
+    "completion_date": "2026-05-31",
+    "sources": [
+      {
+        "title": "SAMPLE work notice (invented)",
+        "url": "https://example.org/sample-notice"
+      }
+    ]
+  },
+  "aoi": {
+    "id": "sample-lake-aoi",
+    "claim_id": "sample-lake",
+    "name": "Sample Lake",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            77.6,
+            13.05
+          ],
+          [
+            77.608,
+            13.05
+          ],
+          [
+            77.6085,
+            13.0565
+          ],
+          [
+            77.601,
+            13.057
+          ],
+          [
+            77.6,
+            13.05
+          ]
+        ]
+      ]
+    },
+    "bbox": [
+      77.6,
+      13.05,
+      77.6085,
+      13.057
+    ],
+    "origin": "osm",
+    "width_m": 650
+  },
+  "change": {
+    "aoi_id": "sample-lake-aoi",
+    "before": {
+      "date": "2025-11-20",
+      "collection": "sentinel-2-l2a",
+      "cloud_cover_pct": 4.0,
+      "image_url": null
+    },
+    "after": {
+      "date": "2026-11-20",
+      "collection": "sentinel-2-l2a",
+      "cloud_cover_pct": 7.5,
+      "image_url": null
+    },
+    "changed_fraction": 0.06,
+    "changed_area_ha": 1.1,
+    "changed_length_km": null,
+    "metrics": [
+      {
+        "name": "water_spread_change",
+        "value": 1.1,
+        "unit": "ha"
+      }
+    ],
+    "gaps": [],
+    "water_area_series": [
+      {
+        "date": "2025-11-20",
+        "value": 12.4
+      },
+      {
+        "date": "2026-11-20",
+        "value": 13.5
+      }
+    ],
+    "overlay_url": null
+  },
+  "terrain": {
+    "aoi_id": "sample-lake-aoi",
+    "dem": "cop-dem-glo-30",
+    "resolution_m": 30,
+    "elevation_min_m": 884,
+    "elevation_max_m": 897,
+    "mean_slope_deg": 2.1,
+    "max_gradient_pct": null,
+    "profile": [],
+    "full_tank_level_m": 889,
+    "buildings_inside_ftl": 14,
+    "contours_url": null
+  },
+  "flow": {
+    "aoi_id": "sample-lake-aoi",
+    "catchment_area_ha": 240,
+    "on_drainage_line": true,
+    "distance_to_drainage_m": 0,
+    "runs_downhill": null,
+    "uphill_length_m": null,
+    "profile": [],
+    "catchment": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            77.596,
+            13.046
+          ],
+          [
+            77.612,
+            13.046
+          ],
+          [
+            77.612,
+            13.062
+          ],
+          [
+            77.596,
+            13.062
+          ],
+          [
+            77.596,
+            13.046
+          ]
+        ]
+      ]
+    }
+  },
+  "gate": {
+    "passed": false,
+    "max_verdict": "Partly visible",
+    "checks": [
+      {
+        "name": "feature_width",
+        "passed": true,
+        "detail": "Feature is at least 20 m wide",
+        "value": 650,
+        "threshold": 20
+      },
+      {
+        "name": "cloud_cover",
+        "passed": true,
+        "detail": "Cloud cover is within the limit",
+        "value": 7.5,
+        "threshold": 30
+      },
+      {
+        "name": "dem_resolution",
+        "passed": false,
+        "detail": "30 m DEM cannot measure desilted depth",
+        "value": 30,
+        "threshold": null
+      }
+    ]
+  },
+  "verdict": {
+    "claim_id": "sample-lake",
+    "value": "Partly visible",
+    "confidence": 0.45,
+    "summary": "Satellite evidence shows a small increase in water spread; it cannot show desilted depth.",
+    "reasons": [
+      "Water spread rose by 1.1 ha",
+      "Depth is not observable from space"
+    ]
+  },
+  "narrative": "SAMPLE. Satellite evidence shows a small increase in water spread; it cannot show desilted depth.",
+  "rti_draft": "SAMPLE. Under the RTI Act 2005, please provide the completion certificate and measurement book for this work.",
+  "sources": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ],
+  "events": [
+    {
+      "run_id": "sample-lake-run",
+      "seq": 1,
+      "timestamp": "2026-12-12T08:00:00Z",
+      "tool": "compute_change",
+      "status": "ok",
+      "args": {
+        "aoi_id": "sample-lake-aoi"
+      },
+      "summary": "Compared before and after composites",
+      "duration_ms": 4200
+    }
+  ]
+}

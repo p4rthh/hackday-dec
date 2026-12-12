@@ -1,0 +1,17 @@
+{
+  "id": "sample-road",
+  "type": "road",
+  "text": "SAMPLE: 4.2 km road completed in Sample Village",
+  "place": "Sample Village",
+  "quantity": {
+    "value": 4.2,
+    "unit": "km"
+  },
+  "completion_date": "2026-03-31",
+  "sources": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ]
+}

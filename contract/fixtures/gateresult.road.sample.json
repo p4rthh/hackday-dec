@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "max_verdict": "Verified",
+  "checks": [
+    {
+      "name": "feature_width",
+      "passed": true,
+      "detail": "Feature is at least 20 m wide",
+      "value": 24,
+      "threshold": 20
+    },
+    {
+      "name": "cloud_cover",
+      "passed": true,
+      "detail": "Cloud cover is within the limit",
+      "value": 7.5,
+      "threshold": 30
+    }
+  ]
+}

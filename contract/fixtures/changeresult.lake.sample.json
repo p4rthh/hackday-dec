@@ -1,0 +1,37 @@
+{
+  "aoi_id": "sample-lake-aoi",
+  "before": {
+    "date": "2025-11-20",
+    "collection": "sentinel-2-l2a",
+    "cloud_cover_pct": 4.0,
+    "image_url": null
+  },
+  "after": {
+    "date": "2026-11-20",
+    "collection": "sentinel-2-l2a",
+    "cloud_cover_pct": 7.5,
+    "image_url": null
+  },
+  "changed_fraction": 0.06,
+  "changed_area_ha": 1.1,
+  "changed_length_km": null,
+  "metrics": [
+    {
+      "name": "water_spread_change",
+      "value": 1.1,
+      "unit": "ha"
+    }
+  ],
+  "gaps": [],
+  "water_area_series": [
+    {
+      "date": "2025-11-20",
+      "value": 12.4
+    },
+    {
+      "date": "2026-11-20",
+      "value": 13.5
+    }
+  ],
+  "overlay_url": null
+}

@@ -1,0 +1,12 @@
+{
+  "run_id": "sample-road-run",
+  "seq": 1,
+  "timestamp": "2026-12-12T08:00:00Z",
+  "tool": "compute_change",
+  "status": "ok",
+  "args": {
+    "aoi_id": "sample-road-aoi"
+  },
+  "summary": "Compared before and after composites",
+  "duration_ms": 4200
+}

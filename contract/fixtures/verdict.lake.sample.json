@@ -1,0 +1,10 @@
+{
+  "claim_id": "sample-lake",
+  "value": "Partly visible",
+  "confidence": 0.45,
+  "summary": "Satellite evidence shows a small increase in water spread; it cannot show desilted depth.",
+  "reasons": [
+    "Water spread rose by 1.1 ha",
+    "Depth is not observable from space"
+  ]
+}
