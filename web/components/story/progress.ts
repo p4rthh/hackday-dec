@@ -4,7 +4,7 @@
 // re-rendering React; DOM parts subscribe to the few discrete values they show.
 import { useSyncExternalStore } from "react";
 
-export const BEATS = ["hero", "claim", "compare", "audit", "verdict", "dossier", "water", "drain"] as const;
+export const BEATS = ["hero", "claim", "compare", "audit", "verdict", "dossier", "water", "drain", "hunt"] as const;
 export type Beat = (typeof BEATS)[number];
 
 /** A region of the screen left free of copy, in canvas pixels. The scene is composed into it. */

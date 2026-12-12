@@ -1,0 +1,312 @@
+{
+ "id": "example-scan",
+ "region": "Example district",
+ "generated_at": "2026-01-01T00:00:00Z",
+ "articles_found": 6,
+ "articles_fetched": 6,
+ "windows_kept": 6,
+ "articles": [
+  {
+   "title": "Ring road finished, opens to traffic",
+   "url": "https://example.org/demo/ring"
+  },
+  {
+   "title": "Town lake desilted before the monsoon",
+   "url": "https://example.org/demo/lake"
+  },
+  {
+   "title": "New storm drain completed along the bus stand",
+   "url": "https://example.org/demo/drain"
+  },
+  {
+   "title": "School building inaugurated",
+   "url": "https://example.org/demo/school"
+  },
+  {
+   "title": "Bypass work praised by residents",
+   "url": "https://example.org/demo/bypass"
+  },
+  {
+   "title": "Ring road opens to traffic, officials say",
+   "url": "https://example.org/demo/repeat"
+  }
+ ],
+ "items": [
+  {
+   "candidate": {
+    "id": "example-ring",
+    "type": "road",
+    "text": "The ring road in Example district has been completed and opened to traffic.",
+    "place": "Example district",
+    "quantity": null,
+    "raw_quantity": null,
+    "completion_date": null,
+    "raw_date": null,
+    "source": {
+     "title": "Ring road finished, opens to traffic",
+     "url": "https://example.org/demo/ring"
+    },
+    "snippet": "The ring road in Example district has been completed and opened to traffic."
+   },
+   "checkability": {
+    "claim_id": "example-ring",
+    "score": 1,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": null,
+    "expected_width_m": null,
+    "reasons": []
+   },
+   "queued": true,
+   "claim_id": "example-ring",
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": null,
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "example-lake",
+    "type": "desilting",
+    "text": "The town lake in Example district has been desilted before the monsoon.",
+    "place": "Example district",
+    "quantity": null,
+    "raw_quantity": null,
+    "completion_date": null,
+    "raw_date": null,
+    "source": {
+     "title": "Town lake desilted before the monsoon",
+     "url": "https://example.org/demo/lake"
+    },
+    "snippet": "The town lake in Example district has been desilted before the monsoon."
+   },
+   "checkability": {
+    "claim_id": "example-lake",
+    "score": 1,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": null,
+    "expected_width_m": null,
+    "reasons": []
+   },
+   "queued": true,
+   "claim_id": "example-lake",
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": null,
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "example-drain",
+    "type": "drain",
+    "text": "A new storm drain has been completed along the bus stand in Example district.",
+    "place": "Example district",
+    "quantity": null,
+    "raw_quantity": null,
+    "completion_date": null,
+    "raw_date": null,
+    "source": {
+     "title": "New storm drain completed along the bus stand",
+     "url": "https://example.org/demo/drain"
+    },
+    "snippet": "A new storm drain has been completed along the bus stand in Example district."
+   },
+   "checkability": {
+    "claim_id": "example-drain",
+    "score": 1,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": null,
+    "expected_width_m": null,
+    "reasons": []
+   },
+   "queued": true,
+   "claim_id": "example-drain",
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": null,
+   "audit_error": null
+  }
+ ],
+ "rejected": [
+  {
+   "rule": "unsupported_type",
+   "detail": "Not a supported work",
+   "text": "A new school building has been inaugurated",
+   "place": "Example district",
+   "source_url": "https://example.org/demo/school"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "The place is not named in the article",
+   "text": "The bypass near the river crossing is complete",
+   "place": "River crossing",
+   "source_url": "https://example.org/demo/bypass"
+  },
+  {
+   "rule": "duplicate",
+   "detail": "Same work as an earlier claim",
+   "text": "The ring road has opened to traffic",
+   "place": "Example district",
+   "source_url": "https://example.org/demo/repeat"
+  }
+ ],
+ "events": [
+  {
+   "run_id": "example-scan",
+   "seq": 1,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "search",
+   "status": "ok",
+   "args": {
+    "count": 6
+   },
+   "summary": "Found 6 candidate article URL(s)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 2,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "articles_fetched": 6
+   },
+   "summary": "Fetched and cleaned 6 article(s)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 3,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "filtered",
+   "status": "ok",
+   "args": {
+    "windows_kept": 6
+   },
+   "summary": "Kept 6 window(s) matching work-type, quantity, and Indian place rules",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 4,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "rejected:unsupported_type",
+   "status": "ok",
+   "args": {
+    "rule": "unsupported_type",
+    "place": "Example district",
+    "source_url": "https://example.org/demo/school"
+   },
+   "summary": "rejected: unsupported_type (Not a supported work)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 5,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "River crossing",
+    "source_url": "https://example.org/demo/bypass"
+   },
+   "summary": "rejected: ungrounded_place (The place is not named in the article)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 6,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "rejected:duplicate",
+   "status": "ok",
+   "args": {
+    "rule": "duplicate",
+    "place": "Example district",
+    "source_url": "https://example.org/demo/repeat"
+   },
+   "summary": "rejected: duplicate (Same work as an earlier claim)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 7,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "accepted": 3,
+    "rejected": 3
+   },
+   "summary": "Extracted 3 grounded claim(s); rejected 3",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 8,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "scored",
+   "status": "ok",
+   "args": {
+    "checkable": 3,
+    "total": 3
+   },
+   "summary": "Scored 3 claim(s); 3 checkable from space",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 9,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "started",
+   "args": {
+    "claim_id": "example-ring",
+    "candidate_id": "example-ring",
+    "score": 1
+   },
+   "summary": "Queued audit 1/3 for Example district",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 10,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "started",
+   "args": {
+    "claim_id": "example-lake",
+    "candidate_id": "example-lake",
+    "score": 1
+   },
+   "summary": "Queued audit 2/3 for Example district",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 11,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "started",
+   "args": {
+    "claim_id": "example-drain",
+    "candidate_id": "example-drain",
+    "score": 1
+   },
+   "summary": "Queued audit 3/3 for Example district",
+   "duration_ms": null
+  }
+ ]
+}

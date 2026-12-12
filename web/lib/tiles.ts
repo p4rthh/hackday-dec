@@ -15,6 +15,7 @@ let template: Promise<string | null> | null = null;
 const asked = new Set<string>();
 
 function tileUrls(view: View, url: string): string[] {
+  if (!Number.isFinite(view.zoom)) return [];
   const z = Math.max(0, Math.min(14, Math.floor(view.zoom)));
   const count = 2 ** z;
   // tile units covered by the screen at this camera
@@ -50,5 +51,5 @@ export async function warmTiles(views: View[]): Promise<void> {
       .catch(() => {});
     return next();
   };
-  await Promise.all(Array.from({ length: 12 }, next));
+  await Promise.all(Array.from({ length: 6 }, next));
 }

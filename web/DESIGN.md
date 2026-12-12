@@ -9,10 +9,14 @@ shadows, one warm colour for what does not add up.
   composes its subject into (`scene/camera.ts`), and copy sits on white cards in the space left over, moving
   from corner to corner between beats. Phones: heading, subject, cards, stacked.
 - Headlines sit straight on the map over a soft pool of white. Everything else sits on a card.
-- Satellite images lie flat with soft edges that melt into the basemap (`lib/feather.ts`). While one is
-  visible the camera looks straight down, on both pages: tilted, a rectangle reads as a wedge.
+- Satellite images keep crisp edges, never a fade. While one is visible the camera looks straight down, on
+  both pages: tilted, a rectangle reads as a wedge.
 - Desk: the map fills the screen; a 384 px panel floats on it; dates float along the bottom. Phones: map first.
 - One map subject per viewport. No eyebrows above headings, no card grids, no glass, gradient text or emoji.
+
+- Claim Hunter: a scan is a list, not a map. The story's last beat fades the map back for it; on the desk it
+  is the second tab of the panel. Rejected claims stay, struck through, with the rule that rejected them.
+  Until the service answers, both show invented articles and say so (`data/hunter/scan.json`).
 
 ## Colour (`app/globals.css`, `lib/basemap.ts`)
 

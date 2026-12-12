@@ -36,6 +36,103 @@
   font-size: 1.125rem;
 }
 
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.875rem var(--sans);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--text);
+}
+
+.tabs button:active {
+  transform: scale(0.98);
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--wash);
+  color: var(--text);
+  font: inherit;
+}
+
+.notice {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fdebe5;
+  color: #8a3115;
+  font-size: 0.8125rem;
+}
+
+.watch {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.watch button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.watch button:active {
+  transform: scale(0.99);
+}
+
+.watch-rank {
+  grid-row: span 2;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.watch small {
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .watch button:hover {
+    border-color: var(--accent);
+  }
+}
+
 .muted {
   color: var(--muted);
   font-size: 0.8125rem;

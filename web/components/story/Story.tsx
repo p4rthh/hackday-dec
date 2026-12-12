@@ -4,9 +4,11 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import Check from "@/components/Check";
+import HuntFeed from "@/components/HuntFeed";
 import Profile from "@/components/Profile";
 import { drain, lake, lakeFigures } from "@/lib/water";
 import { claim, dossier, downloadText, formatDate, gate, metric, result } from "@/lib/case";
+import { EXAMPLE, EXAMPLE_NOTE, watchRows } from "@/lib/hunter";
 
 import AuditLog from "./panels/AuditLog";
 import Count from "./panels/Count";
@@ -16,6 +18,8 @@ import {
   BEATS,
   beatIndex,
   emit,
+  progressOf,
+  range,
   shownIndex,
   story,
   trackScroll,
@@ -36,6 +40,7 @@ const LENGTH: Record<Beat, number> = {
   dossier: 1.8,
   water: 2.2,
   drain: 1.6,
+  hunt: 2.6,
 };
 
 /** Scroll spent moving on to the next beat, where one screen height is not enough. */
@@ -187,6 +192,25 @@ function Dossier() {
     <Slot beat="dossier">
       <DossierSheets active={active} />
     </Slot>
+  );
+}
+
+/** The claims arrive one by one as you scroll: each is read, then kept or struck out. */
+function HuntScan() {
+  const rows = watchRows(EXAMPLE);
+  const shown = useStory(() => Math.floor(range(progressOf("hunt"), 0, 0.82) * (rows.length + 1) + 1e-6), 0);
+  // the first few are already there when the beat arrives
+  const count = Math.max(shown, 2);
+  return (
+    <div className="hunt-card card">
+      <p className="hunt-head">
+        <span>
+          {EXAMPLE.region} · {EXAMPLE.articles_found} articles found
+        </span>
+        <small>{EXAMPLE_NOTE}</small>
+      </p>
+      <HuntFeed rows={rows.slice(0, count).map((row, i) => (i === count - 1 && count <= rows.length ? { ...row, stage: "found" } : row))} />
+    </div>
   );
 }
 
@@ -348,6 +372,26 @@ export default function Story() {
               </p>
               <Profile points={drain.flow.profile} label="Ground above the drain, inlet to outlet" />
               <p className="fine">{drain.detail.note}</p>
+            </div>
+          </Layer>
+
+          <Layer beat="hunt">
+            <h2 className="b b-head">
+              <Words text="Don’t have a claim? Name a district." />
+            </h2>
+            <div className="b b-b">
+              <HuntScan />
+            </div>
+            <div className="b b-a card">
+              <p>
+                The hunter reads local news and keeps only claims that are written in the article and can be checked from
+                space. Each one set aside shows the rule that did it, and the best go to audit.
+              </p>
+              <p className="actions">
+                <Link className="button" href="/audit?tab=hunt">
+                  Hunt in your district
+                </Link>
+              </p>
             </div>
           </Layer>
         </Stage>

@@ -5,36 +5,19 @@ import { useEffect, useRef, useState } from "react";
 
 import { basemap, PALETTE } from "@/lib/basemap";
 import { formatDate } from "@/lib/case";
-import { featherMask, loadImage } from "@/lib/feather";
 
 import type { Site } from "./imagery";
 
 const LAYERS = ["area", "patch", "patch-edge", "outline-casing", "outline", "drain-casing", "drain", "imagery"];
 
-/** The satellite image, soft-edged, under the measured layers. */
-async function addImagery(map: MapLibreMap, site: Site, side: "before" | "after") {
-  const image = await loadImage(site.imagery![side]).catch(() => null);
-  // the site may have changed, or the map gone, while the image loaded
-  if (!image || map.getSource("imagery") || (map as { wanted?: string }).wanted !== site.imagery![side]) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const context = canvas.getContext("2d")!;
-  context.drawImage(image, 0, 0);
-  context.globalCompositeOperation = "destination-in";
-  context.drawImage(featherMask(image.width, image.height), 0, 0);
-  map.addSource("imagery", { type: "canvas", canvas, coordinates: site.imagery!.corners, animate: false });
-  map.addLayer(
-    { id: "imagery", type: "raster", source: "imagery", paint: { "raster-fade-duration": 0 } },
-    map.getLayer("outline-casing") ? "outline-casing" : undefined,
-  );
-}
-
 function draw(map: MapLibreMap, site: Site, side: "before" | "after", measured: boolean) {
-  (map as { wanted?: string }).wanted = site.imagery?.[side];
   for (const id of LAYERS) if (map.getLayer(id)) map.removeLayer(id);
   for (const id of ["site", "imagery"]) if (map.getSource(id)) map.removeSource(id);
 
+  if (site.imagery) {
+    map.addSource("imagery", { type: "image", url: site.imagery[side], coordinates: site.imagery.corners });
+    map.addLayer({ id: "imagery", type: "raster", source: "imagery", paint: { "raster-fade-duration": 0 } });
+  }
   map.addSource("site", { type: "geojson", data: { type: "FeatureCollection", features: site.features } });
 
   const kind = (name: string) => ["==", ["get", "kind"], name] as ["==", ["get", string], string];
@@ -51,7 +34,6 @@ function draw(map: MapLibreMap, site: Site, side: "before" | "after", measured: 
   stroke("outline", "outline", PALETTE.accent, 2.2);
   stroke("drain-casing", "drain", "#ffffff", 11);
   stroke("drain", "drain", PALETTE.accent, 5.5);
-  if (site.imagery) void addImagery(map, site, side);
   if (side === "before" && site.imagery) return;
 
   stroke("area", "area", PALETTE.accent, 3);
@@ -84,7 +66,7 @@ export default function MapPane({ site, measured, inset }: { site: Site; measure
         second.jumpTo({ center: main.getCenter(), zoom: main.getZoom(), bearing: main.getBearing(), pitch: main.getPitch() }),
       );
       main.on("resize", () => second.resize());
-      Promise.all(maps.current.map((map) => new Promise((done) => map.once("load", done)))).then(() => !gone && setReady(true));
+      Promise.all(maps.current.map((map) => new Promise((done) => map.once("style.load", done)))).then(() => !gone && setReady(true));
     });
     return () => {
       gone = true;

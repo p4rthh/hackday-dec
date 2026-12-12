@@ -6,7 +6,6 @@ import segments from "@/data/ganga/segments.json";
 import centreline from "@/data/ganga/centreline.json";
 import { dossier, result, toolCalls } from "@/lib/case";
 import { PALETTE } from "@/lib/basemap";
-import { featherMask, loadImage } from "@/lib/feather";
 
 import { auditRows, range, smooth, wipePosition } from "../progress";
 import { DRAIN, SITE } from "./camera";
@@ -15,32 +14,80 @@ import { approach } from "./motion";
 const rows = toolCalls(dossier.events).map((call) => call.tool);
 type Corners = [[number, number], [number, number], [number, number], [number, number]];
 
-/** A soft-edged satellite image lying on the map, whose pixels we can repaint (wipes and fades). */
+const load = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = src;
+  });
+
+const CORNER = 0.055;
+
+/** The outline of an image's footprint with its corners rounded to match the tile. */
+function roundedOutline([nw, ne, se, sw]: Corners, aspect: number): GeoJSON.Feature {
+  const point = (u: number, v: number) => {
+    const top = [nw[0] + (ne[0] - nw[0]) * u, nw[1] + (ne[1] - nw[1]) * u];
+    const bottom = [sw[0] + (se[0] - sw[0]) * u, sw[1] + (se[1] - sw[1]) * u];
+    return [top[0] + (bottom[0] - top[0]) * v, top[1] + (bottom[1] - top[1]) * v];
+  };
+  const ru = CORNER;
+  const rv = CORNER * aspect;
+  const arc = (cu: number, cv: number, from: number) =>
+    Array.from({ length: 9 }, (_, i) => {
+      const a = ((from + i * 11.25) * Math.PI) / 180;
+      return point(cu + Math.cos(a) * ru, cv + Math.sin(a) * rv);
+    });
+  const ring = [
+    ...arc(ru, rv, 180),
+    ...arc(1 - ru, rv, 270),
+    ...arc(1 - ru, 1 - rv, 0),
+    ...arc(ru, 1 - rv, 90),
+  ];
+  return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[...ring, ring[0]]] } };
+}
+
+/** A rounded satellite tile on the map whose pixels we can repaint (wipes and fades). */
 function addTile(map: MapLibreMap, id: string, image: HTMLImageElement, corners: Corners) {
   const scale = Math.max(1, 1100 / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(image.width * scale);
   canvas.height = Math.round(image.height * scale);
   const context = canvas.getContext("2d")!;
-  const mask = featherMask(canvas.width, canvas.height);
+  context.beginPath();
+  context.roundRect(0, 0, canvas.width, canvas.height, canvas.width * CORNER);
+  context.clip();
+
+  map.addSource(`${id}-frame`, { type: "geojson", data: roundedOutline(corners, canvas.width / canvas.height) });
+  map.addLayer({
+    id: `${id}-shadow`,
+    type: "line",
+    source: `${id}-frame`,
+    paint: { "line-color": "#14233d", "line-width": 26, "line-blur": 26, "line-opacity": 0, "line-translate": [0, 10] },
+  });
   map.addSource(id, { type: "canvas", canvas, coordinates: corners, animate: false });
   map.addLayer({ id, type: "raster", source: id, paint: { "raster-opacity": 0, "raster-fade-duration": 0 } });
+  map.addLayer({
+    id: `${id}-edge`,
+    type: "line",
+    source: `${id}-frame`,
+    paint: { "line-color": "#ffffff", "line-width": 4, "line-opacity": 0 },
+  });
 
   return {
     context,
     canvas,
-    /** repaint, soften the edges, then push the new pixels to the map */
+    /** repaint, then push the new pixels to the map */
     paint(draw: () => void) {
-      context.globalCompositeOperation = "source-over";
       draw();
-      context.globalCompositeOperation = "destination-in";
-      context.drawImage(mask, 0, 0);
       const source = map.getSource<CanvasSource>(id)!;
       source.play();
       source.pause();
     },
     show(amount: number, set: Setter) {
       set(id, "raster-opacity", amount);
+      set(`${id}-edge`, "line-opacity", amount);
+      set(`${id}-shadow`, "line-opacity", amount * 0.3);
     },
   };
 }
@@ -74,7 +121,7 @@ export async function addOverlays(map: MapLibreMap) {
       "/data/bellandur/before.png",
       "/data/bellandur/after.png",
       "/data/bellandur/overlay.png",
-    ].map(loadImage),
+    ].map(load),
   );
   const road = addTile(map, "road", before, result.detail.image_corners as Corners);
   const water = addTile(map, "water-tile", lakeBefore, lake.detail.image_corners as Corners);

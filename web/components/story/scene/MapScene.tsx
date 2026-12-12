@@ -42,7 +42,8 @@ export default function MapScene({ visible }: { visible: boolean }) {
           pixelRatio: Math.min(window.devicePixelRatio, 1.5),
           maxTileCacheSize: 400,
         });
-        map.once("load", async () => {
+        // not "load", which waits for every basemap tile: a slow tile server must not hold up the audit layers
+        map.once("style.load", async () => {
           const update = await addOverlays(map!);
           if (gone) return;
           let time: number | null = null;
@@ -77,7 +78,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
             const h = Math.max(local - 1, 0);
             const { clientWidth: width, clientHeight: height } = node.current!;
             // once per screen size, after the copy has said where its free space is
-            if (warmed !== `${width}x${height}` && story.slots.drain) {
+            if (warmed !== `${width}x${height}` && story.slots.drain && map!.areTilesLoaded()) {
               warmed = `${width}x${height}`;
               warm(width, height);
             }
@@ -113,7 +114,11 @@ export default function MapScene({ visible }: { visible: boolean }) {
                   ? h < 0.5
                     ? 0.88 + 0.12 * smooth(range(h, 0.1, 0.4))
                     : 1 - smooth(range(h, 0.62, 0.95))
-                  : 0;
+                  : index === BEATS.indexOf("drain")
+                    ? 0.92 * smooth(range(h, 0.15, 0.6))
+                    : index === BEATS.indexOf("hunt")
+                      ? 0.92
+                      : 0;
             const opacity = Math.round((covered ? 1 : documents) * 100) / 100;
             if (opacity !== shade) {
               shade = opacity;
