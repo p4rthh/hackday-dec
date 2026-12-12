@@ -12,6 +12,7 @@ import type { Hunt } from "./useHunt";
 interface Props {
   hunt: Hunt;
   run: (region: string) => void;
+  example: (region: string) => void;
   open: (item: WatchItem) => void;
 }
 
@@ -28,7 +29,7 @@ function useRecorded(): string[] {
   return regions;
 }
 
-export default function HuntPanel({ hunt, run, open }: Props) {
+export default function HuntPanel({ hunt, run, example, open }: Props) {
   const [region, setRegion] = useState(hunt.region);
   const recorded = useRecorded();
   const steps = huntSteps(hunt.events);
@@ -74,13 +75,18 @@ export default function HuntPanel({ hunt, run, open }: Props) {
         )}
         {hunt.source === "example" && (
           <p className="notice" role="status">
-            The hunter service is not available, so nothing was searched for {hunt.region}. {EXAMPLE_NOTE}
+            Nothing was searched for {hunt.region}. {EXAMPLE_NOTE}
           </p>
         )}
         {hunt.error && (
-          <p className="error" role="alert">
-            {hunt.error}
-          </p>
+          <>
+            <p className="error" role="alert">
+              {hunt.error}
+            </p>
+            <button className="button button-line" type="button" onClick={() => example(hunt.region)}>
+              Show an example scan
+            </button>
+          </>
         )}
       </form>
 

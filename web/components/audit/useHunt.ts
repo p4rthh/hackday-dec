@@ -86,5 +86,5 @@ export function useHunt() {
 
   useEffect(() => () => cancel.current(), []);
 
-  return { hunt, run };
+  return { hunt, run, example };
 }

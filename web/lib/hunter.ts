@@ -1,35 +1,11 @@
 // The Claim Hunter's stream and watchlist (backend/hunter/README.md), turned into
 // what the screen shows.
 import recorded from "@/data/hunter/scan.json";
-import type { AuditEvent, ClaimType, Source, Verdict } from "@/lib/contract";
+import type { AuditEvent, Watchlist, WatchlistItem } from "@/lib/contract";
 
-// These mirror CandidateClaim, Checkability, RejectedClaim and Watchlist in backend/contract.py.
-export interface WatchItem {
-  candidate: { id: string; type: ClaimType; text: string; place: string; source: Source };
-  checkability: {
-    checkable: boolean;
-    type_supported: boolean;
-    expected_width_ok: boolean;
-    date_ok: boolean;
-    osm_located: boolean;
-  };
-  queued: boolean;
-  claim_id: string | null;
-  dossier_id: string | null;
-  verdict: Verdict | null;
-  audit_error: string | null;
-}
+export type { Watchlist };
 
-export interface Watchlist {
-  id: string;
-  region: string;
-  generated_at: string;
-  articles_found: number;
-  articles: Source[];
-  items: WatchItem[];
-  rejected: { rule: string; detail: string; text: string; place: string; source_url: string }[];
-  events: AuditEvent[];
-}
+export type WatchItem = WatchlistItem;
 
 /** The scan shown when there is no service. A recorded one can replace the file as it is. */
 export const EXAMPLE = recorded as unknown as Watchlist;
@@ -94,9 +70,11 @@ export function watchRows(list: Watchlist): HuntRow[] {
   const items = list.items.map((item): HuntRow => {
     const row = { key: item.candidate.id, text: item.candidate.text, source: item.candidate.source.title, rule: null };
     if (!item.checkability.checkable) return { ...row, stage: "rejected", rule: "not_checkable", note: uncheckable(item) };
+    // the same number the watchlist card carries
+    rank += 1;
     if (item.verdict) return { ...row, stage: "audited", note: item.verdict.value };
     if (item.audit_error) return { ...row, stage: "failed", note: "The audit did not finish" };
-    if (item.queued) return { ...row, stage: "queued", note: `To audit, number ${++rank}` };
+    if (item.queued) return { ...row, stage: "queued", note: `To audit, number ${rank}` };
     return { ...row, stage: "waiting", note: "Checkable, beyond this scan's limit" };
   });
   return [...rejected, ...items];

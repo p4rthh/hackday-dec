@@ -27,7 +27,7 @@ export default function AuditDesk() {
   const [text, setText] = useState(DEFAULT_CASE?.claimText ?? "");
   const [site, setSite] = useState<Site>(roadSite);
   const [tab, setTab] = useState<"check" | "hunt">("check");
-  const { hunt, run: scan } = useHunt();
+  const { hunt, run: scan, example } = useHunt();
 
   // the story links straight to the hunt
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function AuditDesk() {
         </div>
 
         {tab === "hunt" ? (
-          <HuntPanel hunt={hunt} run={scan} open={open} />
+          <HuntPanel hunt={hunt} run={scan} example={example} open={open} />
         ) : (
           <>
             <form
