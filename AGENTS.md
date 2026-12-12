@@ -40,3 +40,4 @@ Fill this in at kickoff so every agent knows whose files are whose.
 | Water: lakes, dams, drains, DEM, hydrology + their UI panels | SCATTERSHOT711 | backend/water/, web/components/water/, cases/water/ |
 | Shared contract | both (announce every change on the board first) | contract/ |
 | Road cases | p4rthh | cases/roads/ |
+| Deployment, demo-case tests, README water section | SCATTERSHOT711 | Dockerfile, .dockerignore, backend/tests/test_cases_*.py, README.md (water section only) |
