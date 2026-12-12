@@ -93,11 +93,20 @@ class Gemini:
             raise GeminiUnavailable("Gemini returned an unreadable answer") from error
 
 
+def _status_code(error: errors.APIError) -> int | None:
+    code = getattr(error, "code", None)
+    try:
+        return int(code) if code is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _retry_after(error: errors.APIError, attempt: int) -> float | None:
     """Seconds to wait before retrying, or None when retrying cannot help."""
-    if error.code in (500, 502, 503, 504):
+    code = _status_code(error)
+    if isinstance(error, errors.ServerError) or (code is not None and 500 <= code < 600):
         return 3.0 * (attempt + 1)
-    if error.code == 429:  # only a short per-minute limit is worth waiting for
+    if code == 429:  # only a short per-minute limit is worth waiting for
         found = re.search(r"retry in ([\d.]+)s", str(error.message))
         if found and float(found.group(1)) <= 40:
             return float(found.group(1)) + 1
