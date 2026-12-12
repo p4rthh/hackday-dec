@@ -4,6 +4,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import PerfMeter from "./PerfMeter";
 import { activeIndex, BEATS, trackSlots, useStory, type Beat } from "./progress";
 
 const MapScene = dynamic(() => import("./scene/MapScene"), { ssr: false });
@@ -33,6 +34,7 @@ export default function Stage({ children }: { children: ReactNode }) {
         © OpenMapTiles, data © OpenStreetMap contributors
       </p>
       {children}
+      <PerfMeter />
     </div>
   );
 }

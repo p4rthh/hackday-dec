@@ -1,67 +1,466 @@
 {
- "id": "example-scan",
- "region": "Example district",
- "generated_at": "2026-01-01T00:00:00Z",
- "articles_found": 6,
- "articles_fetched": 6,
- "windows_kept": 6,
+ "id": "hunt-92df7a6ad7",
+ "region": "Hardoi",
+ "generated_at": "2026-12-12T10:49:39.799547Z",
+ "articles_found": 25,
+ "articles_fetched": 25,
+ "windows_kept": 23,
  "articles": [
   {
-   "title": "Ring road finished, opens to traffic",
-   "url": "https://example.org/demo/ring"
+   "title": "Lucknow Development Authority : Uttar Pradesh CM Yogi Adityanath Advocates Expansion of LDA Jurisdiction to Enhance Lucknow Development , ETRealty",
+   "url": "https://realty.economictimes.indiatimes.com/news/infrastructure/uttar-pradesh-cm-emphasises-need-to-expand-jurisdiction-of-lda-to-cover-entire-lucknow-district/136147201"
   },
   {
-   "title": "Town lake desilted before the monsoon",
-   "url": "https://example.org/demo/lake"
+   "title": "Ganga Expressway boosts business for transporters and tour and travel operators",
+   "url": "https://www.prokerala.com/news/articles/a1827751.html"
   },
   {
-   "title": "New storm drain completed along the bus stand",
-   "url": "https://example.org/demo/drain"
+   "title": "Hardoi: another example of balanced growth under Yogi Adityanath - The Times of India",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxON0FoU1VIdEZDMV9teExvMUpMWTkyU243VExxYl92TnJzbEpVcWcyM3ktWENJQUNQLUJmQWE2YzNyX1drUUhYWUJyQ0xsVVFRWUx6VGVxUFRsVGJiSFBrUlJJQTBmR0E4U3dGT3VSa1poazVsX1hVbzA2emE1blcwbEFfcUNzYkRTR0o0SnVPVi1mcnIybG9xaGRad3FMTGVONjh2QWtOUVZIT0dyUUNhcWJFSm1hQ2NNeHRRR2dxQjRtYkVpXzhBNFN6OG5hQnBzMWR4a9IB2gFBVV95cUxORUdvYkl3T1dzWDJlcW5GRW9EXzhjVTIxeGFPaFlwSzVTMF9tOTV3LXZna1g1UWJIOGZZN3ZxRUdwejJ4YWlnek1pUWRKVnNURDFFVmxpOHZKY2NBbHRkWFoyUXIycTJ0c0JoUEMyV2NUaXcwLV9GX2JXUEhlU01EUTB6WDh1aWlBM25ZTEY0Qk9tMG5WOTc3bnVGbkNQZlJ4aWJ1VDhQeXIzcW5faGVrTzFCZjRETnZrWHRJZXNwdkVvSHNoNnFESDJIX282NW1pZ2FmRHVmWHhRZw?oc=5"
   },
   {
-   "title": "School building inaugurated",
-   "url": "https://example.org/demo/school"
+   "title": "Uttar Pradesh gets ₹60k cr road infrastructure push - Construction Week India",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNR0Rjb1ZuSVlHWV8wZnlLZFZ5Nmg3d0JzTE5vcTFpVHRhVWJxWHhkZzZVZHItU2g2c2NhSEZnSVAyTmprQ3lqMlhZaHNhM2JtV3NCV0NMRW1VQjZpcncwbUdnM19QRzZFRElVRTgyZWRHS0h3bFRDMC02M3FCanBDUC1pT3R4Tm5GTGxhTWNxVXltSFNaanB3d2pXTUU5Zk9Pc2hlZQ?oc=5"
   },
   {
-   "title": "Bypass work praised by residents",
-   "url": "https://example.org/demo/bypass"
+   "title": "Defender On Road Price Hardoi Dec 2026 - ₹1.22Cr - ZigWheels.com",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90dGxHdTZ6Q2x0aWhtdlg4ZDZMaGE5RzZDYVlCOHZsMjM4OEpQZDF1TTVJaVRVT3BTZjBWZ045dGRhcDJFMHhCOFRGdE1jNkJCV1dPSkdfVVQtcnltUkhRTTZ2LUFVNnZkd0w3YUxfYV8yTUNGRGNBOVh2bDM?oc=5"
   },
   {
-   "title": "Ring road opens to traffic, officials say",
-   "url": "https://example.org/demo/repeat"
+   "title": "UP govt fast-tracks expressway expansion with ₹15,400 crore allocation - Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcUJES1ZBYVp6alRXam1PWU9RMGMtOXAwUjA1OVhQSVR0ZjR1NU80TU1VVnF4OUhDYmxLNmlSX1NWMVY4LW9wVUpfdE1HTmpGdFNyNDVuSnp2ZmoyZW15bWJCZTZqZzdsNlZfUG4taGVSemhtdjlLMDJiWlNfdWh2aGdVUlhjU2Q3aG54bng5WXZ5OEFWS3k4QTR5TDM2RFRMRXFmcEdjb191TDNmZERXRDFvaThzbHZ1T2FBTEdSYXdpaW5tdnRqZzUtZktnVklZdk5MbDRaNkYzcXZXa0HSAeMBQVVfeXFMT1dJM0VwZVl6VzdEeDJWYVF1LWRGVEtmb1pDX1hPMmFxa1FQZ2NqX3ZaT2l6WFl0dnRfX3N4Rk9rMUxzZFhra1BsRWJ4VUNCSHpJV2lvY2hyemV6VEVyakxTUGxvZUh3MEI1WTRwZjJnQUJYU3gxQTc3N2xCR0d2cE9kV1VTNm9pbG5wMmhvcEtibGNlXzdvS1E5Y1RPR2t5VDhTb2p2TUJsNUFSbG1UdXI0YW90SDdUZ091dTY4aHItMERabF9majJ3WngzbGFhWUI0Q2xnYjF1eWxpR2tJVVRKV1E?oc=5"
+  },
+  {
+   "title": "PM Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - PM India",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQN19MeXltWkdOcUlUMUZBZVdIdmZFU092OTlsWFA5ZENJZERrY0xLTVhSTEhCYkZjdUxkZWtRQmpUMFFsRFE5REM5YmdIZmVSZXgtYmxzWVhwTDlWUHFCcFN3V1hXNHpmbkxFbnp2ZjJkQUhlTHh2M3dBV0JVZkxBLTJGcVF5a01HUWdTamR6SHJTUkp6MkZvVVFPMHQydERSU2dmY2daYVBUd2dnLU9yUkZXdWdxalNrRkJ2ZWVFRUhZMno3Ny1CSDFRZjZaTTNJb3RCMGN1bw?oc=5"
+  },
+  {
+   "title": "PM Narendra Modi inaugurates 594-km long Ganga Expressway connecting Meerut to Prayagraj - News On AIR",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOUtMaUpUeHRJOGtTOWRzeE8zNlFua0VBeVJCb2d0c2ZMcXp2X2JPa2xmM0xVQm05bmlsNzgzcEwtTDkwbGdhWm9YUDdldHRRRkpvRkR4Ym45TGJzandBNGR4S1Q5eW9ncEdYVFhCeFBlNGJScWhfMnFyT1Nid2ZkZnR5MlAtWmVPUHVHTkxUWGJRQkNmY09ZRlV2MTBXbXJHWEdVeHFSWHY?oc=5"
+  },
+  {
+   "title": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh, praises overall development - The Hindu",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWklTSC1BWE1zcFo4U3dVbWMzLVM4RHhDS19aMkRDM21oMkVmYVQza2kwUnBKb0FnUnhQcDhyU1FpLUI4elZvZmRNOUlwaVphd0lvZDlfQ2FJd2sxS2ZfdjlMQlVWdkFQWE4wdGNzalRTSS02OGlVR3lhMmpNbGg4RWMyZjRhMW44X2hkYWk5bl84RlVUYjNIZFFITUpBaldYM0g1MmN3bkNmbDEtQW0zc250ald6bknSAb4BQVVfeXFMTmZlbFRYQUxwSzlYcmVHYUtRcm9jejBZcjd6U1VsRVkwVDY3cS1BcXNkT1YzQXNaT2J2VVd4TFFMZy01cC1nZHdKREZBeTA5WDZ0QXo3czZnLUhvVG9ibmczYUo0YjlETE1ab0dsNWpfRTJ1VmhHS2VJZ2tHS1VlQklCUGJ3bGVRN1B5MUxHY2ZMRk9pZE5WenoxckhJdXVSZTY0eFl4ZTVSYTNNLWZKZ2xvT0dDUEwtZXRjZVlPZw?oc=5"
+  },
+  {
+   "title": "Prime Minister Shri Narendra Modi Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - ProjectsMonitor",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUjkzM2VqalVIWU55dTJacDhFbmlMZkNpTC1mbjNCOWNmNjlxNTk4V3FraXpxOFBZVUpjR2tBN0NXeTNvamQySG55bTIwaHNucEdidllIeDBEX05YLW53cXNUWEZEa3VrTHRWbDFqenh4RC1IS0ZkSWs2N1pCWE5TQWJtVEtoa01nVEJiVFpGQ3p0WWEtYS1RTk5oTkNmYXhaWi0wSGpWYVZtVzA5aDlFT2ZkeFpqTlljNHNweXdGNGpEQk5BX3BOeW0yWnNXbVNRRExZQTdZUkdaZmVYVXk2OFo3VURMQ0VoNW13bDNqdXFWUHZfUzhTTTlpZmh6Z3Bx?oc=5"
+  },
+  {
+   "title": "Modi inaugurates 594-km Ganga Expressway; Adityanath hails farmers for land contribution - The New Indian Express",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVEtqSWRaVFpfMUFQcWFUVnR6T2NoaHBaWWE5Qncyc2NiQnlEQ1FBSkNPTWdsRjZjdGZuM3JhY19vQ2FrMUw5dlMzOFpUTW51NXd0VUN6bm5zTlFLdmNTaEhTanBIRWNLUlVkYmZsQTZPRGRpSnVOMTkxXzJqc0otbldxMnI1NnVXS25EamJXNkxic2dnbUV4b3lpc3lJN3pyQl9ybkhwWWEtYkFUMXBuT0lqRHYzMDV2TjZ3ckVWYWNEQjVsUV9uLThLMnFQNVc5QmI4QVZjdmEzTXBwclM1OHlPTjNXVTIy0gH2AUFVX3lxTE5qZUN4SlkxaEotbWxXbVBpck5OajI3TzB3MTZ5aERFREt6WVJaWFZhSHVRSHBLU01ycDhyczIwTnRnU2ZkUk91eW43SHh1eGt3c0dhVjZ4VUlTVDFVQnh3YUVKT193d1J4SDJsNHBGcXZXRTZyam9saXBGSlFoT0FjZU5MVWRKUFlBdkVzc3N3Z1RTMmFCbTYxTEVyX3RqRU1LWkpOUExrZDZwTU93VTZWc2pWcmNabTlkRFVVcDRNaVl2U0ZRcW5UcVFWcHd5TGhKWDdHVEZqTkZBaFZodm1pWkNvY3ZabjhSMFVGNWloVFVNRzNKQQ?oc=5"
+  },
+  {
+   "title": "PM Modi inaugurates 594-km-long Ganga Expressway, linking Meerut to Prayagraj - India Today",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONUV5MmR0bHB2WE1JM0xZa1JkbjFwWV80SVFhamk4eWdGcFJmekhuV0t5czhudmpKMF9YNGo3Z19RTDRmWTg3NnlDVEpjU2tHSTdUb3VMQURJUzVaMkhWS2l4V2EtMlhUVUpOTl8wODJyR2t6MzdOdzd2YlEwUTZMMWxNQW00SjZsWG1zZXNOQWdzRTVjZmo1UDF3WUpzQnZISW5Nb0xpSzdlaGdDMVFIczVxalF5ek96VnpsbzdLTDNNVU5wRVdCOENWTWlmbkhxcVkzQjN3TEtwdTFLMElHcFA5ODRDUVRqWUHSAe8BQVVfeXFMTVJpMHlzX2NxcDNhd2cwcUp1RlB4M0V2QnhxRDZfWWNfMExiY0V1Mkt0R3NweDlOa05GbGZob2JjN2lhdjVPbFFiTklhMXRVVmszVGxYUDFkVEgtVEpZd3lIZkNsUm1RV2VGNndYdW1nLWpBMlNwQ2Z3VURJY1hLQy1VRmp1ZmxaSFNxTU82MnJGcHF0akEwSTBzVktxM0x4X1NPQlBHUGlPMnlHcnNaSnQ5YjktSHVrTk5STjhsQkJBZmh1ejR2YzVWSnR6MExQbjJBdnBfNktSOWpNQWRYSC04b2RDUVJ5MHhQdjBQZWc?oc=5"
+  },
+  {
+   "title": "PM inaugurates 594-km Ganga Expressway in UP - Nagaland Post",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1XMElSZTZQUTc4dlBFUzQxTWZIQ2NJZFhqOEo1ZmZIaXRVMUxUajUxMkd0VkI4SWx3STFWNHNUeG9wc1hNQnBGdGFkSjdlTFFXNWNydHRDTno3aHhhX094UzVET0M0RmZTWUpVYnFMZ3lnNGh3M1IwV1Z3?oc=5"
+  },
+  {
+   "title": "PM Modi to inaugurate 594-km Ganga Expressway on April 29: Route, cost, and districts covered - The Indian Express",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdngwenlSMC1sZlZSemhyUHgtSmYySzk0d0I1RGFTN2puWWo2dmd2TjNDak5UbUtIc1pjZGNhR1BnakhRWE84bDU3RW5iNXB4TXRmZGs4LXhhbEx0dzRnWGVuWDZjbGRsdEozWWE1bDlxTVVLMk92aExUZ25ldWZ5Z1hsSHNaR0pWcTNscEJ2UFIxQkl0OS1RQVJkVllMcUJVdEJnRWdOa2ZzV2x3aHfSAbQBQVVfeXFMTVZzMmZWdW1Ob3RRT0RfN1YxZFFMY0ItUTNCcXN0dkc4d1B2aEMweUE2eGdmVlpBR01tTVlCU19vTHhZbHBfQ3FaNGh1aTkzSFRQQmhYZmREcFBQR252S1FLNWpzNTZQQXBFMGVxaWk5bW0xWEN6SThEaHhkNk55TzZVNnh3N3dmNVNOdUhRLXBISExtTFNpTDhvQ3hwTmpWWjNqeXJfMVMxWXB3VWo3Mkw0bTF5?oc=5"
+  },
+  {
+   "title": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh - PSU Watch",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPalMzc0xCNWxuTnNSTjczZ1RTSmpkQndSNjBLSzB2MTZTVzd4OTFlcHI0R0xFSTVab2hyT1RPbVBpdkcwb1k5ZWE5R1VfcDFsQVdidGxzeTdoTDE1eDVsT0hjdEhqVjR6R1o5UXVCZlJQN0FoMnBpNTRCQXVZTEh2dElkb2xINnJIVmt2cHE2U2FRbHc1RFE5ZNIBpgFBVV95cUxNNXU4ZHFvYXZYUzg2YU1QWFN5RmlFaDdkR1pyU3lKSndQdXpmNklGOW5sRFViQ0VldXVQeU5BdldzYkIzMEw1SVdlcG1aREZ2TjdHSW5QYTBPc0VCa0JFaXFXdzdFeUg2MkVXbWFiYUlwYm1hZ3YtM2JzYUJ4ajl6SFJEcmNMVTdmamlab2cta0lET19kT1NwQ2lFZlJMR19JamRHN3FR?oc=5"
+  },
+  {
+   "title": "PM Modi To Inaugurate 594 Km Ganga Expressway From Prayagraj To Meerut On 29 April - Swarajya",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc3BRTnRDT3NvMUN2Ny1zb1dIS1k1enFMTkVYRXpnNklvX3lYQUx1OWEzWmwzTHRLVklsN1pucVlTU3JXbFQyVGwwUkp0TV9nd2dLZ2t4WmJvaWU5YUxkcVdsSFFnNmUzV0dwcmNUdHNvQkI2ckh3aWNST1NiWkphRGVwNlN4eG9kc3RtSnYzdHpBMHpJWlFDSkd4cXlDQ1dHdXpzcmZ5NnlSSDBVc0laajAwZkJTQ1d00gHIAUFVX3lxTE9LYktXbzlSZ2RISnd0cXFJdUNTdnFQcGNiRE9aM3k5M3Q4ajFKelpDVXZOTWpQT2NxSmNQM2s0cTZubXN3RTZTQTBNd2VZWlhrdnA0WHUyM21OUEZmNV9VdHZnMmJzZ0owcVhuZm5RVG1qMUdUUGdkTDZMdFEza3czWXB2ajZFb3Nxa2laNzJsa2NfeGFwZlpyaFdBRkVFc2pTeFRLSTZ1cjN1RFNfNDR6UVRlZ1lyX21RS3dYOTYwbzRfbXhCSWky?oc=5"
+  },
+  {
+   "title": "Commuters to get toll-free ride on newly inaugurated Ganga Expressway till second week of May - The New Indian Express",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNkM2TUt4bmd0WDJTRW1vNzdadE9ublctckkyYVRPcUlya0xUQXVMalM4Y3ZfS2U4RDRaa3VHR2JaQXp6eWdXc2J1T0FFVzhsNE5jSlNkV2tNaFhsZjFlZ3N2X3RMTTVyelItWmk2c1M3b19nX2hjVkFjZWRsS2k0MjZsNmpiWjVGVnA4WGlKVm9tQXo0Vm1Hb3k1WWxwVlRSVmItSjZSem5TN2VHT0NtaERpSW0wak4xd0JaV0UyWHBIZjNTMkE3ZnFkbS1BVW1PemtFbG02dWswbWY50gHqAUFVX3lxTE5ZanlRUXhYN3h3NnVYdEpxNjh0ald6el84UWpCbDBaMkVNMUtOUXBkU1FKSzhRQVhMTS1seUk2NGVlOWR5TGhOSkZpVGY5SmVMdDdaWmNxVzdIMUYxZHpCaHBjeGp5c0xMMV9PRkM5bkRYeVktOEM4b29IUnYwZmJsSEVoR2dyQXhJWDU2eElwSm1mX2VWa2VBYTgxY0I1LTFTZ3FYQTJ4VW1LSVNSVmlhRV9lU3FqeEVud21aSjllZG5JRV9ia0ZyaXoyQ3VyY1BMZFkwVm5ubEpKLWFGM19SZWpWdDZTbHEtQQ?oc=5"
+  },
+  {
+   "title": "Ather Rizta On Road Price Hardoi Dec 2026 - ₹1.19L - ZigWheels.com",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB4RUY5TXpDTFdEREdqZjNlWXpnWF9iVG01aVAtc1B4QnVfTTJDeXFpaTJROTZMVjNnWU9BVThNXzZDRGFKeUNUMVV5dnlKVFlfT21INjlxLWtST3ZwQllBdUVKel9hWVpYZ1ozM29wdlgwNzJEdUV5c1ltZ2Q?oc=5"
+  },
+  {
+   "title": "PM Modi inaugurates ₹36,000 crore Ganga Expressway linking 12 UP districts - Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTFl4c3BNNzEwRllBZHVPSkg1T2FnRjRpT3lBQk5ReGdWMFZpUjV5R1I0dXRGbXVFQzZHbHpTczl4OUZySG0tZy1BMFBJN3o5S25aT09JMlloUjVzckx6bGhkZWthSTNyaGdTd3VXR0FTU1JRYWhxaVc4d0s4N3ZzODF1VVl2SXU5TFh1d1dkZExsN2NmaHI0X2lwaGVuMHlTdTRhZmI0bDgwc0wza3oyX2pqM2NXV09ueXgzcXZpN1N6aW4wUm5HZWRQc1dtVktuQjQ2dUhhZ9IB3AFBVV95cUxPTVJsRFZqV0l4bWY4T0hPV1RHaXFIUDJHeF9maHJHaEZyTXBYTGxLN2Z3X2hrQVB0OVR1WXBadUQ5MXI5dUhFRzBsNlJHZGMwYTAyb3dkZkZ5bVUzd1JZXzBVRzZqeFhpZlZPZ2RnVzF1eWhzMGFmcnhkRWw4RFJnekN1RTdwWS1PYXR5NDRQLWc2eEFxUG8xOElSVDNpMkl0X3p4NWJSTzVpY3VvUmFMUDdtaXBOQldsVXlxclNTYlp4VEVCTVdzamN6d3lOX3hzV2IwZkxPVDVwUHgz?oc=5"
+  },
+  {
+   "title": "PM to visit Uttar Pradesh on 28-29 April - PM India",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbXVQcXlfT1Y0eENlRWxETG1LSVVhSjgtNG55cDd1eUhLWUhYQlNmOFpwNDBaTTVxYjNsM25SZVc0a2gyZlBaS1FEeDc3QnNoeXdoRjlUeFQyS3RPYWkzTkRtYktTMFFtdnFyVF9kcWs3N05WRHk2aFNPVkFWal9Wbno0M2U0Q0s4U3k5ZA?oc=5"
+  },
+  {
+   "title": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh - Construction Week India",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNN203WjVBdDg4STlqWUhNczZoUHBjbzNlcGtWbHJvTHJnQ0dlYW5lUmpNWDhRQ2c2UHZLMjBPYU5ZaWVBeEhWeURLeXNscVhKWEp6V3lRbUU2UVBfelM2VkZXcUhpWkRBUXRUQXl1WW1nb0I2cEhUUkhDWGVHaVFFYzIyZ0Zyd090UFZUOHZ1aDdndW9nUDlCV3liazFJbzNDTnJySmZn?oc=5"
+  },
+  {
+   "title": "Uttar Pradesh: Rs 289 Crore Ganga Bridge Near Chyawan Rishi Ashram Cleared To Link Kannauj And Hardoi - Swarajya",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOb196RWVobE9nRFV3Xzl2cGR0MGJpMWJOb2Y4OEZadEU0YWJsakhkaXVHZFh2RkFfWnJpaEtva2Z2ZTVFVUtsRFRVekc5aHhqcHVDMGx6ck9qRW5pUndvb1NKNzFoY1VnUU5Wc19JaXRVU2dKcThSWHN5c3AydG9lSHdSVFd3RE1BQWt0cUstWXJDdjg0bWZySTVnVFg2N3dqaTdnYldlbkp6d1BISnE0RGRZY3l1MnQtbWtaZml3SmtKbkJUcVI5ZENYdXpkc3ZO0gHgAUFVX3lxTFBJdXM2Yk5sckk0WlZKM2lOTk50UC1YMEZSSDJ3eGZfN1ZmVU1Ucm1YUF9WQVVLRGdJa0FGeVhYM1dWSS12Yll6SlVMdWNRLWVvY29pMWtldWRFMjRnYUxoSDBSa1IybWNUVlZfZ2VtZkNpX3EtRl9Mell4Y0g5dzY4SVh5NHcxLTI3Z0c4eHloaHNfTlFLMV9kaENiZjBmR2Y4eXlOcXd4emZBc1NYd1EzaXRHRHZBSUhFU2E0RHNIUlA4anBwMWxzalVQNDFLdXNPX25SdUZFVksyUnJHTmgx?oc=5"
+  },
+  {
+   "title": "UP nod to Rs 547 crore for six-lane road to link textile park - The Times of India",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPQVRraUZtS0xHOHc3Wm1wM0pKb3EtZ0JpNlo5X21xdlFWMkFyMjZxaHpmYThWeDBiLW9BR2hfR1dURzJ5S3M1T2FCVXZ4bGtoSTc2VTFSR0R4RGNSWjBWR0dFNWtXazhGWm5mMlpocU13TzZUQW5aYnhDeVcwOVM1RkxLdU9KVkxOR1ZqdndBdnU5STlqN2dldDVLYzd3ZElkSzk2bDZzWXBPVVdHeVpCWXhQajZ4bFlwbnZacGt5cEZJVnBJR0luaWtMZVBHVTg0YVHSAdcBQVVfeXFMT042Y1dKOEVZNG9tVDJZLW0tVXIzYlpXMUM2cGxnYzJYQnhXelNkQnJRdHRTOWUwYnVMbmNZWWY5dklta3Etay1ZREh4SU5ZV3VvZ0hveHNaVTgyNVM5S1A0cTZjaGlyVlZqZjRwZnJwS0lxSllpdnNqQlNOS00wNy1XVUxIRU5Ga2tuSTFCWnBGa3M1Vzh0OE5XQWk0bWdGcGcyeWMwcEZSYkhsdGdwNjRsMXpiM1pZMndrdU5tcy1jcTlWNEZLc2xEWVNFT1dPTVNjMk9xUXM?oc=5"
+  },
+  {
+   "title": "PM Modi To Inaugurate 594 km Long Meerut–Prayagraj Ganga Expressway On April 29 - BW Auto World",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRm5YQjR5VUJiN3VFWktXWjBSZUJkYzRCdE9RbW5MTnIyNTVWLWlXTUM4M2VFX2FFTjRITVg4UVQ4eDc5XzRmNVZMQzB1UV8wQUxDcUFMOTRiSUZ1c3JrTEppV0tmTWtpdG5mZzZmRElmM3VvbUN5Qms5QkZVa2pVMzliR0pzemFfeExpR21aQ2xLNWYtb0hUOVhoWXUyWm85X21YcVhFQmdOWTVNS2NZQUJaUTdKcDFiQ2c?oc=5"
+  },
+  {
+   "title": "Ganga Expressway: Toll-free travel for first 15 days, check details - The Indian Express",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ3U1eUVpd2NsRU55clpReTEydnhuZ3hOSUNfR0tpQUxHcVpzbUhjNnhlYWdOODFheUpnQjhNdWlPeTFxN0FtSnAtVnhza1JoYjJaM1d5WXVQX0hIUEd6dmNxMFM2WUZfS2Q4UllfUWM2d2otQ0thVi1pNDFGTXRnWUZiUENPeUI5aFRJVDc4dzluUUVYQVdhb2pFbG1wdk5La0VOWHZZeC1zYlhvV1lhSmxFZDBIMHQ5SjVNaWp30gHEAUFVX3lxTFAwS01xYWV5aWkyM2hoUk42ZVNKTnotVlVRNEl4a01FY0JUZi1zWE5BemhieElwLUREdkFiemdvOVQ2T1NwcGpEUjZ1Zk1vOW45SDVpbVFObXZGMG9zSXA2WVBtZ1BDaFVtd0lnN29XLU1aUGNYMGFwN3N5YjhqWmVOSnB4dm1KOGJId2lmSmljU2VXUlJKUmZsRThmUDdxbUtZUno3Nmh1NWdGTzJvS1Z0eVd0R3lhTmV5VjA4dU0yTGtMc0Q?oc=5"
   }
  ],
  "items": [
   {
    "candidate": {
-    "id": "example-ring",
+    "id": "cand-3b8637bd7b",
     "type": "road",
-    "text": "The ring road in Example district has been completed and opened to traffic.",
-    "place": "Example district",
+    "text": "Prime Minister Narendra Modi inaugurated the Ganga Expressway in Hardoi on April 29, 2026. Built at a cost of approximately Rs. 36,230 crore, the project is a significant achievement in the state’s infrastructure development.",
+    "place": "Ganga Expressway, Hardoi",
     "quantity": null,
-    "raw_quantity": null,
-    "completion_date": null,
-    "raw_date": null,
+    "raw_quantity": "36,230",
+    "completion_date": "2026-04-29",
+    "raw_date": "April 29, 2026",
     "source": {
-     "title": "Ring road finished, opens to traffic",
-     "url": "https://example.org/demo/ring"
+     "title": "Ganga Expressway boosts business for transporters and tour and travel operators",
+     "url": "https://www.prokerala.com/news/articles/a1827751.html"
     },
-    "snippet": "The ring road in Example district has been completed and opened to traffic."
+    "snippet": "Prime Minister Narendra Modi inaugurated the Ganga Expressway in Hardoi on April 29, 2026. Built at a cost of approximately Rs. 36,230 crore, the project is a significant achievement in the state’s infrastructure development."
    },
    "checkability": {
-    "claim_id": "example-ring",
-    "score": 1,
+    "claim_id": "cand-3b8637bd7b",
+    "score": 1.0,
     "checkable": true,
     "type_supported": true,
     "expected_width_ok": true,
     "date_ok": true,
     "osm_located": true,
-    "osm_geometry_type": null,
-    "expected_width_m": null,
-    "reasons": []
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 20.0 km (first part of a 31.8 km line)).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
    },
    "queued": true,
-   "claim_id": "example-ring",
+   "claim_id": "claim-3b8637bd7b",
+   "dossier_id": "audit-f2672955e7de",
+   "verdict": {
+    "claim_id": "claim-3b8637bd7b",
+    "value": "Cannot tell from space",
+    "confidence": 0.2,
+    "summary": "Satellite evidence does not show either way whether the 19.999 km audited was built.",
+    "reasons": [
+     "The claim states no length, so this covers only the line that was audited.",
+     "The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.",
+     "Ground beside the road changed almost as often as a new road would: the two dates differ by season, so this pair of images cannot tell. Compare the same green-crop season."
+    ]
+   },
+   "aoi_bbox": [
+    79.8330268,
+    27.224494672755167,
+    79.9613361881067,
+    27.3598512
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-1d808ed2f1",
+    "type": "road",
+    "text": "PM Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh",
+    "place": "Ganga Expressway, Hardoi, Uttar Pradesh",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594-km",
+    "completion_date": "2026-04-29",
+    "raw_date": "2026-04-29",
+    "source": {
+     "title": "PM Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - PM India",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQN19MeXltWkdOcUlUMUZBZVdIdmZFU092OTlsWFA5ZENJZERrY0xLTVhSTEhCYkZjdUxkZWtRQmpUMFFsRFE5REM5YmdIZmVSZXgtYmxzWVhwTDlWUHFCcFN3V1hXNHpmbkxFbnp2ZjJkQUhlTHh2M3dBV0JVZkxBLTJGcVF5a01HUWdTamR6SHJTUkp6MkZvVVFPMHQydERSU2dmY2daYVBUd2dnLU9yUkZXdWdxalNrRkJ2ZWVFRUhZMno3Ny1CSDFRZjZaTTNJb3RCMGN1bw?oc=5"
+    },
+    "snippet": "PM Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - PM India PM Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh PM India Published 2026-04-29."
+   },
+   "checkability": {
+    "claim_id": "cand-1d808ed2f1",
+    "score": 1.0,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 20.0 km (first part of a 33.0 km line)).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
+   },
+   "queued": true,
+   "claim_id": "claim-1d808ed2f1",
+   "dossier_id": "audit-3ee85d5d2069",
+   "verdict": {
+    "claim_id": "claim-1d808ed2f1",
+    "value": "Cannot tell from space",
+    "confidence": 0.2,
+    "summary": "Satellite evidence does not show either way whether the 19.998 km audited was built.",
+    "reasons": [
+     "Only 19.998 km of the claimed 594 km was audited.",
+     "The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.",
+     "Ground beside the road changed almost as often as a new road would: the two dates differ by season, so this pair of images cannot tell. Compare the same green-crop season."
+    ]
+   },
+   "aoi_bbox": [
+    79.8862439109775,
+    27.205952100000005,
+    80.0380797,
+    27.30560143414785
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-0aea454fa8",
+    "type": "road",
+    "text": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh",
+    "place": "Ganga Expressway, Uttar Pradesh",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594-km",
+    "completion_date": "2026-04-29",
+    "raw_date": "2026-04-29",
+    "source": {
+     "title": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh, praises overall development - The Hindu",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWklTSC1BWE1zcFo4U3dVbWMzLVM4RHhDS19aMkRDM21oMkVmYVQza2kwUnBKb0FnUnhQcDhyU1FpLUI4elZvZmRNOUlwaVphd0lvZDlfQ2FJd2sxS2ZfdjlMQlVWdkFQWE4wdGNzalRTSS02OGlVR3lhMmpNbGg4RWMyZjRhMW44X2hkYWk5bl84RlVUYjNIZFFITUpBaldYM0g1MmN3bkNmbDEtQW0zc250ald6bknSAb4BQVVfeXFMTmZlbFRYQUxwSzlYcmVHYUtRcm9jejBZcjd6U1VsRVkwVDY3cS1BcXNkT1YzQXNaT2J2VVd4TFFMZy01cC1nZHdKREZBeTA5WDZ0QXo3czZnLUhvVG9ibmczYUo0YjlETE1ab0dsNWpfRTJ1VmhHS2VJZ2tHS1VlQklCUGJ3bGVRN1B5MUxHY2ZMRk9pZE5WenoxckhJdXVSZTY0eFl4ZTVSYTNNLWZKZ2xvT0dDUEwtZXRjZVlPZw?oc=5"
+    },
+    "snippet": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh, praises overall development - The Hindu PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh, praises overall development The Hindu Published 2026-04-29."
+   },
+   "checkability": {
+    "claim_id": "cand-0aea454fa8",
+    "score": 1.0,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 17.2 km).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
+   },
+   "queued": true,
+   "claim_id": "claim-0aea454fa8",
+   "dossier_id": "audit-72d1dd8f673c",
+   "verdict": {
+    "claim_id": "claim-0aea454fa8",
+    "value": "Cannot tell from space",
+    "confidence": 0.2,
+    "summary": "Satellite evidence does not show enough to judge this claim.",
+    "reasons": [
+     "Only 17.237 km of the claimed 594 km was audited.",
+     "The feature is about 10.5 m wide; 10 m satellite pixels need at least 20 m.",
+     "More than half of the line is inconclusive or has no clear view, so the length showing new surface is not a measure of how much was built."
+    ]
+   },
+   "aoi_bbox": [
+    81.7058006,
+    25.5789815,
+    81.8216714,
+    25.6821677
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-4d9eb7e25f",
+    "type": "road",
+    "text": "Modi inaugurates 594-km Ganga Expressway",
+    "place": "Ganga Expressway",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594-km",
+    "completion_date": "2026-04-29",
+    "raw_date": "2026-04-29",
+    "source": {
+     "title": "Modi inaugurates 594-km Ganga Expressway; Adityanath hails farmers for land contribution - The New Indian Express",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVEtqSWRaVFpfMUFQcWFUVnR6T2NoaHBaWWE5Qncyc2NiQnlEQ1FBSkNPTWdsRjZjdGZuM3JhY19vQ2FrMUw5dlMzOFpUTW51NXd0VUN6bm5zTlFLdmNTaEhTanBIRWNLUlVkYmZsQTZPRGRpSnVOMTkxXzJqc0otbldxMnI1NnVXS25EamJXNkxic2dnbUV4b3lpc3lJN3pyQl9ybkhwWWEtYkFUMXBuT0lqRHYzMDV2TjZ3ckVWYWNEQjVsUV9uLThLMnFQNVc5QmI4QVZjdmEzTXBwclM1OHlPTjNXVTIy0gH2AUFVX3lxTE5qZUN4SlkxaEotbWxXbVBpck5OajI3TzB3MTZ5aERFREt6WVJaWFZhSHVRSHBLU01ycDhyczIwTnRnU2ZkUk91eW43SHh1eGt3c0dhVjZ4VUlTVDFVQnh3YUVKT193d1J4SDJsNHBGcXZXRTZyam9saXBGSlFoT0FjZU5MVWRKUFlBdkVzc3N3Z1RTMmFCbTYxTEVyX3RqRU1LWkpOUExrZDZwTU93VTZWc2pWcmNabTlkRFVVcDRNaVl2U0ZRcW5UcVFWcHd5TGhKWDdHVEZqTkZBaFZodm1pWkNvY3ZabjhSMFVGNWloVFVNRzNKQQ?oc=5"
+    },
+    "snippet": "Modi inaugurates 594-km Ganga Expressway; Adityanath hails farmers for land contribution - The New Indian Express Modi inaugurates 594-km Ganga Expressway; Adityanath hails farmers for land contribution The New Indian Express Published 2026-04-29."
+   },
+   "checkability": {
+    "claim_id": "cand-4d9eb7e25f",
+    "score": 1.0,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 17.2 km).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
+   },
+   "queued": false,
+   "claim_id": null,
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": [
+    81.7058006,
+    25.5789815,
+    81.8216714,
+    25.6821677
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-35ab273155",
+    "type": "road",
+    "text": "PM Modi To Inaugurate 594 Km Ganga Expressway From Prayagraj To Meerut On 29 April",
+    "place": "Ganga Expressway, Prayagraj, Meerut",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594 Km",
+    "completion_date": "2026-04-29",
+    "raw_date": "29 April",
+    "source": {
+     "title": "PM Modi To Inaugurate 594 Km Ganga Expressway From Prayagraj To Meerut On 29 April - Swarajya",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc3BRTnRDT3NvMUN2Ny1zb1dIS1k1enFMTkVYRXpnNklvX3lYQUx1OWEzWmwzTHRLVklsN1pucVlTU3JXbFQyVGwwUkp0TV9nd2dLZ2t4WmJvaWU5YUxkcVdsSFFnNmUzV0dwcmNUdHNvQkI2ckh3aWNST1NiWkphRGVwNlN4eG9kc3RtSnYzdHpBMHpJWlFDSkd4cXlDQ1dHdXpzcmZ5NnlSSDBVc0laajAwZkJTQ1d00gHIAUFVX3lxTE9LYktXbzlSZ2RISnd0cXFJdUNTdnFQcGNiRE9aM3k5M3Q4ajFKelpDVXZOTWpQT2NxSmNQM2s0cTZubXN3RTZTQTBNd2VZWlhrdnA0WHUyM21OUEZmNV9VdHZnMmJzZ0owcVhuZm5RVG1qMUdUUGdkTDZMdFEza3czWXB2ajZFb3Nxa2laNzJsa2NfeGFwZlpyaFdBRkVFc2pTeFRLSTZ1cjN1RFNfNDR6UVRlZ1lyX21RS3dYOTYwbzRfbXhCSWky?oc=5"
+    },
+    "snippet": "PM Modi To Inaugurate 594 Km Ganga Expressway From Prayagraj To Meerut On 29 April - Swarajya PM Modi To Inaugurate 594 Km Ganga Expressway From Prayagraj To Meerut On 29 April Swarajya Published 2026-04-15."
+   },
+   "checkability": {
+    "claim_id": "cand-35ab273155",
+    "score": 1.0,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 1.0 km).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
+   },
+   "queued": false,
+   "claim_id": null,
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": [
+    77.7389198,
+    28.8650558,
+    77.7412662,
+    28.8699142
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-fc0bd0fbde",
+    "type": "road",
+    "text": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh",
+    "place": "Ganga Expressway, Uttar Pradesh",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594",
+    "completion_date": "2026-04-30",
+    "raw_date": "2026-04-30",
+    "source": {
+     "title": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh - Construction Week India",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNN203WjVBdDg4STlqWUhNczZoUHBjbzNlcGtWbHJvTHJnQ0dlYW5lUmpNWDhRQ2c2UHZLMjBPYU5ZaWVBeEhWeURLeXNscVhKWEp6V3lRbUU2UVBfelM2VkZXcUhpWkRBUXRUQXl1WW1nb0I2cEhUUkhDWGVHaVFFYzIyZ0Zyd090UFZUOHZ1aDdndW9nUDlCV3liazFJbzNDTnJySmZn?oc=5"
+    },
+    "snippet": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh - Construction Week India PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh Construction Week India Published 2026-04-30."
+   },
+   "checkability": {
+    "claim_id": "cand-fc0bd0fbde",
+    "score": 1.0,
+    "checkable": true,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 17.2 km).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "Completion date 2026-04-30 is 226 days ago and after 2017."
+    ]
+   },
+   "queued": false,
+   "claim_id": null,
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": [
+    81.7058006,
+    25.5789815,
+    81.8216714,
+    25.6821677
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-4801d6be76",
+    "type": "road",
+    "text": "PM Narendra Modi inaugurates 594-km long Ganga Expressway connecting Meerut to Prayagraj",
+    "place": "Ganga Expressway, Meerut, Prayagraj",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594-km",
+    "completion_date": "2026-04-29",
+    "raw_date": "2026-04-29",
+    "source": {
+     "title": "PM Narendra Modi inaugurates 594-km long Ganga Expressway connecting Meerut to Prayagraj - News On AIR",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOUtMaUpUeHRJOGtTOWRzeE8zNlFua0VBeVJCb2d0c2ZMcXp2X2JPa2xmM0xVQm05bmlsNzgzcEwtTDkwbGdhWm9YUDdldHRRRkpvRkR4Ym45TGJzandBNGR4S1Q5eW9ncEdYVFhCeFBlNGJScWhfMnFyT1Nid2ZkZnR5MlAtWmVPUHVHTkxUWGJRQkNmY09ZRlV2MTBXbXJHWEdVeHFSWHY?oc=5"
+    },
+    "snippet": "PM Narendra Modi inaugurates 594-km long Ganga Expressway connecting Meerut to Prayagraj - News On AIR PM Narendra Modi inaugurates 594-km long Ganga Expressway connecting Meerut to Prayagraj News On AIR Published 2026-04-29."
+   },
+   "checkability": {
+    "claim_id": "cand-4801d6be76",
+    "score": 0.75,
+    "checkable": false,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": true,
+    "osm_located": false,
+    "osm_geometry_type": null,
+    "expected_width_m": 22.5,
+    "reasons": [
+     "Supported claim type: road.",
+     "Could not geocode to OSM polygon/line: No road named like 'Ganga Expressway' in OpenStreetMap there",
+     "Expected width >= 20 m (highway/expressway/multi-lane road).",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
+   },
+   "queued": false,
+   "claim_id": null,
    "dossier_id": null,
    "verdict": null,
    "aoi_bbox": null,
@@ -69,34 +468,42 @@
   },
   {
    "candidate": {
-    "id": "example-lake",
-    "type": "desilting",
-    "text": "The town lake in Example district has been desilted before the monsoon.",
-    "place": "Example district",
-    "quantity": null,
-    "raw_quantity": null,
-    "completion_date": null,
-    "raw_date": null,
-    "source": {
-     "title": "Town lake desilted before the monsoon",
-     "url": "https://example.org/demo/lake"
+    "id": "cand-e76e48d799",
+    "type": "road",
+    "text": "Prime Minister Shri Narendra Modi Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh",
+    "place": "Greenfield Ganga Expressway, Hardoi, Uttar Pradesh",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
     },
-    "snippet": "The town lake in Example district has been desilted before the monsoon."
+    "raw_quantity": "594-km",
+    "completion_date": "2026-04-30",
+    "raw_date": "2026-04-30",
+    "source": {
+     "title": "Prime Minister Shri Narendra Modi Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - ProjectsMonitor",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUjkzM2VqalVIWU55dTJacDhFbmlMZkNpTC1mbjNCOWNmNjlxNTk4V3FraXpxOFBZVUpjR2tBN0NXeTNvamQySG55bTIwaHNucEdidllIeDBEX05YLW53cXNUWEZEa3VrTHRWbDFqenh4RC1IS0ZkSWs2N1pCWE5TQWJtVEtoa01nVEJiVFpGQ3p0WWEtYS1RTk5oTkNmYXhaWi0wSGpWYVZtVzA5aDlFT2ZkeFpqTlljNHNweXdGNGpEQk5BX3BOeW0yWnNXbVNRRExZQTdZUkdaZmVYVXk2OFo3VURMQ0VoNW13bDNqdXFWUHZfUzhTTTlpZmh6Z3Bx?oc=5"
+    },
+    "snippet": "Prime Minister Shri Narendra Modi Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh - ProjectsMonitor Prime Minister Shri Narendra Modi Inaugurates 594-km long Access-Controlled Greenfield Ganga Expressway in Hardoi, Uttar Pradesh ProjectsMonitor Published 2026-04-30."
    },
    "checkability": {
-    "claim_id": "example-lake",
-    "score": 1,
-    "checkable": true,
+    "claim_id": "cand-e76e48d799",
+    "score": 0.75,
+    "checkable": false,
     "type_supported": true,
     "expected_width_ok": true,
     "date_ok": true,
-    "osm_located": true,
+    "osm_located": false,
     "osm_geometry_type": null,
-    "expected_width_m": null,
-    "reasons": []
+    "expected_width_m": 22.5,
+    "reasons": [
+     "Supported claim type: road.",
+     "Could not geocode to OSM polygon/line: No road named like 'Greenfield Ganga Expressway' in OpenStreetMap there",
+     "Expected width >= 20 m (highway/expressway/multi-lane road).",
+     "Completion date 2026-04-30 is 226 days ago and after 2017."
+    ]
    },
-   "queued": true,
-   "claim_id": "example-lake",
+   "queued": false,
+   "claim_id": null,
    "dossier_id": null,
    "verdict": null,
    "aoi_bbox": null,
@@ -104,34 +511,90 @@
   },
   {
    "candidate": {
-    "id": "example-drain",
-    "type": "drain",
-    "text": "A new storm drain has been completed along the bus stand in Example district.",
-    "place": "Example district",
-    "quantity": null,
-    "raw_quantity": null,
-    "completion_date": null,
-    "raw_date": null,
-    "source": {
-     "title": "New storm drain completed along the bus stand",
-     "url": "https://example.org/demo/drain"
+    "id": "cand-c1d33095cd",
+    "type": "road",
+    "text": "PM Modi to inaugurate 594-km Ganga Expressway on April 29",
+    "place": "Ganga Expressway",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
     },
-    "snippet": "A new storm drain has been completed along the bus stand in Example district."
+    "raw_quantity": "594-km",
+    "completion_date": null,
+    "raw_date": "April 29",
+    "source": {
+     "title": "PM Modi to inaugurate 594-km Ganga Expressway on April 29: Route, cost, and districts covered - The Indian Express",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdngwenlSMC1sZlZSemhyUHgtSmYySzk0d0I1RGFTN2puWWo2dmd2TjNDak5UbUtIc1pjZGNhR1BnakhRWE84bDU3RW5iNXB4TXRmZGs4LXhhbEx0dzRnWGVuWDZjbGRsdEozWWE1bDlxTVVLMk92aExUZ25ldWZ5Z1hsSHNaR0pWcTNscEJ2UFIxQkl0OS1RQVJkVllMcUJVdEJnRWdOa2ZzV2x3aHfSAbQBQVVfeXFMTVZzMmZWdW1Ob3RRT0RfN1YxZFFMY0ItUTNCcXN0dkc4d1B2aEMweUE2eGdmVlpBR01tTVlCU19vTHhZbHBfQ3FaNGh1aTkzSFRQQmhYZmREcFBQR252S1FLNWpzNTZQQXBFMGVxaWk5bW0xWEN6SThEaHhkNk55TzZVNnh3N3dmNVNOdUhRLXBISExtTFNpTDhvQ3hwTmpWWjNqeXJfMVMxWXB3VWo3Mkw0bTF5?oc=5"
+    },
+    "snippet": "PM Modi to inaugurate 594-km Ganga Expressway on April 29: Route, cost, and districts covered - The Indian Express PM Modi to inaugurate 594-km Ganga Expressway on April 29: Route, cost, and districts covered The Indian Express Published 2026-04-19."
    },
    "checkability": {
-    "claim_id": "example-drain",
-    "score": 1,
-    "checkable": true,
+    "claim_id": "cand-c1d33095cd",
+    "score": 0.75,
+    "checkable": false,
+    "type_supported": true,
+    "expected_width_ok": true,
+    "date_ok": false,
+    "osm_located": true,
+    "osm_geometry_type": "LineString",
+    "expected_width_m": 21.0,
+    "reasons": [
+     "Supported claim type: road.",
+     "Located LineString in OpenStreetMap (OSM road matched by name, 17.2 km).",
+     "Highway/expressway (10.5 m per carriageway in OSM) meets >= 20 m corridor width.",
+     "No completion date stated; recency cannot be verified."
+    ]
+   },
+   "queued": false,
+   "claim_id": null,
+   "dossier_id": null,
+   "verdict": null,
+   "aoi_bbox": [
+    81.7058006,
+    25.5789815,
+    81.8216714,
+    25.6821677
+   ],
+   "audit_error": null
+  },
+  {
+   "candidate": {
+    "id": "cand-cb41bf79e9",
+    "type": "road",
+    "text": "PM Modi To Inaugurate 594 km Long Meerut–Prayagraj Ganga Expressway On April 29",
+    "place": "Meerut–Prayagraj Ganga Expressway",
+    "quantity": {
+     "value": 594.0,
+     "unit": "km"
+    },
+    "raw_quantity": "594 km",
+    "completion_date": "2026-04-29",
+    "raw_date": "April 29",
+    "source": {
+     "title": "PM Modi To Inaugurate 594 km Long Meerut–Prayagraj Ganga Expressway On April 29 - BW Auto World",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRm5YQjR5VUJiN3VFWktXWjBSZUJkYzRCdE9RbW5MTnIyNTVWLWlXTUM4M2VFX2FFTjRITVg4UVQ4eDc5XzRmNVZMQzB1UV8wQUxDcUFMOTRiSUZ1c3JrTEppV0tmTWtpdG5mZzZmRElmM3VvbUN5Qms5QkZVa2pVMzliR0pzemFfeExpR21aQ2xLNWYtb0hUOVhoWXUyWm85X21YcVhFQmdOWTVNS2NZQUJaUTdKcDFiQ2c?oc=5"
+    },
+    "snippet": "PM Modi To Inaugurate 594 km Long Meerut–Prayagraj Ganga Expressway On April 29 - BW Auto World PM Modi To Inaugurate 594 km Long Meerut–Prayagraj Ganga Expressway On April 29 BW Auto World Published 2026-04-20."
+   },
+   "checkability": {
+    "claim_id": "cand-cb41bf79e9",
+    "score": 0.75,
+    "checkable": false,
     "type_supported": true,
     "expected_width_ok": true,
     "date_ok": true,
-    "osm_located": true,
+    "osm_located": false,
     "osm_geometry_type": null,
-    "expected_width_m": null,
-    "reasons": []
+    "expected_width_m": 22.5,
+    "reasons": [
+     "Supported claim type: road.",
+     "Could not geocode to OSM polygon/line: OpenStreetMap does not know the place 'Meerut–Prayagraj Ganga Expressway'",
+     "Expected width >= 20 m (highway/expressway/multi-lane road).",
+     "Completion date 2026-04-29 is 227 days ago and after 2017."
+    ]
    },
-   "queued": true,
-   "claim_id": "example-drain",
+   "queued": false,
+   "claim_id": null,
    "dossier_id": null,
    "verdict": null,
    "aoi_bbox": null,
@@ -140,173 +603,410 @@
  ],
  "rejected": [
   {
-   "rule": "unsupported_type",
-   "detail": "Not a supported work",
-   "text": "A new school building has been inaugurated",
-   "place": "Example district",
-   "source_url": "https://example.org/demo/school"
+   "rule": "ungrounded_place",
+   "detail": "Place 'Ganga Expressway, Meerut to Prayagraj, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "Stretching approximately 594 kilometers from Meerut to Prayagraj, the expressway has given new momentum to transporters and tour and travel operators.",
+   "place": "Ganga Expressway, Meerut to Prayagraj, Uttar Pradesh",
+   "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
   },
   {
    "rule": "ungrounded_place",
-   "detail": "The place is not named in the article",
-   "text": "The bypass near the river crossing is complete",
-   "place": "River crossing",
-   "source_url": "https://example.org/demo/bypass"
+   "detail": "Place 'Ganga Expressway, Meerut, Prayagraj, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "Ganga Expressway, which passes through 12 districts, is giving fresh momentum to the local economy by connecting the western part of the state with its eastern region. Stretching approximately 594 kil",
+   "place": "Ganga Expressway, Meerut, Prayagraj, Uttar Pradesh",
+   "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'Ganga Expressway, Hardoi, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "Stretching approximately 594 kilometers from Meerut to Prayagraj, the expressway has given new momentum to transporters and tour and travel operators. Prime Minister Narendra Modi inaugurated the Gang",
+   "place": "Ganga Expressway, Hardoi, Uttar Pradesh",
+   "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'Ganga Expressway, Hardoi, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "Stretching approximately 594 kilometers from Meerut to Prayagraj, the expressway has given new momentum to transporters and tour and travel operators. Prime Minister Narendra Modi inaugurated the Gang",
+   "place": "Ganga Expressway, Hardoi, Uttar Pradesh",
+   "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "UP govt fast-tracks expressway expansion with ₹15,400 crore allocation",
+   "place": "Uttar Pradesh",
+   "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcUJES1ZBYVp6alRXam1PWU9RMGMtOXAwUjA1OVhQSVR0ZjR1NU80TU1VVnF4OUhDYmxLNmlSX1NWMVY4LW9wVUpfdE1HTmpGdFNyNDVuSnp2ZmoyZW15bWJCZTZqZzdsNlZfUG4taGVSemhtdjlLMDJiWlNfdWh2aGdVUlhjU2Q3aG54bng5WXZ5OEFWS3k4QTR5TDM2RFRMRXFmcEdjb191TDNmZERXRDFvaThzbHZ1T2FBTEdSYXdpaW5tdnRqZzUtZktnVklZdk5MbDRaNkYzcXZXa0HSAeMBQVVfeXFMT1dJM0VwZVl6VzdEeDJWYVF1LWRGVEtmb1pDX1hPMmFxa1FQZ2NqX3ZaT2l6WFl0dnRfX3N4Rk9rMUxzZFhra1BsRWJ4VUNCSHpJV2lvY2hyemV6VEVyakxTUGxvZUh3MEI1WTRwZjJnQUJYU3gxQTc3N2xCR0d2cE9kV1VTNm9pbG5wMmhvcEtibGNlXzdvS1E5Y1RPR2t5VDhTb2p2TUJsNUFSbG1UdXI0YW90SDdUZ091dTY4aHItMERabF9majJ3WngzbGFhWUI0Q2xnYjF1eWxpR2tJVVRKV1E?oc=5"
   },
   {
    "rule": "duplicate",
-   "detail": "Same work as an earlier claim",
-   "text": "The ring road has opened to traffic",
-   "place": "Example district",
-   "source_url": "https://example.org/demo/repeat"
+   "detail": "Duplicate road claim for Ganga Expressway, Meerut, Prayagraj",
+   "text": "PM Modi inaugurates 594-km-long Ganga Expressway, linking Meerut to Prayagraj",
+   "place": "Ganga Expressway, Meerut, Prayagraj",
+   "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONUV5MmR0bHB2WE1JM0xZa1JkbjFwWV80SVFhamk4eWdGcFJmekhuV0t5czhudmpKMF9YNGo3Z19RTDRmWTg3NnlDVEpjU2tHSTdUb3VMQURJUzVaMkhWS2l4V2EtMlhUVUpOTl8wODJyR2t6MzdOdzd2YlEwUTZMMWxNQW00SjZsWG1zZXNOQWdzRTVjZmo1UDF3WUpzQnZISW5Nb0xpSzdlaGdDMVFIczVxalF5ek96VnpsbzdLTDNNVU5wRVdCOENWTWlmbkhxcVkzQjN3TEtwdTFLMElHcFA5ODRDUVRqWUHSAe8BQVVfeXFMTVJpMHlzX2NxcDNhd2cwcUp1RlB4M0V2QnhxRDZfWWNfMExiY0V1Mkt0R3NweDlOa05GbGZob2JjN2lhdjVPbFFiTklhMXRVVmszVGxYUDFkVEgtVEpZd3lIZkNsUm1RV2VGNndYdW1nLWpBMlNwQ2Z3VURJY1hLQy1VRmp1ZmxaSFNxTU82MnJGcHF0akEwSTBzVktxM0x4X1NPQlBHUGlPMnlHcnNaSnQ5YjktSHVrTk5STjhsQkJBZmh1ejR2YzVWSnR6MExQbjJBdnBfNktSOWpNQWRYSC04b2RDUVJ5MHhQdjBQZWc?oc=5"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'Ganga Expressway, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "PM inaugurates 594-km Ganga Expressway in UP",
+   "place": "Ganga Expressway, Uttar Pradesh",
+   "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1XMElSZTZQUTc4dlBFUzQxTWZIQ2NJZFhqOEo1ZmZIaXRVMUxUajUxMkd0VkI4SWx3STFWNHNUeG9wc1hNQnBGdGFkSjdlTFFXNWNydHRDTno3aHhhX094UzVET0M0RmZTWUpVYnFMZ3lnNGh3M1IwV1Z3?oc=5"
+  },
+  {
+   "rule": "duplicate",
+   "detail": "Duplicate road claim for Ganga Expressway, Uttar Pradesh",
+   "text": "PM Modi inaugurates 594-km Ganga Expressway in Uttar Pradesh",
+   "place": "Ganga Expressway, Uttar Pradesh",
+   "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPalMzc0xCNWxuTnNSTjczZ1RTSmpkQndSNjBLSzB2MTZTVzd4OTFlcHI0R0xFSTVab2hyT1RPbVBpdkcwb1k5ZWE5R1VfcDFsQVdidGxzeTdoTDE1eDVsT0hjdEhqVjR6R1o5UXVCZlJQN0FoMnBpNTRCQXVZTEh2dElkb2xINnJIVmt2cHE2U2FRbHc1RFE5ZNIBpgFBVV95cUxNNXU4ZHFvYXZYUzg2YU1QWFN5RmlFaDdkR1pyU3lKSndQdXpmNklGOW5sRFViQ0VldXVQeU5BdldzYkIzMEw1SVdlcG1aREZ2TjdHSW5QYTBPc0VCa0JFaXFXdzdFeUg2MkVXbWFiYUlwYm1hZ3YtM2JzYUJ4ajl6SFJEcmNMVTdmamlab2cta0lET19kT1NwQ2lFZlJMR19JamRHN3FR?oc=5"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'Ganga Expressway, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "PM Modi inaugurates ₹36,000 crore Ganga Expressway linking 12 UP districts",
+   "place": "Ganga Expressway, Uttar Pradesh",
+   "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTFl4c3BNNzEwRllBZHVPSkg1T2FnRjRpT3lBQk5ReGdWMFZpUjV5R1I0dXRGbXVFQzZHbHpTczl4OUZySG0tZy1BMFBJN3o5S25aT09JMlloUjVzckx6bGhkZWthSTNyaGdTd3VXR0FTU1JRYWhxaVc4d0s4N3ZzODF1VVl2SXU5TFh1d1dkZExsN2NmaHI0X2lwaGVuMHlTdTRhZmI0bDgwc0wza3oyX2pqM2NXV09ueXgzcXZpN1N6aW4wUm5HZWRQc1dtVktuQjQ2dUhhZ9IB3AFBVV95cUxPTVJsRFZqV0l4bWY4T0hPV1RHaXFIUDJHeF9maHJHaEZyTXBYTGxLN2Z3X2hrQVB0OVR1WXBadUQ5MXI5dUhFRzBsNlJHZGMwYTAyb3dkZkZ5bVUzd1JZXzBVRzZqeFhpZlZPZ2RnVzF1eWhzMGFmcnhkRWw4RFJnekN1RTdwWS1PYXR5NDRQLWc2eEFxUG8xOElSVDNpMkl0X3p4NWJSTzVpY3VvUmFMUDdtaXBOQldsVXlxclNTYlp4VEVCTVdzamN6d3lOX3hzV2IwZkxPVDVwUHgz?oc=5"
+  },
+  {
+   "rule": "ungrounded_place",
+   "detail": "Place 'textile park, Uttar Pradesh' does not appear verbatim in the source window",
+   "text": "UP nod to Rs 547 crore for six-lane road to link textile park",
+   "place": "textile park, Uttar Pradesh",
+   "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPQVRraUZtS0xHOHc3Wm1wM0pKb3EtZ0JpNlo5X21xdlFWMkFyMjZxaHpmYThWeDBiLW9BR2hfR1dURzJ5S3M1T2FCVXZ4bGtoSTc2VTFSR0R4RGNSWjBWR0dFNWtXazhGWm5mMlpocU13TzZUQW5aYnhDeVcwOVM1RkxLdU9KVkxOR1ZqdndBdnU5STlqN2dldDVLYzd3ZElkSzk2bDZzWXBPVVdHeVpCWXhQajZ4bFlwbnZacGt5cEZJVnBJR0luaWtMZVBHVTg0YVHSAdcBQVVfeXFMT042Y1dKOEVZNG9tVDJZLW0tVXIzYlpXMUM2cGxnYzJYQnhXelNkQnJRdHRTOWUwYnVMbmNZWWY5dklta3Etay1ZREh4SU5ZV3VvZ0hveHNaVTgyNVM5S1A0cTZjaGlyVlZqZjRwZnJwS0lxSllpdnNqQlNOS00wNy1XVUxIRU5Ga2tuSTFCWnBGa3M1Vzh0OE5XQWk0bWdGcGcyeWMwcEZSYkhsdGdwNjRsMXpiM1pZMndrdU5tcy1jcTlWNEZLc2xEWVNFT1dPTVNjMk9xUXM?oc=5"
   }
  ],
  "events": [
   {
-   "run_id": "example-scan",
+   "run_id": "hunt-92df7a6ad7",
    "seq": 1,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "timestamp": "2026-12-12T10:49:39.799617Z",
+   "tool": "search",
+   "status": "started",
+   "args": {
+    "region": "Hardoi"
+   },
+   "summary": "Searching GDELT and Google News RSS for 'Hardoi'",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 2,
+   "timestamp": "2026-12-12T10:50:15.073356Z",
    "tool": "search",
    "status": "ok",
    "args": {
-    "count": 6
+    "count": 25,
+    "warnings": []
    },
-   "summary": "Found 6 candidate article URL(s)",
-   "duration_ms": null
+   "summary": "Found 25 candidate article URL(s)",
+   "duration_ms": 36736
   },
   {
-   "run_id": "example-scan",
-   "seq": 2,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 3,
+   "timestamp": "2026-12-12T10:50:15.073511Z",
    "tool": "fetched",
    "status": "ok",
    "args": {
-    "articles_fetched": 6
+    "articles_fetched": 25,
+    "warnings": []
    },
-   "summary": "Fetched and cleaned 6 article(s)",
+   "summary": "Fetched and cleaned 25 article(s)",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 3,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 4,
+   "timestamp": "2026-12-12T10:50:15.073536Z",
+   "tool": "filtered",
+   "status": "started",
+   "args": {},
+   "summary": "Pre-filtering 25 cleaned article(s)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 5,
+   "timestamp": "2026-12-12T10:50:15.087913Z",
    "tool": "filtered",
    "status": "ok",
    "args": {
-    "windows_kept": 6
+    "windows_kept": 23,
+    "articles_in": 25
    },
-   "summary": "Kept 6 window(s) matching work-type, quantity, and Indian place rules",
+   "summary": "Kept 23 window(s) matching work-type, quantity, and Indian place rules",
+   "duration_ms": 14
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 6,
+   "timestamp": "2026-12-12T10:50:15.088348Z",
+   "tool": "extracted",
+   "status": "started",
+   "args": {},
+   "summary": "Extracting structured claims from 23 window(s)",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 4,
-   "timestamp": "2026-01-01T00:00:00Z",
-   "tool": "rejected:unsupported_type",
-   "status": "ok",
-   "args": {
-    "rule": "unsupported_type",
-    "place": "Example district",
-    "source_url": "https://example.org/demo/school"
-   },
-   "summary": "rejected: unsupported_type (Not a supported work)",
-   "duration_ms": null
-  },
-  {
-   "run_id": "example-scan",
-   "seq": 5,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 7,
+   "timestamp": "2026-12-12T10:50:17.670575Z",
    "tool": "rejected:ungrounded_place",
    "status": "ok",
    "args": {
     "rule": "ungrounded_place",
-    "place": "River crossing",
-    "source_url": "https://example.org/demo/bypass"
+    "place": "Ganga Expressway, Meerut to Prayagraj, Uttar Pradesh",
+    "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
    },
-   "summary": "rejected: ungrounded_place (The place is not named in the article)",
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Meerut to Prayagraj, Uttar Pradesh' does not appear verbatim in the source window)",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 6,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 8,
+   "timestamp": "2026-12-12T10:50:18.971903Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Ganga Expressway, Meerut, Prayagraj, Uttar Pradesh",
+    "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Meerut, Prayagraj, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 9,
+   "timestamp": "2026-12-12T10:50:20.060461Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Ganga Expressway, Hardoi, Uttar Pradesh",
+    "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Hardoi, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 10,
+   "timestamp": "2026-12-12T10:50:21.254794Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Ganga Expressway, Hardoi, Uttar Pradesh",
+    "source_url": "https://www.prokerala.com/news/articles/a1827751.html"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Hardoi, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 11,
+   "timestamp": "2026-12-12T10:50:27.437384Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Uttar Pradesh",
+    "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcUJES1ZBYVp6alRXam1PWU9RMGMtOXAwUjA1OVhQSVR0ZjR1NU80TU1VVnF4OUhDYmxLNmlSX1NWMVY4LW9wVUpfdE1HTmpGdFNyNDVuSnp2ZmoyZW15bWJCZTZqZzdsNlZfUG4taGVSemhtdjlLMDJiWlNfdWh2aGdVUlhjU2Q3aG54bng5WXZ5OEFWS3k4QTR5TDM2RFRMRXFmcEdjb191TDNmZERXRDFvaThzbHZ1T2FBTEdSYXdpaW5tdnRqZzUtZktnVklZdk5MbDRaNkYzcXZXa0HSAeMBQVVfeXFMT1dJM0VwZVl6VzdEeDJWYVF1LWRGVEtmb1pDX1hPMmFxa1FQZ2NqX3ZaT2l6WFl0dnRfX3N4Rk9rMUxzZFhra1BsRWJ4VUNCSHpJV2lvY2hyemV6VEVyakxTUGxvZUh3MEI1WTRwZjJnQUJYU3gxQTc3N2xCR0d2cE9kV1VTNm9pbG5wMmhvcEtibGNlXzdvS1E5Y1RPR2t5VDhTb2p2TUJsNUFSbG1UdXI0YW90SDdUZ091dTY4aHItMERabF9majJ3WngzbGFhWUI0Q2xnYjF1eWxpR2tJVVRKV1E?oc=5"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 12,
+   "timestamp": "2026-12-12T10:50:27.454721Z",
    "tool": "rejected:duplicate",
    "status": "ok",
    "args": {
     "rule": "duplicate",
-    "place": "Example district",
-    "source_url": "https://example.org/demo/repeat"
+    "place": "Ganga Expressway, Meerut, Prayagraj",
+    "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONUV5MmR0bHB2WE1JM0xZa1JkbjFwWV80SVFhamk4eWdGcFJmekhuV0t5czhudmpKMF9YNGo3Z19RTDRmWTg3NnlDVEpjU2tHSTdUb3VMQURJUzVaMkhWS2l4V2EtMlhUVUpOTl8wODJyR2t6MzdOdzd2YlEwUTZMMWxNQW00SjZsWG1zZXNOQWdzRTVjZmo1UDF3WUpzQnZISW5Nb0xpSzdlaGdDMVFIczVxalF5ek96VnpsbzdLTDNNVU5wRVdCOENWTWlmbkhxcVkzQjN3TEtwdTFLMElHcFA5ODRDUVRqWUHSAe8BQVVfeXFMTVJpMHlzX2NxcDNhd2cwcUp1RlB4M0V2QnhxRDZfWWNfMExiY0V1Mkt0R3NweDlOa05GbGZob2JjN2lhdjVPbFFiTklhMXRVVmszVGxYUDFkVEgtVEpZd3lIZkNsUm1RV2VGNndYdW1nLWpBMlNwQ2Z3VURJY1hLQy1VRmp1ZmxaSFNxTU82MnJGcHF0akEwSTBzVktxM0x4X1NPQlBHUGlPMnlHcnNaSnQ5YjktSHVrTk5STjhsQkJBZmh1ejR2YzVWSnR6MExQbjJBdnBfNktSOWpNQWRYSC04b2RDUVJ5MHhQdjBQZWc?oc=5"
    },
-   "summary": "rejected: duplicate (Same work as an earlier claim)",
+   "summary": "rejected: duplicate (Duplicate road claim for Ganga Expressway, Meerut, Prayagraj)",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 7,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 13,
+   "timestamp": "2026-12-12T10:50:27.457892Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Ganga Expressway, Uttar Pradesh",
+    "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1XMElSZTZQUTc4dlBFUzQxTWZIQ2NJZFhqOEo1ZmZIaXRVMUxUajUxMkd0VkI4SWx3STFWNHNUeG9wc1hNQnBGdGFkSjdlTFFXNWNydHRDTno3aHhhX094UzVET0M0RmZTWUpVYnFMZ3lnNGh3M1IwV1Z3?oc=5"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 14,
+   "timestamp": "2026-12-12T10:50:28.662884Z",
+   "tool": "rejected:duplicate",
+   "status": "ok",
+   "args": {
+    "rule": "duplicate",
+    "place": "Ganga Expressway, Uttar Pradesh",
+    "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPalMzc0xCNWxuTnNSTjczZ1RTSmpkQndSNjBLSzB2MTZTVzd4OTFlcHI0R0xFSTVab2hyT1RPbVBpdkcwb1k5ZWE5R1VfcDFsQVdidGxzeTdoTDE1eDVsT0hjdEhqVjR6R1o5UXVCZlJQN0FoMnBpNTRCQXVZTEh2dElkb2xINnJIVmt2cHE2U2FRbHc1RFE5ZNIBpgFBVV95cUxNNXU4ZHFvYXZYUzg2YU1QWFN5RmlFaDdkR1pyU3lKSndQdXpmNklGOW5sRFViQ0VldXVQeU5BdldzYkIzMEw1SVdlcG1aREZ2TjdHSW5QYTBPc0VCa0JFaXFXdzdFeUg2MkVXbWFiYUlwYm1hZ3YtM2JzYUJ4ajl6SFJEcmNMVTdmamlab2cta0lET19kT1NwQ2lFZlJMR19JamRHN3FR?oc=5"
+   },
+   "summary": "rejected: duplicate (Duplicate road claim for Ganga Expressway, Uttar Pradesh)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 15,
+   "timestamp": "2026-12-12T10:50:28.668978Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "Ganga Expressway, Uttar Pradesh",
+    "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTFl4c3BNNzEwRllBZHVPSkg1T2FnRjRpT3lBQk5ReGdWMFZpUjV5R1I0dXRGbXVFQzZHbHpTczl4OUZySG0tZy1BMFBJN3o5S25aT09JMlloUjVzckx6bGhkZWthSTNyaGdTd3VXR0FTU1JRYWhxaVc4d0s4N3ZzODF1VVl2SXU5TFh1d1dkZExsN2NmaHI0X2lwaGVuMHlTdTRhZmI0bDgwc0wza3oyX2pqM2NXV09ueXgzcXZpN1N6aW4wUm5HZWRQc1dtVktuQjQ2dUhhZ9IB3AFBVV95cUxPTVJsRFZqV0l4bWY4T0hPV1RHaXFIUDJHeF9maHJHaEZyTXBYTGxLN2Z3X2hrQVB0OVR1WXBadUQ5MXI5dUhFRzBsNlJHZGMwYTAyb3dkZkZ5bVUzd1JZXzBVRzZqeFhpZlZPZ2RnVzF1eWhzMGFmcnhkRWw4RFJnekN1RTdwWS1PYXR5NDRQLWc2eEFxUG8xOElSVDNpMkl0X3p4NWJSTzVpY3VvUmFMUDdtaXBOQldsVXlxclNTYlp4VEVCTVdzamN6d3lOX3hzV2IwZkxPVDVwUHgz?oc=5"
+   },
+   "summary": "rejected: ungrounded_place (Place 'Ganga Expressway, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 16,
+   "timestamp": "2026-12-12T10:50:28.672202Z",
+   "tool": "rejected:ungrounded_place",
+   "status": "ok",
+   "args": {
+    "rule": "ungrounded_place",
+    "place": "textile park, Uttar Pradesh",
+    "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPQVRraUZtS0xHOHc3Wm1wM0pKb3EtZ0JpNlo5X21xdlFWMkFyMjZxaHpmYThWeDBiLW9BR2hfR1dURzJ5S3M1T2FCVXZ4bGtoSTc2VTFSR0R4RGNSWjBWR0dFNWtXazhGWm5mMlpocU13TzZUQW5aYnhDeVcwOVM1RkxLdU9KVkxOR1ZqdndBdnU5STlqN2dldDVLYzd3ZElkSzk2bDZzWXBPVVdHeVpCWXhQajZ4bFlwbnZacGt5cEZJVnBJR0luaWtMZVBHVTg0YVHSAdcBQVVfeXFMT042Y1dKOEVZNG9tVDJZLW0tVXIzYlpXMUM2cGxnYzJYQnhXelNkQnJRdHRTOWUwYnVMbmNZWWY5dklta3Etay1ZREh4SU5ZV3VvZ0hveHNaVTgyNVM5S1A0cTZjaGlyVlZqZjRwZnJwS0lxSllpdnNqQlNOS00wNy1XVUxIRU5Ga2tuSTFCWnBGa3M1Vzh0OE5XQWk0bWdGcGcyeWMwcEZSYkhsdGdwNjRsMXpiM1pZMndrdU5tcy1jcTlWNEZLc2xEWVNFT1dPTVNjMk9xUXM?oc=5"
+   },
+   "summary": "rejected: ungrounded_place (Place 'textile park, Uttar Pradesh' does not appear verbatim in the source window)",
+   "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 17,
+   "timestamp": "2026-12-12T10:50:28.674427Z",
    "tool": "extracted",
    "status": "ok",
    "args": {
-    "accepted": 3,
-    "rejected": 3
+    "accepted": 10,
+    "rejected": 10
    },
-   "summary": "Extracted 3 grounded claim(s); rejected 3",
+   "summary": "Extracted 10 grounded claim(s); rejected 10",
+   "duration_ms": 13586
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 18,
+   "timestamp": "2026-12-12T10:50:28.674485Z",
+   "tool": "scored",
+   "status": "started",
+   "args": {},
+   "summary": "Scoring checkability for 10 candidate claim(s)",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 8,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 19,
+   "timestamp": "2026-12-12T10:51:37.259972Z",
    "tool": "scored",
    "status": "ok",
    "args": {
-    "checkable": 3,
-    "total": 3
+    "checkable": 6,
+    "total": 10
    },
-   "summary": "Scored 3 claim(s); 3 checkable from space",
-   "duration_ms": null
+   "summary": "Scored 10 claim(s); 6 checkable from space",
+   "duration_ms": 72784
   },
   {
-   "run_id": "example-scan",
-   "seq": 9,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 20,
+   "timestamp": "2026-12-12T10:51:37.260143Z",
    "tool": "queued",
    "status": "started",
    "args": {
-    "claim_id": "example-ring",
-    "candidate_id": "example-ring",
-    "score": 1
+    "claim_id": "claim-3b8637bd7b",
+    "candidate_id": "cand-3b8637bd7b",
+    "score": 1.0
    },
-   "summary": "Queued audit 1/3 for Example district",
+   "summary": "Queued audit 1/3 for Ganga Expressway, Hardoi",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 10,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 21,
+   "timestamp": "2026-12-12T10:59:16.854860Z",
+   "tool": "verdict",
+   "status": "ok",
+   "args": {
+    "claim_id": "claim-3b8637bd7b",
+    "dossier_id": "audit-f2672955e7de",
+    "verdict": "Cannot tell from space",
+    "confidence": 0.2
+   },
+   "summary": "Cannot tell from space: Ganga Expressway, Hardoi",
+   "duration_ms": 479548
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 22,
+   "timestamp": "2026-12-12T10:59:16.855096Z",
    "tool": "queued",
    "status": "started",
    "args": {
-    "claim_id": "example-lake",
-    "candidate_id": "example-lake",
-    "score": 1
+    "claim_id": "claim-1d808ed2f1",
+    "candidate_id": "cand-1d808ed2f1",
+    "score": 1.0
    },
-   "summary": "Queued audit 2/3 for Example district",
+   "summary": "Queued audit 2/3 for Ganga Expressway, Hardoi, Uttar Pradesh",
    "duration_ms": null
   },
   {
-   "run_id": "example-scan",
-   "seq": 11,
-   "timestamp": "2026-01-01T00:00:00Z",
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 23,
+   "timestamp": "2026-12-12T11:03:04.255667Z",
+   "tool": "verdict",
+   "status": "ok",
+   "args": {
+    "claim_id": "claim-1d808ed2f1",
+    "dossier_id": "audit-3ee85d5d2069",
+    "verdict": "Cannot tell from space",
+    "confidence": 0.2
+   },
+   "summary": "Cannot tell from space: Ganga Expressway, Hardoi, Uttar Pradesh",
+   "duration_ms": 236131
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 24,
+   "timestamp": "2026-12-12T11:03:04.256132Z",
    "tool": "queued",
    "status": "started",
    "args": {
-    "claim_id": "example-drain",
-    "candidate_id": "example-drain",
-    "score": 1
+    "claim_id": "claim-0aea454fa8",
+    "candidate_id": "cand-0aea454fa8",
+    "score": 1.0
    },
-   "summary": "Queued audit 3/3 for Example district",
+   "summary": "Queued audit 3/3 for Ganga Expressway, Uttar Pradesh",
    "duration_ms": null
+  },
+  {
+   "run_id": "hunt-92df7a6ad7",
+   "seq": 25,
+   "timestamp": "2026-12-12T11:07:15.147375Z",
+   "tool": "verdict",
+   "status": "ok",
+   "args": {
+    "claim_id": "claim-0aea454fa8",
+    "dossier_id": "audit-72d1dd8f673c",
+    "verdict": "Cannot tell from space",
+    "confidence": 0.2
+   },
+   "summary": "Cannot tell from space: Ganga Expressway, Uttar Pradesh",
+   "duration_ms": 258610
   }
  ]
 }

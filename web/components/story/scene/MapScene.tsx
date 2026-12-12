@@ -4,10 +4,11 @@ import { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 
 import { basemap } from "@/lib/basemap";
-import { warmTiles } from "@/lib/tiles";
+import { preloadStory } from "@/lib/preload";
 
 import { activeIndex, BEATS, range, smooth, story } from "../progress";
 import { cameraAt, CUT } from "./camera";
+import { holdLastFrame } from "./hold";
 import { approach, reducedMotion } from "./motion";
 import { addOverlays } from "./overlays";
 
@@ -15,6 +16,7 @@ import { addOverlays } from "./overlays";
 export default function MapScene({ visible }: { visible: boolean }) {
   const node = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
+  const hold = useRef<HTMLCanvasElement>(null);
   const live = useRef(visible);
   const [failed, setFailed] = useState(false);
 
@@ -27,7 +29,18 @@ export default function MapScene({ visible }: { visible: boolean }) {
     let frame = 0;
     let gone = false;
 
-    basemap({ globe: true, quiet: true })
+    void preloadStory().then(() => !gone && (document.documentElement.dataset.story = "cached"));
+
+    // the canvas size, kept by an observer so that no frame has to ask the layout for it
+    let width = 0;
+    let height = 0;
+    const size = new ResizeObserver(([entry]) => {
+      width = Math.round(entry.contentRect.width);
+      height = Math.round(entry.contentRect.height);
+    });
+    size.observe(node.current!);
+
+    basemap({ globe: true, quiet: true, local: true })
       .then((style) => {
         if (gone) return;
         map = new MapLibreMap({
@@ -42,6 +55,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
           pixelRatio: Math.min(window.devicePixelRatio, 1.5),
           maxTileCacheSize: 400,
         });
+        holdLastFrame(map, hold.current!);
         // not "load", which waits for every basemap tile: a slow tile server must not hold up the audit layers
         map.once("style.load", async () => {
           const update = await addOverlays(map!);
@@ -50,19 +64,20 @@ export default function MapScene({ visible }: { visible: boolean }) {
           let last = performance.now();
           let entrance = 0;
           let drawn = "";
-          let warmed = "";
           let shade = -1;
           let cut = false;
           /** set after a cut, until the tiles of the new place have arrived */
           let covered = 0;
 
-          /** Fetch ahead: every beat's end shots, and the path of the dive from the globe. */
-          const warm = (width: number, height: number) => {
-            const views = BEATS.flatMap((_, i) => [cameraAt(i, 0, 0, width, height), cameraAt(i, 1, 0, width, height)]);
-            // the dive passes through every zoom level, and it is the first thing asked for
-            const dive = Array.from({ length: 24 }, (_, i) => cameraAt(0, 1, (i + 1) / 24, width, height));
-            void warmTiles([...dive, ...views].map((c) => ({ ...c, width, height })));
-          };
+          // scripts/bundle-map.mjs asks where the camera will go, to know which tiles to keep
+          if (new URLSearchParams(location.search).has("bundle"))
+            Object.assign(window, {
+              storyViews: () =>
+                BEATS.flatMap((_, i) => [
+                  ...[0, 0.25, 0.5, 0.75].map((q) => cameraAt(i, q, 0, width, height)),
+                  ...Array.from({ length: 21 }, (_, n) => cameraAt(i, 1, n / 20, width, height)),
+                ]).map((camera) => ({ ...camera, width, height })),
+            });
           const tick = (now: number) => {
             frame = requestAnimationFrame(tick);
             const delta = Math.min(0.1, (now - last) / 1000);
@@ -76,12 +91,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
             const local = time - index * 2;
             const q = Math.min(local, 1);
             const h = Math.max(local - 1, 0);
-            const { clientWidth: width, clientHeight: height } = node.current!;
-            // once per screen size, after the copy has said where its free space is
-            if (warmed !== `${width}x${height}` && story.slots.drain && map!.areTilesLoaded()) {
-              warmed = `${width}x${height}`;
-              warm(width, height);
-            }
+            if (!width) return;
             const camera = cameraAt(index, q, h, width, height);
             // the globe turns into place on arrival
             entrance = still ? 1 : Math.min(1, entrance + delta / 2.4);
@@ -133,6 +143,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
     return () => {
       gone = true;
       cancelAnimationFrame(frame);
+      size.disconnect();
       map?.remove();
     };
   }, []);
@@ -141,6 +152,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
   return (
     <>
       <div ref={node} className="map-scene" />
+      <canvas ref={hold} className="map-hold" aria-hidden="true" />
       <div ref={veil} className="veil" />
     </>
   );

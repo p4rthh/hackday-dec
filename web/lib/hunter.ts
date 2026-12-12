@@ -7,12 +7,23 @@ export type { Watchlist };
 
 export type WatchItem = WatchlistItem;
 
-/** The scan shown when there is no service. A recorded one can replace the file as it is. */
+/** The scan shown when there is no service: cases/hunter/hardoi/recording.json, as it is. */
 export const EXAMPLE = recorded as unknown as Watchlist;
-export const INVENTED = EXAMPLE.id.startsWith("example");
-export const EXAMPLE_NOTE = INVENTED
-  ? "Invented articles that show what a scan looks like. Not news, not findings."
-  : "A recorded scan.";
+export const EXAMPLE_DATE = new Date(EXAMPLE.generated_at).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+export const EXAMPLE_NOTE = `A scan recorded on ${EXAMPLE_DATE}.`;
+
+/** A few rows that show what the scan does: one of each rule that struck a claim out, then the audits. */
+export function highlights(list: Watchlist): HuntRow[] {
+  const rows = watchRows(list);
+  const rejected = rows.filter((row) => row.stage === "rejected");
+  const firsts = [...new Map(rejected.map((row) => [row.rule, row])).values()].slice(0, 3);
+  return [...firsts, ...rows.filter((row) => row.stage === "audited").slice(0, 3)];
+}
 
 export type Stage = "found" | "rejected" | "waiting" | "queued" | "audited" | "failed";
 
