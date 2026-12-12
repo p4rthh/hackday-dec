@@ -11,7 +11,9 @@ from shapely.geometry import shape
 
 from backend.contract import Geometry
 from backend.core.stac import cache_dir
+from backend.roads.corridor import to_utm
 from .lakes import audit_lake
+from .flow import audit_drain
 
 router = APIRouter(prefix="/water", tags=["water"])
 
@@ -29,6 +31,34 @@ class LakeRequest(BaseModel):
     before: tuple[date, date]
     after: tuple[date, date]
     claim_date: date | None = None
+
+
+class DrainRequest(BaseModel):
+    geometry: Geometry
+    buried: bool = False
+
+
+@router.post("/flow/audit")
+def drain_audit(request: DrainRequest) -> dict:
+    if request.geometry.type != "LineString":
+        raise HTTPException(422, "Drain geometry must be a LineString")
+    try:
+        line = shape(request.geometry.model_dump())
+        if line.is_empty or not line.is_valid or line.length <= 0:
+            raise ValueError("Drain line must have positive length")
+        west, south, east, north = line.bounds
+        if not (-180 <= west <= east <= 180 and -80 <= south <= north <= 84):
+            raise ValueError("Drain coordinates must be longitude and latitude")
+        if to_utm(line)[0].length > 20000:
+            raise ValueError("Drain line must be at most 20 km")
+    except (ValueError, TypeError, IndexError) as error:
+        raise HTTPException(422, str(error)) from error
+    slug = uuid.uuid4().hex[:12]
+    try:
+        return audit_drain(line, out_dir=cache_dir() / "water-audits" / slug, aoi_id=slug,
+                           url_prefix=f"/water/files/audits/{slug}", buried=request.buried)
+    except LookupError as error:
+        raise HTTPException(404, str(error)) from error
 
 
 @router.post("/lake/audit")
