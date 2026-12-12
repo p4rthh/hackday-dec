@@ -67,6 +67,7 @@ class AuditContext:
         self.sources = list(claim.sources)
         self.aoi: AOI | None = None
         self.change: ChangeResult | None = None
+        self.change_tool: str | None = None
         self.terrain: TerrainResult | None = None
         self.flow: FlowResult | None = None
         self.gate: GateResult | None = None
@@ -90,13 +91,13 @@ class AuditContext:
             if path.is_file():
                 self.images[name] = path
 
-    def merge_gate(self, gate: GateResult) -> None:
+    def merge_gate(self, gate: GateResult, *, replace_passed: bool = False) -> None:
         if self.gate is None:
             self.gate = gate
             return
         checks = {c.name: c for c in self.gate.checks}
         for check in gate.checks:
-            if check.name not in checks or not check.passed:
+            if check.name not in checks or not check.passed or (replace_passed and checks[check.name].passed):
                 checks[check.name] = check
         self.gate = GateResult(
             passed=self.gate.passed and gate.passed,
@@ -104,18 +105,23 @@ class AuditContext:
             checks=list(checks.values()),
         )
 
-    def absorb(self, result: dict) -> None:
+    def absorb(self, result: dict, *, source: str = "") -> None:
         """Take the contract objects and image files out of a plug-in tool's result."""
         for key, model in (("change", ChangeResult), ("terrain", TerrainResult), ("flow", FlowResult)):
             if result.get(key) is not None:
                 setattr(self, key, model.model_validate(result[key]))
+                if key == "change":
+                    self.change_tool = source or "plugin"
         if result.get("gate") is not None:
-            self.merge_gate(GateResult.model_validate(result["gate"]))
+            self.merge_gate(
+                GateResult.model_validate(result["gate"]),
+                replace_passed=(source == "lake_audit"),
+            )
         for name, path in (result.get("images") or {}).items():
-            source = Path(path)
-            if name in ("before", "after", "overlay") and source.is_file():
+            source_path = Path(path)
+            if name in ("before", "after", "overlay") and source_path.is_file():
                 self.out_dir.mkdir(parents=True, exist_ok=True)
                 target = self.out_dir / f"{name}.png"
-                if source.resolve() != target.resolve():
-                    shutil.copyfile(source, target)
+                if source_path.resolve() != target.resolve():
+                    shutil.copyfile(source_path, target)
                 self.images[name] = target

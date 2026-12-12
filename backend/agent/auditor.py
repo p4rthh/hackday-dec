@@ -32,8 +32,8 @@ BULKY = {"profile", "gradient_profile", "geometry", "coordinates", "catchment", 
 _BASE = ("find_claim_sources", "get_geometry", "fetch_imagery")
 PLAN = {
     ClaimType.ROAD: (*_BASE, "road_corridor"),
-    ClaimType.LAKE_RESTORATION: (*_BASE, "compute_change", "lake_audit", "terrain_profile"),
-    ClaimType.DESILTING: (*_BASE, "compute_change", "lake_audit", "terrain_profile"),
+    ClaimType.LAKE_RESTORATION: (*_BASE, "lake_audit", "compute_change", "terrain_profile"),
+    ClaimType.DESILTING: (*_BASE, "lake_audit", "compute_change", "terrain_profile"),
     ClaimType.CHECK_DAM: (*_BASE, "compute_change", "flow_check", "terrain_profile"),
     ClaimType.DRAIN: (*_BASE, "compute_change", "flow_check", "terrain_profile"),
 }
@@ -95,7 +95,7 @@ class Run:
             offered = {k: v for k, v in offered.items() if k in accepts}
         ctx.out_dir.mkdir(parents=True, exist_ok=True)
         result = spec.func(**offered)
-        ctx.absorb(result)
+        ctx.absorb(result, source=spec.name)
         return result
 
     def call(self, name: str, args: dict | None = None) -> dict:
@@ -124,7 +124,11 @@ class Run:
             data = {"available": False, "note": summary}
         else:
             data = _json_safe(_compact({k: v for k, v in result.items() if k != "summary"}))
-            self.ctx.observed.append(data)
+            if name == "lake_audit" and self.ctx.change_tool == "lake_audit" and "compute_change" in self.results:
+                prior = self.results["compute_change"]
+                self.ctx.observed = [item for item in self.ctx.observed if item is not prior]
+            if not (name == "compute_change" and self.ctx.change_tool == "lake_audit"):
+                self.ctx.observed.append(data)
         self.results[name] = data
         self.event(name, "ok", summary, args, started)
         return data
@@ -164,6 +168,8 @@ class Run:
         except GeminiUnavailable as error:
             self.event("gemini", "error", f"{error}. Running the fixed audit plan instead."[:300])
         for name in PLAN[self.ctx.claim.type]:
+            if name == "compute_change" and self.ctx.change_tool == "lake_audit":
+                continue
             if name not in self.ctx.done and name in self.specs:
                 self.call(name)
 

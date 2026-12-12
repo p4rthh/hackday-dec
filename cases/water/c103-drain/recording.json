@@ -1,0 +1,433 @@
+{
+ "id": "audit-3f2c14d6b579",
+ "generated_at": "2026-12-12T09:57:22.184060Z",
+ "claim": {
+  "id": "c103-drain-profile",
+  "type": "drain",
+  "text": "Assess the terrain profile along the mapped C103 drain near Bellandur, Bengaluru.",
+  "place": "C103 drain near Bellandur, Bengaluru",
+  "quantity": null,
+  "completion_date": null,
+  "sources": [
+   {
+    "title": "OpenStreetMap C103 drain",
+    "url": "https://www.openstreetmap.org/way/133882608"
+   }
+  ]
+ },
+ "aoi": {
+  "id": "c103-drain",
+  "claim_id": "c103-drain-profile",
+  "name": "C103 drain",
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     77.6556724,
+     12.9499179
+    ],
+    [
+     77.6558539,
+     12.9478666
+    ],
+    [
+     77.6559185,
+     12.9472083
+    ],
+    [
+     77.656215,
+     12.946724
+    ],
+    [
+     77.6569126,
+     12.9458062
+    ]
+   ]
+  },
+  "bbox": [
+   77.6556724,
+   12.9458062,
+   77.6569126,
+   12.9499179
+  ],
+  "origin": "osm",
+  "width_m": null
+ },
+ "change": {
+  "aoi_id": "c103-drain",
+  "before": {
+   "date": "2022-10-25",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/audits/audit-3f2c14d6b579/before.png"
+  },
+  "after": {
+   "date": "2026-11-23",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/audits/audit-3f2c14d6b579/after.png"
+  },
+  "changed_fraction": 0.0,
+  "changed_area_ha": 0.0,
+  "changed_length_km": null,
+  "metrics": [
+   {
+    "name": "water_area_before_ha",
+    "value": 0.0,
+    "unit": "ha"
+   },
+   {
+    "name": "water_area_after_ha",
+    "value": 0.0,
+    "unit": "ha"
+   },
+   {
+    "name": "water_area_change_ha",
+    "value": 0.0,
+    "unit": "ha"
+   },
+   {
+    "name": "new_built_surface_ha",
+    "value": 0.0,
+    "unit": "ha"
+   },
+   {
+    "name": "clear_fraction",
+    "value": 1.0,
+    "unit": "fraction"
+   }
+  ],
+  "gaps": [],
+  "water_area_series": [
+   {
+    "date": "2022-10-25",
+    "value": 0.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 0.0
+   }
+  ],
+  "overlay_url": "/roads/files/audits/audit-3f2c14d6b579/overlay.png"
+ },
+ "terrain": null,
+ "flow": {
+  "aoi_id": "c103-drain",
+  "catchment_area_ha": null,
+  "on_drainage_line": null,
+  "distance_to_drainage_m": null,
+  "runs_downhill": null,
+  "uphill_length_m": null,
+  "profile": [
+   {
+    "distance_m": 0.0,
+    "elevation_m": 877.03
+   },
+   {
+    "distance_m": 28.85,
+    "elevation_m": 877.61
+   },
+   {
+    "distance_m": 57.69,
+    "elevation_m": 877.85
+   },
+   {
+    "distance_m": 86.54,
+    "elevation_m": 877.8
+   },
+   {
+    "distance_m": 115.39,
+    "elevation_m": 877.67
+   },
+   {
+    "distance_m": 144.24,
+    "elevation_m": 877.59
+   },
+   {
+    "distance_m": 173.08,
+    "elevation_m": 877.42
+   },
+   {
+    "distance_m": 201.93,
+    "elevation_m": 876.83
+   },
+   {
+    "distance_m": 230.78,
+    "elevation_m": 875.89
+   },
+   {
+    "distance_m": 259.62,
+    "elevation_m": 875.33
+   },
+   {
+    "distance_m": 288.47,
+    "elevation_m": 875.35
+   },
+   {
+    "distance_m": 317.32,
+    "elevation_m": 875.23
+   },
+   {
+    "distance_m": 346.17,
+    "elevation_m": 875.0
+   },
+   {
+    "distance_m": 375.01,
+    "elevation_m": 875.7
+   },
+   {
+    "distance_m": 403.86,
+    "elevation_m": 875.89
+   },
+   {
+    "distance_m": 432.71,
+    "elevation_m": 875.86
+   },
+   {
+    "distance_m": 461.56,
+    "elevation_m": 875.82
+   },
+   {
+    "distance_m": 490.4,
+    "elevation_m": 876.01
+   }
+  ],
+  "catchment": null
+ },
+ "gate": {
+  "passed": false,
+  "max_verdict": "Cannot tell from space",
+  "checks": [
+   {
+    "name": "dem_resolution",
+    "passed": false,
+    "detail": "The question needs terrain detail of 5 m; the free elevation model is 30 m.",
+    "value": 30.0,
+    "threshold": 5.0
+   },
+   {
+    "name": "cloud_cover",
+    "passed": true,
+    "detail": "0% of the area has no clear view; the limit is 30%.",
+    "value": 0.0,
+    "threshold": 30.0
+   }
+  ]
+ },
+ "verdict": {
+  "claim_id": "c103-drain-profile",
+  "value": "Cannot tell from space",
+  "confidence": 0.2,
+  "summary": "Satellite evidence does not show whether this structure was built.",
+  "reasons": [
+   "The width of the feature is unknown, so full verification is not possible.",
+   "The claim gives no completion date.",
+   "The question needs terrain detail of 5 m; the free elevation model is 30 m."
+  ]
+ },
+ "narrative": "Satellite evidence does not show whether this structure was built.\n\nSatellite evidence does not show whether this structure was built along the C103 drain near Bellandur, Bengaluru, spanning a length of 0.49 km. Observations compare images from 2022-10-25 and 2026-11-23. The main limitation is that the question needs terrain detail of 5 m while the free elevation model is 30 m. Burial status is unknown and surface elevation does not establish the drain bed elevation. Therefore, the verdict is Cannot tell from space.\n\nVisual reading by Gemini, not a measurement: In the before image: An airport runway and adjacent areas with green vegetation.",
+ "rti_draft": "To: The Public Information Officer, [name of the department or implementing agency], C103 drain near Bellandur, Bengaluru\n\nSubject: Application under section 6(1) of the Right to Information Act, 2005\n\nSir/Madam,\n\nI request information about the following public work: \"Assess the terrain profile along the mapped C103 drain near Bellandur, Bengaluru.\"\nLocation: C103 drain near Bellandur, Bengaluru (area between latitude 12.9458 to 12.9499, longitude 77.6557 to 77.6569).\n\nSatellite evidence does not show whether this work was carried out. Satellite evidence does not show whether this structure was built. The images compared are Sentinel-2 scenes dated 2022-10-25 and 2026-11-23. This is a request for records, not an allegation.\n\nPlease provide certified copies of:\n1. The completion certificate of the work, with its date and the certifying officer.\n2. The measurement book entries for the work.\n3. The administrative and technical sanction, with the sanctioned length, area or depth.\n4. The work order, the name of the contractor and the payments made to date.\n5. The latitude and longitude of the start and end points, and any geo-tagged photographs.\n\nIf any of this information is held by another public authority, please transfer the application under section 6(3) and inform me. Please reply within 30 days as required by section 7(1). I enclose the application fee prescribed under the applicable RTI rules.\n\nName: [your name]\nAddress: [your address]\nDate: [date]\nSignature:\n",
+ "sources": [
+  {
+   "title": "OpenStreetMap C103 drain",
+   "url": "https://www.openstreetmap.org/way/133882608"
+  }
+ ],
+ "events": [
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 1,
+   "timestamp": "2026-12-12T09:57:15.904844Z",
+   "tool": "find_claim_sources",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 2,
+   "timestamp": "2026-12-12T09:57:15.904844Z",
+   "tool": "find_claim_sources",
+   "status": "ok",
+   "args": {},
+   "summary": "1 source(s). Sources supplied with the claim.",
+   "duration_ms": 0
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 3,
+   "timestamp": "2026-12-12T09:57:16.937668Z",
+   "tool": "get_geometry",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 4,
+   "timestamp": "2026-12-12T09:57:16.942651Z",
+   "tool": "get_geometry",
+   "status": "ok",
+   "args": {},
+   "summary": "Site geometry from the cached case",
+   "duration_ms": 0
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 5,
+   "timestamp": "2026-12-12T09:57:17.454561Z",
+   "tool": "fetch_imagery",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 6,
+   "timestamp": "2026-12-12T09:57:17.455555Z",
+   "tool": "fetch_imagery",
+   "status": "ok",
+   "args": {},
+   "summary": "Skipped imagery: Drain/flow case uses terrain elevation profile and has no cached change imagery.",
+   "duration_ms": 0
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 7,
+   "timestamp": "2026-12-12T09:57:18.345146Z",
+   "tool": "terrain_profile",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 8,
+   "timestamp": "2026-12-12T09:57:18.392810Z",
+   "tool": "terrain_profile",
+   "status": "ok",
+   "args": {},
+   "summary": "Surface DEM profile; drain depth and burial status cannot be established from space.",
+   "duration_ms": 46
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 9,
+   "timestamp": "2026-12-12T09:57:19.064427Z",
+   "tool": "flow_check",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 10,
+   "timestamp": "2026-12-12T09:57:19.085899Z",
+   "tool": "flow_check",
+   "status": "ok",
+   "args": {},
+   "summary": "Surface DEM profile; drain depth and burial status cannot be established from space.",
+   "duration_ms": 16
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 11,
+   "timestamp": "2026-12-12T09:57:20.022846Z",
+   "tool": "compute_change",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 12,
+   "timestamp": "2026-12-12T09:57:20.129617Z",
+   "tool": "compute_change",
+   "status": "ok",
+   "args": {},
+   "summary": "Open water 0.0 ha before, 0.0 ha after",
+   "duration_ms": 110
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 13,
+   "timestamp": "2026-12-12T09:57:20.129617Z",
+   "tool": "decide_verdict",
+   "status": "ok",
+   "args": {},
+   "summary": "Cannot tell from space: Satellite evidence does not show whether this structure was built.",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 14,
+   "timestamp": "2026-12-12T09:57:20.129617Z",
+   "tool": "look_at_images",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 15,
+   "timestamp": "2026-12-12T09:57:20.206183Z",
+   "tool": "look_at_images",
+   "status": "ok",
+   "args": {
+    "observations": [
+     {
+      "image": "before",
+      "description": "An airport runway and adjacent areas with green vegetation.",
+      "box_2d": [
+       0,
+       0,
+       1000,
+       1000
+      ]
+     }
+    ]
+   },
+   "summary": "Gemini described 1 visible feature(s)",
+   "duration_ms": 77
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 16,
+   "timestamp": "2026-12-12T09:57:20.207183Z",
+   "tool": "write_narrative",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 17,
+   "timestamp": "2026-12-12T09:57:22.183576Z",
+   "tool": "write_narrative",
+   "status": "ok",
+   "args": {},
+   "summary": "Findings drafted",
+   "duration_ms": 1983
+  },
+  {
+   "run_id": "audit-3f2c14d6b579",
+   "seq": 18,
+   "timestamp": "2026-12-12T09:57:22.184060Z",
+   "tool": "check_numbers",
+   "status": "ok",
+   "args": {
+    "flags": []
+   },
+   "summary": "Every figure matches a measurement",
+   "duration_ms": null
+  }
+ ]
+}

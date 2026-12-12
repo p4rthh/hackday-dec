@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!backend/
+!backend/**
+!cases/
+!cases/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
