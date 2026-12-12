@@ -66,7 +66,7 @@ export default function MapPane({ site, measured, inset }: { site: Site; measure
         second.jumpTo({ center: main.getCenter(), zoom: main.getZoom(), bearing: main.getBearing(), pitch: main.getPitch() }),
       );
       main.on("resize", () => second.resize());
-      Promise.all(maps.current.map((map) => new Promise((done) => map.once("load", done)))).then(() => !gone && setReady(true));
+      Promise.all(maps.current.map((map) => new Promise((done) => map.once("style.load", done)))).then(() => !gone && setReady(true));
     });
     return () => {
       gone = true;

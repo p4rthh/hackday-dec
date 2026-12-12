@@ -51,5 +51,5 @@ export async function warmTiles(views: View[]): Promise<void> {
       .catch(() => {});
     return next();
   };
-  await Promise.all(Array.from({ length: 12 }, next));
+  await Promise.all(Array.from({ length: 6 }, next));
 }
