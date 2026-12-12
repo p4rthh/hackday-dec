@@ -139,9 +139,10 @@ export const wallMaterial = () =>
       varying float vBelow;
       varying float vLight;
       void main() {
-        vec3 rock = mix(vec3(0.42, 0.37, 0.29), vec3(0.17, 0.165, 0.16), clamp(vBelow / 0.16, 0.0, 1.0));
+        vec3 rock = mix(vec3(0.62, 0.43, 0.27), vec3(0.17, 0.12, 0.11), clamp(vBelow / 0.15, 0.0, 1.0));
         float strata = 1.0 - smoothstep(0.0, 0.0022, abs(mod(vBelow, 0.028) - 0.014));
         rock += strata * 0.05 + (1.0 - smoothstep(0.0, 0.004, vBelow)) * 0.3;
+        rock = mix(rock, vec3(0.82, 0.34, 0.23), (1.0 - smoothstep(0.0012, 0.0026, abs(vBelow - 0.017))) * 0.9);
         gl_FragColor = vec4(rock * vLight, uOpacity);
       }`,
   });

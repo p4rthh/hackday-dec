@@ -36,12 +36,11 @@ try {
     };
 
     const beats = await page.evaluate(() =>
-      [...document.querySelectorAll("[data-beat]")].map((section) => {
-        const copy = section.firstElementChild;
-        const stickyTop = parseFloat(getComputedStyle(copy).top) || 0;
-        const top = section.getBoundingClientRect().top + window.scrollY - stickyTop;
-        return { beat: section.dataset.beat, top, pinned: section.offsetHeight - copy.offsetHeight };
-      }),
+      [...document.querySelectorAll("[data-beat-track]")].map((track) => ({
+        beat: track.id,
+        top: track.getBoundingClientRect().top + window.scrollY,
+        pinned: track.offsetHeight - window.innerHeight,
+      })),
     );
     const height = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
 

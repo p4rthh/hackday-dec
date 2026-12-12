@@ -128,7 +128,7 @@ def lake() -> None:
 def globe() -> None:
     """An equirectangular survey drawing of the Earth: land, rivers and a ten-degree graticule."""
     width, height = 4096, 2048
-    ocean, land, coast, river, grid = (26, 29, 35), (122, 111, 92), (196, 184, 160), (111, 143, 166), (44, 49, 58)
+    ocean, land, coast, river, grid = (24, 47, 72), (172, 138, 94), (230, 212, 178), (122, 168, 198), (44, 72, 100)
     image = Image.new("RGB", (width, height), ocean)
     draw = ImageDraw.Draw(image)
 

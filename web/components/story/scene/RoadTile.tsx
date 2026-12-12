@@ -10,6 +10,7 @@ import demJson from "@/data/ganga/dem.json";
 import { dossier, result, toolCalls } from "@/lib/case";
 
 import { activeIndex, auditRows, beatIndex, progressOf, range, smooth, story, wipePosition } from "../progress";
+import { box, subjects } from "./frame";
 import { approach, reducedMotion } from "./motion";
 import { buildBlock, wallMaterial, type Dem } from "./terrain";
 
@@ -38,10 +39,14 @@ const surfaceShader = {
     varying vec3 vNormal;
     void main() {
       vec3 c = mix(texture2D(uBefore, vUv).rgb, texture2D(uAfter, vUv).rgb, step(vUv.x, uWipe));
+      // fields read as umber and ochre rather than green
+      float green = max(c.g - max(c.r, c.b), 0.0);
+      c.g -= green * 0.6;
+      c.r += green * 0.15;
       float luma = dot(c, vec3(0.299, 0.587, 0.114));
-      c = mix(vec3(luma), c, 0.5);
-      c *= vec3(1.14, 1.04, 0.92);
-      c = (c - 0.45) * 1.08 + 0.47;
+      c = mix(vec3(luma), c, 0.78);
+      c *= vec3(1.2, 1.04, 0.9);
+      c = (c - 0.42) * 1.14 + 0.47;
       float lit = dot(normalize(vNormal), normalize(vec3(-0.6, 0.7, -0.35)));
       c *= 0.62 + 0.56 * max(lit, 0.0);
       c = mix(c, vec3(0.10, 0.11, 0.135), uDim);
@@ -136,6 +141,8 @@ export default function RoadTile() {
       ties[i].y = nearest.y;
     }
 
+    subjects.road = box(block.width, block.depth, block.base, 0.08);
+    subjects.profile = curtain;
     return { block, surface, walls: wallMaterial(), line, patches, curtain, ties };
   }, [before, after]);
 
@@ -146,12 +153,12 @@ export default function RoadTile() {
   useFrame((_, delta) => {
     const still = reducedMotion();
     const s = state.current;
-    const claimQ = progressOf("claim");
     // the block leaves before the dossier sheets arrive, so the two never share the frame
-    const inRoad = story.index >= beatIndex("claim") && story.index <= beatIndex("verdict");
+    const inRoad = story.index <= beatIndex("verdict");
     const leaving = story.index === beatIndex("verdict") ? smooth(range(story.h, 0, 0.45)) : 0;
-    const rising = still ? Number(activeIndex() >= beatIndex("claim")) : smooth(range(claimQ, 0.2, 0.75));
-    const show = story.index > beatIndex("claim") ? 1 : rising;
+    // it rises out of the globe during the dive
+    const rising = still ? Number(activeIndex() >= beatIndex("claim")) : smooth(range(story.h, 0.56, 0.94));
+    const show = story.index >= beatIndex("claim") ? 1 : rising;
     s.show = approach(s.show, inRoad ? show * (1 - leaving) : 0, delta, 9);
 
     const done = auditRows(rows.length);

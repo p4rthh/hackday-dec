@@ -7,8 +7,16 @@ import { useSyncExternalStore } from "react";
 export const BEATS = ["hero", "claim", "compare", "audit", "verdict", "dossier", "water", "drain"] as const;
 export type Beat = (typeof BEATS)[number];
 
+/** A region of the screen left free of copy, in canvas pixels. The scene is composed into it. */
+export interface Slot {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export const story = {
-  /** index of the pinned beat */
+  /** index of the current beat */
   index: 0,
   /** 0..1 through the pinned part of that beat */
   q: 0,
@@ -16,6 +24,7 @@ export const story = {
   h: 0,
   /** before/after position chosen by dragging; scrolling clears it */
   wipe: null as number | null,
+  slots: {} as Partial<Record<Beat, Slot>>,
 };
 
 const listeners = new Set<() => void>();
@@ -33,6 +42,12 @@ export function useStory<T extends string | number | boolean>(select: () => T, i
 export const beatIndex = (beat: Beat) => BEATS.indexOf(beat);
 export const activeIndex = () => (story.h > 0.5 ? story.index + 1 : story.index);
 
+/**
+ * The beat whose copy is on screen. Between beats there is none: copy leaves
+ * early in the handoff, the camera travels, and the next copy arrives late.
+ */
+export const shownIndex = () => (story.h < 0.18 ? story.index : story.h > 0.68 ? story.index + 1 : -1);
+
 /** q of a beat as seen from anywhere in the story: 0 before it, 1 after it. */
 export function progressOf(beat: Beat): number {
   const i = beatIndex(beat);
@@ -49,29 +64,26 @@ export const wipePosition = () => story.wipe ?? smooth(range(progressOf("compare
 export const auditRows = (total: number) =>
   Math.floor(range(progressOf("audit"), 0.02, 0.86) * total + 1e-6);
 
-/** Each section is one beat; its first child is the pinned copy. */
+/** Each section is an empty stretch of scroll belonging to one beat. */
 export function trackScroll(sections: HTMLElement[]): () => void {
-  let frames: { top: number; pinned: number; view: number }[] = [];
+  let frames: { top: number; pinned: number }[] = [];
+  let view = 1;
   const update = () => {
     const y = window.scrollY;
     let index = 0;
     for (let i = 0; i < frames.length; i++) if (y >= frames[i].top - 1) index = i;
-    const { top, pinned, view } = frames[index];
+    const { top, pinned } = frames[index];
     story.index = index;
     story.q = clamp01((y - top) / pinned);
     story.h = index < frames.length - 1 ? clamp01((y - top - pinned) / view) : 0;
     emit();
   };
   const measure = () => {
-    frames = sections.map((section) => {
-      const copy = section.firstElementChild as HTMLElement;
-      const stickyTop = parseFloat(getComputedStyle(copy).top) || 0;
-      return {
-        top: section.getBoundingClientRect().top + window.scrollY - stickyTop,
-        pinned: Math.max(section.offsetHeight - copy.offsetHeight, 1),
-        view: Math.max(copy.offsetHeight, 1),
-      };
-    });
+    view = window.innerHeight;
+    frames = sections.map((section) => ({
+      top: section.getBoundingClientRect().top + window.scrollY,
+      pinned: Math.max(section.offsetHeight - view, 1),
+    }));
     update();
   };
   const onScroll = () => {
@@ -86,4 +98,27 @@ export function trackScroll(sections: HTMLElement[]): () => void {
     window.removeEventListener("scroll", onScroll);
     observer.disconnect();
   };
+}
+
+/** Keeps `story.slots` in step with where the layout leaves room. */
+export function trackSlots(stage: HTMLElement): () => void {
+  const slots = Array.from(stage.querySelectorAll<HTMLElement>("[data-slot]"));
+  const measure = () => {
+    const origin = stage.getBoundingClientRect();
+    for (const slot of slots) {
+      const box = slot.getBoundingClientRect();
+      story.slots[slot.dataset.slot as Beat] = {
+        x: box.left - origin.left,
+        y: box.top - origin.top,
+        w: box.width,
+        h: box.height,
+      };
+    }
+  };
+  measure();
+  const observer = new ResizeObserver(measure);
+  observer.observe(stage);
+  for (const slot of slots) observer.observe(slot);
+  document.fonts.ready.then(measure);
+  return () => observer.disconnect();
 }

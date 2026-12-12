@@ -9,6 +9,7 @@ import demJson from "@/data/bellandur/dem.json";
 import layers from "@/data/bellandur/layers.json";
 
 import { beatIndex, progressOf, range, smooth, story } from "../progress";
+import { box, subjects } from "./frame";
 import { approach } from "./motion";
 import { buildBlock, wallMaterial, type Block, type Dem } from "./terrain";
 
@@ -35,11 +36,11 @@ const surfaceShader = {
     varying float vY;
     void main() {
       float t = clamp(vY / uTop, 0.0, 1.0);
-      vec3 sand = mix(vec3(0.30, 0.27, 0.22), vec3(0.70, 0.64, 0.52), t);
+      vec3 sand = mix(vec3(0.36, 0.25, 0.17), vec3(0.86, 0.68, 0.45), t);
       float lit = max(dot(normalize(vNormal), normalize(vec3(-0.6, 0.55, -0.5))), 0.0);
       vec3 c = sand * (0.45 + 0.8 * lit);
       float water = texture2D(uWater, vUv).r * uFill;
-      c = mix(c, vec3(0.435, 0.56, 0.65), water * 0.92);
+      c = mix(c, vec3(0.22, 0.46, 0.66) * (0.85 + 0.25 * lit), water * 0.94);
       gl_FragColor = vec4(c, uOpacity);
     }`,
 };
@@ -84,6 +85,7 @@ export default function LakeTile() {
       paths.flatMap((path) =>
         path.slice(1).flatMap((p, i) => [block.at(path[i], lift), block.at(p, lift)]),
       );
+    subjects.lake = box(block.width, block.depth, block.base, top * 0.5);
     return {
       block,
       surface,
@@ -132,10 +134,10 @@ export default function LakeTile() {
       <mesh geometry={built.block.surface} material={built.surface} />
       <mesh geometry={built.block.walls} material={built.walls} />
       <group ref={drainage}>
-        <Line points={built.drainage} segments color="#8fb0c8" lineWidth={1} transparent opacity={0} />
+        <Line points={built.drainage} segments color="#9cc4e0" lineWidth={1} transparent opacity={0} />
       </group>
       <group ref={contour}>
-        <Line points={built.contour} segments color="#d9573b" lineWidth={1.6} transparent opacity={0} />
+        <Line points={built.contour} segments color="#f06a48" lineWidth={1.6} transparent opacity={0} />
       </group>
       <Line points={built.outline} segments color="#ede8df" lineWidth={1.4} />
     </group>
