@@ -6,10 +6,13 @@ import Check from "@/components/Check";
 import { hasLiveApi } from "@/lib/api";
 import { TOOL_LABELS, toolCalls } from "@/lib/case";
 import { CACHED_CASES, findStaticCase, type CaseUiId } from "@/lib/cases";
+import type { WatchItem } from "@/lib/hunter";
 
+import HuntPanel from "./HuntPanel";
 import { drainSite, lakeSite, roadSite, siteOf, type Site } from "./imagery";
 import MapPane from "./MapPane";
 import { useAudit } from "./useAudit";
+import { useHunt } from "./useHunt";
 import VerdictPanel from "./VerdictPanel";
 import WaterSlot from "./WaterSlot";
 
@@ -23,6 +26,13 @@ export default function AuditDesk() {
   const [picked, setPicked] = useState<CaseUiId | null>(DEFAULT_CASE?.uiId ?? "road");
   const [text, setText] = useState(DEFAULT_CASE?.claimText ?? "");
   const [site, setSite] = useState<Site>(roadSite);
+  const [tab, setTab] = useState<"check" | "hunt">("check");
+  const { hunt, run: scan } = useHunt();
+
+  // the story links straight to the hunt
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "hunt") setTab("hunt");
+  }, []);
 
   useEffect(() => {
     if (!audit.dossier) return;
@@ -46,85 +56,113 @@ export default function AuditDesk() {
     setSite(SITES[id]);
   };
 
+  /** A watchlist claim opens in the normal audit view. */
+  const open = (item: WatchItem) => {
+    reset();
+    setPicked(null);
+    setText(item.claim.text);
+    setTab("check");
+    // the example's claims are invented, so there is nothing to audit
+    if (hunt.source === "service") run({ text: item.claim.text });
+  };
+
   return (
     <main className="desk">
       <aside className="rail">
-        <form
-          className="rail-part"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const matched = findStaticCase({ text: text.trim() });
-            run(matched ? { case: matched.slug } : { text: text.trim() });
-          }}
-        >
-          <h1>Check a claim</h1>
-          <label className="sr-only" htmlFor="claim">
-            Public-works claim
-          </label>
-          <textarea
-            id="claim"
-            rows={4}
-            value={text}
-            placeholder="Paste a news line, a tender notice or a post about a road, lake, dam or drain."
-            onChange={(event) => {
-              const value = event.target.value;
-              setText(value);
-              setPicked(findStaticCase({ text: value })?.uiId ?? null);
-            }}
-          />
-          <button className="button" disabled={!text.trim() || running}>
-            {running ? "Auditing" : "Run audit"}
+        <div className="tabs" role="group" aria-label="Start from">
+          <button type="button" aria-pressed={tab === "check"} onClick={() => setTab("check")}>
+            Check a claim
           </button>
-        </form>
+          <button type="button" aria-pressed={tab === "hunt"} onClick={() => setTab("hunt")}>
+            Hunt a district
+          </button>
+        </div>
 
-        <section className="rail-part">
-          <h2>Cached cases</h2>
-          <div className="cases">
-            {CACHED_CASES.map((c) => (
-              <button key={c.uiId} type="button" aria-pressed={picked === c.uiId} onClick={() => pick(c.uiId)}>
-                <span>{c.title}</span>
-                <small>{c.note}</small>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {(picked === "lake" || picked === "drain") && audit.status === "idle" ? (
-          <WaterSlot key={picked} kind={picked} />
+        {tab === "hunt" ? (
+          <HuntPanel hunt={hunt} run={scan} open={open} />
         ) : (
-          <section className="rail-part">
-            <h2>Audit log</h2>
-            {audit.status === "idle" && <p className="muted">Run the audit to watch each tool call as it happens.</p>}
-            {audit.source === "replay" && (
-              <p className="muted">
-                {hasLiveApi
-                  ? "The audit service is not running. Replaying the recorded audit of this case."
-                  : "Demo mode: replaying the recorded audit of this case from static data."}
-              </p>
-            )}
-            {calls.length > 0 && (
-              <ol className="log">
-                {calls.map((call, i) => (
-                  <li key={`${call.tool}-${i}`} data-state={call.done ? "done" : "running"}>
-                    <span className="log-mark">
-                      <Check />
-                    </span>
-                    <span className="log-tool">{call.tool}</span>
-                    <span className="log-time">{call.done ? "" : "running"}</span>
-                    <span className="log-summary">{call.summary || TOOL_LABELS[call.tool] || call.tool}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {audit.error && (
-              <p className="error" role="alert">
-                {audit.error}
-              </p>
-            )}
-          </section>
-        )}
+          <>
+            <form
+              className="rail-part"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const matched = findStaticCase({ text: text.trim() });
+                run(matched ? { case: matched.slug } : { text: text.trim() });
+              }}
+            >
+              <h1>Check a claim</h1>
+              <label className="sr-only" htmlFor="claim">
+                Public-works claim
+              </label>
+              <textarea
+                id="claim"
+                rows={4}
+                value={text}
+                placeholder="Paste a news line, a tender notice or a post about a road, lake, dam or drain."
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setText(value);
+                  setPicked(findStaticCase({ text: value })?.uiId ?? null);
+                }}
+              />
+              <button className="button" disabled={!text.trim() || running}>
+                {running ? "Auditing" : "Run audit"}
+              </button>
+              {hunt.source === "example" && /Example district/.test(text) && (
+                <p className="notice">This claim is from the invented example scan. There is nothing real to audit.</p>
+              )}
+            </form>
 
-        {audit.dossier && <VerdictPanel dossier={audit.dossier} service={audit.source === "service"} />}
+            <section className="rail-part">
+              <h2>Cached cases</h2>
+              <div className="cases">
+                {CACHED_CASES.map((c) => (
+                  <button key={c.uiId} type="button" aria-pressed={picked === c.uiId} onClick={() => pick(c.uiId)}>
+                    <span>{c.title}</span>
+                    <small>{c.note}</small>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {(picked === "lake" || picked === "drain") && audit.status === "idle" ? (
+              <WaterSlot key={picked} kind={picked} />
+            ) : (
+              <section className="rail-part">
+                <h2>Audit log</h2>
+                {audit.status === "idle" && <p className="muted">Run the audit to watch each tool call as it happens.</p>}
+                {audit.source === "replay" && (
+                  <p className="muted">
+                    {hasLiveApi
+                      ? "The audit service is not running. Replaying the recorded audit of this case."
+                      : "Demo mode: replaying the recorded audit of this case from static data."}
+                  </p>
+                )}
+                {calls.length > 0 && (
+                  <ol className="log">
+                    {calls.map((call, i) => (
+                      <li key={`${call.tool}-${i}`} data-state={call.done ? "done" : "running"}>
+                        <span className="log-mark">
+                          <Check />
+                        </span>
+                        <span className="log-tool">{call.tool}</span>
+                        <span className="log-time">{call.done ? "" : "running"}</span>
+                        <span className="log-summary">{call.summary || TOOL_LABELS[call.tool] || call.tool}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {audit.error && (
+                  <p className="error" role="alert">
+                    {audit.error}
+                  </p>
+                )}
+              </section>
+            )}
+
+            {audit.dossier && <VerdictPanel dossier={audit.dossier} service={audit.source === "service"} />}
+          </>
+        )}
       </aside>
 
       <MapPane site={site} measured={measured} inset={PANEL} />

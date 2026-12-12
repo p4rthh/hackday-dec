@@ -113,7 +113,11 @@ export default function MapScene({ visible }: { visible: boolean }) {
                   ? h < 0.5
                     ? 0.88 + 0.12 * smooth(range(h, 0.1, 0.4))
                     : 1 - smooth(range(h, 0.62, 0.95))
-                  : 0;
+                  : index === BEATS.indexOf("drain")
+                    ? 0.92 * smooth(range(h, 0.15, 0.6))
+                    : index === BEATS.indexOf("hunt")
+                      ? 0.92
+                      : 0;
             const opacity = Math.round((covered ? 1 : documents) * 100) / 100;
             if (opacity !== shade) {
               shade = opacity;

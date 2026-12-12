@@ -14,6 +14,10 @@ shadows, one warm colour for what does not add up.
 - Desk: the map fills the screen; a 384 px panel floats on it; dates float along the bottom. Phones: map first.
 - One map subject per viewport. No eyebrows above headings, no card grids, no glass, gradient text or emoji.
 
+- Claim Hunter: a scan is a list, not a map. The story's last beat fades the map back for it; on the desk it
+  is the second tab of the panel. Rejected claims stay, struck through, with the rule that rejected them.
+  Until the service answers, both show invented articles and say so (`data/hunter/scan.json`).
+
 ## Colour (`app/globals.css`, `lib/basemap.ts`)
 
 | Token | Value | Use |

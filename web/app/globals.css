@@ -345,3 +345,78 @@ a {
     animation: none !important;
   }
 }
+
+/* a scan's articles (story beat and desk) */
+.hunt-feed {
+  list-style: none;
+  display: grid;
+}
+
+.hunt-feed li {
+  display: grid;
+  gap: 2px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+@starting-style {
+  .hunt-feed li {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.hunt-feed .hunt-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--text);
+  margin: 0;
+}
+
+.hunt-title span {
+  font-weight: 500;
+  text-decoration: line-through transparent;
+  transition:
+    color 260ms ease,
+    text-decoration-color 260ms ease;
+}
+
+.hunt-title small {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.hunt-feed .hunt-status {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.hunt-feed code {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fdebe5;
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.hunt-feed li[data-stage="rejected"] .hunt-title span,
+.hunt-feed li[data-stage="dropped"] .hunt-title span {
+  color: var(--muted);
+  text-decoration-color: var(--signal);
+}
+
+.hunt-feed li[data-stage="queued"] .hunt-status,
+.hunt-feed li[data-stage="audited"] .hunt-status {
+  color: var(--accent);
+  font-weight: 600;
+}

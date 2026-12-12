@@ -51,6 +51,8 @@ const SHOTS: Record<Beat, [Shot, Shot]> = {
   dossier: [shot(ROAD, 0, 0, 0.8), shot(ROAD, 0, 0, 0.8)],
   water: [shot(LAKE, 0, 0, 1), shot(LAKE, 0, 0, 1.14)],
   drain: [shot(PIPE, 52, 24, 0.82), shot(PIPE, 56, 52, 0.86)],
+  // behind the veil: the map holds still while the scan is read
+  hunt: [shot(PIPE, 56, 52, 0.86), shot(PIPE, 56, 52, 0.86)],
 };
 
 /** Between these two the sites are far apart, so the scene cuts behind the veil instead of flying. */
@@ -88,7 +90,9 @@ function compose(view: Shot, slot: Slot, height: number): Camera {
   const sin = Math.abs(Math.sin(view.bearing * rad));
   const wide = dx * cos + dy * sin;
   const tall = (dx * sin + dy * cos) * Math.cos(view.pitch * rad);
-  const zoom = Math.log2(Math.min((slot.w * view.fill) / (wide * 512), (slot.h * view.fill) / (tall * 512)));
+  // a squeezed layout can leave no room at all, and a zoom of -Infinity hangs the map
+  const room = (size: number) => Math.max(size, 40) * view.fill;
+  const zoom = Math.log2(Math.min(room(slot.w) / (wide * 512), room(slot.h) / (tall * 512)));
   return { ...at, lng: (west + east) / 2, lat: (south + north) / 2, zoom };
 }
 
@@ -118,7 +122,8 @@ const mix = (a: Shot, b: Shot, t: number) =>
 
 /** The camera for beat `index`, `q` through its pinned part and `h` into the next. */
 export function cameraAt(index: number, q: number, h: number, width: number, height: number): Camera {
-  const slot = (beat: Beat) => story.slots[beat] ?? { x: 0, y: 0, w: width, h: height };
+  // the last beat has no subject of its own, so it keeps the drain's composition
+  const slot = (beat: Beat) => story.slots[beat === "hunt" ? "drain" : beat] ?? { x: 0, y: 0, w: width, h: height };
   const beat = BEATS[index];
   const [from, to] = SHOTS[beat];
   const next = BEATS[index + 1];

@@ -1,0 +1,362 @@
+{
+ "note": "Invented articles that show what a scan looks like. Not news, not findings.",
+ "events": [
+  {
+   "run_id": "example-scan",
+   "seq": 1,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "search",
+   "status": "ok",
+   "args": {
+    "region": "Example district"
+   },
+   "summary": "Searching the news for completed public works",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 2,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/ring",
+    "title": "Ring road finished, opens to traffic",
+    "outlet": "Example Times"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 3,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/staff",
+    "title": "District office announces new timings",
+    "outlet": "Demo Express"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 4,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/promise",
+    "title": "Minister promises a four-lane bypass next year",
+    "outlet": "Example Times"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 5,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/lake",
+    "title": "Town lake desilted before the monsoon",
+    "outlet": "Sample Herald"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 6,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "filtered",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/staff",
+    "title": "District office announces new timings",
+    "outlet": "Demo Express",
+    "kept": false
+   },
+   "summary": "Not about public works",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 7,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/vague",
+    "title": "Many roads repaired across the region",
+    "outlet": "Sample Herald"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 8,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "fetched",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/drain",
+    "title": "New storm drain completed along the bus stand",
+    "outlet": "Demo Express"
+   },
+   "summary": "Article fetched",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 9,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/ring",
+    "title": "Ring road finished, opens to traffic",
+    "outlet": "Example Times",
+    "claim": "The ring road has been completed and opened to traffic"
+   },
+   "summary": "Road claim found",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 10,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/promise",
+    "title": "Minister promises a four-lane bypass next year",
+    "outlet": "Example Times",
+    "claim": "A four-lane bypass will be built next year"
+   },
+   "summary": "Road claim found",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 11,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "rejected:announcement_only",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/promise",
+    "title": "Minister promises a four-lane bypass next year",
+    "outlet": "Example Times"
+   },
+   "summary": "Nothing is claimed to be finished yet",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 12,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/lake",
+    "title": "Town lake desilted before the monsoon",
+    "outlet": "Sample Herald",
+    "claim": "The town lake has been desilted"
+   },
+   "summary": "Lake claim found",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 13,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/vague",
+    "title": "Many roads repaired across the region",
+    "outlet": "Sample Herald",
+    "claim": "Many roads have been repaired"
+   },
+   "summary": "Road claim found",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 14,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "rejected:no_location",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/vague",
+    "title": "Many roads repaired across the region",
+    "outlet": "Sample Herald"
+   },
+   "summary": "No single place to look at",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 15,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "extracted",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/drain",
+    "title": "New storm drain completed along the bus stand",
+    "outlet": "Demo Express",
+    "claim": "A new storm drain has been completed along the bus stand"
+   },
+   "summary": "Drain claim found",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 16,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "scored",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/ring",
+    "title": "Ring road finished, opens to traffic",
+    "outlet": "Example Times"
+   },
+   "summary": "Mapped place and a finished work",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 17,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "scored",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/lake",
+    "title": "Town lake desilted before the monsoon",
+    "outlet": "Sample Herald"
+   },
+   "summary": "Mapped lake, water visible from above",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 18,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "scored",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/drain",
+    "title": "New storm drain completed along the bus stand",
+    "outlet": "Demo Express"
+   },
+   "summary": "Mapped line, ground profile possible",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 19,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/ring",
+    "title": "Ring road finished, opens to traffic",
+    "outlet": "Example Times",
+    "rank": 1
+   },
+   "summary": "Queued for audit",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 20,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/lake",
+    "title": "Town lake desilted before the monsoon",
+    "outlet": "Sample Herald",
+    "rank": 2
+   },
+   "summary": "Queued for audit",
+   "duration_ms": null
+  },
+  {
+   "run_id": "example-scan",
+   "seq": 21,
+   "timestamp": "2026-01-01T00:00:00Z",
+   "tool": "queued",
+   "status": "ok",
+   "args": {
+    "url": "https://example.org/demo/drain",
+    "title": "New storm drain completed along the bus stand",
+    "outlet": "Demo Express",
+    "rank": 3
+   },
+   "summary": "Queued for audit",
+   "duration_ms": null
+  }
+ ],
+ "watchlist": {
+  "region": "Example district",
+  "items": [
+   {
+    "rank": 1,
+    "claim": {
+     "id": "example-ring",
+     "type": "road",
+     "text": "The ring road in Example district has been completed and opened to traffic.",
+     "place": "Example district",
+     "quantity": null,
+     "completion_date": null,
+     "sources": [
+      {
+       "title": "Ring road finished, opens to traffic",
+       "url": "https://example.org/demo/ring"
+      }
+     ]
+    }
+   },
+   {
+    "rank": 2,
+    "claim": {
+     "id": "example-lake",
+     "type": "desilting",
+     "text": "The town lake in Example district has been desilted before the monsoon.",
+     "place": "Example district",
+     "quantity": null,
+     "completion_date": null,
+     "sources": [
+      {
+       "title": "Town lake desilted before the monsoon",
+       "url": "https://example.org/demo/lake"
+      }
+     ]
+    }
+   },
+   {
+    "rank": 3,
+    "claim": {
+     "id": "example-drain",
+     "type": "drain",
+     "text": "A new storm drain has been completed along the bus stand in Example district.",
+     "place": "Example district",
+     "quantity": null,
+     "completion_date": null,
+     "sources": [
+      {
+       "title": "New storm drain completed along the bus stand",
+       "url": "https://example.org/demo/drain"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
