@@ -14,7 +14,7 @@ dependencies = [
     "planetary-computer",
     "odc-stac",
     "rasterio",
-    "numpy",
+    "numpy<2.4",  # pysheds 0.5 calls np.in1d, removed in 2.4
     "shapely",
     "pysheds",
     "scikit-image",
