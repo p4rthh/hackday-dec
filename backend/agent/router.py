@@ -77,8 +77,12 @@ def post_claim(request: ClaimRequest, http_request: Request) -> Claim:
 
 
 def _validate_request(request: AuditRequest) -> dict[str, tuple[str, str]]:
-    if request.claim is not None and len(request.claim.text) > claims.MAX_TEXT:
-        raise HTTPException(422, f"Claim text must be at most {claims.MAX_TEXT} characters")
+    if request.claim is not None:
+        if len(request.claim.text) > claims.MAX_TEXT:
+            raise HTTPException(422, f"Claim text must be at most {claims.MAX_TEXT} characters")
+        if len(request.claim.place) > 120:
+            raise HTTPException(422, "Claim place must be at most 120 characters")
+        request.claim = request.claim.model_copy(update={"sources": []})
     if request.geometry is not None:
         try:
             geometry.validate_geometry(request.geometry)
@@ -102,6 +106,10 @@ def _find_known_recording(request: AuditRequest) -> Dossier | None:
         return None
 
 
+class LiveUnavailable(LookupError):
+    """Raised when live execution is unavailable or capped and no recorded run matches."""
+
+
 def _replay_fallback(
     emit,
     known: Dossier | None,
@@ -109,18 +117,19 @@ def _replay_fallback(
     announce_quota: bool,
     start_seq: int = 1,
 ) -> Dossier:
-    recorded = known or demo.pick()
-    store.save(recorded)
+    if known is None:
+        raise LiveUnavailable("Live audit is unavailable right now and no recorded audit exists for this claim.")
+    store.save(known)
     replay_events(
-        recorded.events,
+        known.events,
         emit,
-        run_id=recorded.id,
+        run_id=known.id,
         delay_fn=demo.delay,
         sleep_fn=demo.time.sleep,
         announce_quota=announce_quota,
         start_seq=start_seq,
     )
-    return recorded
+    return known
 
 
 def _prepare(request: AuditRequest, client_ip: str = "unknown"):
@@ -143,20 +152,18 @@ def _prepare(request: AuditRequest, client_ip: str = "unknown"):
         return replay
 
     if config.live_requested():
-        known = _find_known_recording(request)
-        lease, _ = quota.quota.acquire("audit", client_ip)
-        if lease is None:
-            return lambda emit: _replay_fallback(emit, known, announce_quota=(known is None))
-
         claim_from_case: Claim | None = None
         if request.claim is None and request.case:
             claim_from_case = store.case_claim(request.case)
             if claim_from_case is None:
-                lease.release()
                 raise HTTPException(404, f"There is no case or claim '{request.case}'")
         elif request.claim is None and not request.text:
-            lease.release()
             raise HTTPException(422, "Send a claim, its text, or a case id")
+
+        known = _find_known_recording(request)
+        lease, _ = quota.quota.acquire("audit", client_ip)
+        if lease is None:
+            return lambda emit: _replay_fallback(emit, known, announce_quota=(known is None))
 
         def live_run(emit):
             seq_lock = threading.Lock()
@@ -173,7 +180,8 @@ def _prepare(request: AuditRequest, client_ip: str = "unknown"):
                 if claim is None and request.text:
                     matched = cases.match_text(request.text)
                     claim = matched.claim if matched else claims.extract_claim(request.text)
-                    store.save_claim(claim)
+                    if matched is None:
+                        store.save_claim(claim)
                 return run_audit(
                     claim,
                     geometry=request.geometry,
@@ -193,13 +201,15 @@ def _prepare(request: AuditRequest, client_ip: str = "unknown"):
             except LookupError:
                 raise
             except Exception as error:
-                log.error("Live audit failed, falling back to recorded run: %s", redact_secrets(str(error)))
-                return _replay_fallback(
-                    tracked_emit,
-                    known,
-                    announce_quota=(known is None),
-                    start_seq=emitted + 1,
-                )
+                log.error("Live audit failed: %s", redact_secrets(str(error)))
+                if known is not None:
+                    return _replay_fallback(
+                        tracked_emit,
+                        known,
+                        announce_quota=False,
+                        start_seq=emitted + 1,
+                    )
+                raise LiveUnavailable("Live audit is unavailable right now and no recorded audit exists for this claim.") from error
             finally:
                 lease.release()
 
@@ -227,6 +237,8 @@ def post_audit(request: AuditRequest, http_request: Request) -> Dossier:
         future = executor.submit(run, lambda event: None)
         try:
             return future.result(timeout=quota.run_timeout_s())
+        except LiveUnavailable as error:
+            raise HTTPException(503, redact_secrets(str(error))) from error
         except LookupError as error:
             raise HTTPException(422, redact_secrets(str(error))) from error
         except (concurrent.futures.TimeoutError, Exception) as error:
@@ -269,7 +281,7 @@ def get_audit_stream(
             timeout_s=quota.run_timeout_s() if live_mode else None,
             on_timeout=(
                 (lambda emit, seq: _replay_fallback(emit, known, announce_quota=(known is None), start_seq=seq))
-                if live_mode
+                if live_mode and known is not None
                 else None
             ),
             timeout_message="The audit timed out",

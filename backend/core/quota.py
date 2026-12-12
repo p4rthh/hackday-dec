@@ -217,16 +217,17 @@ class QuotaManager:
     def acquire(self, kind: QuotaKind, ip: str) -> tuple[Lease | None, str]:
         """Try to reserve a live run slot for ``ip``. Returns ``(lease, reason)``."""
         with self._lock:
-            if not live_requested():
-                return None, "live_disabled"
-            if env_api_key() is None:
-                return None, "missing_key"
+            if kind != "raster":
+                if not live_requested():
+                    return None, "live_disabled"
+                if env_api_key() is None:
+                    return None, "missing_key"
             self._rollover_day()
             if ip in self._in_flight:
                 return None, "concurrent_limit"
             if len(self._in_flight) >= max_in_flight():
                 return None, "global_concurrent_limit"
-            if self._used_today >= daily_cap():
+            if kind != "raster" and self._used_today >= daily_cap():
                 return None, "daily_cap"
             capacity = self._capacity_for(kind)
             now = self._clock()
@@ -238,7 +239,8 @@ class QuotaManager:
                 self._buckets[key] = bucket
             if not bucket.take(capacity=capacity, window_s=_WINDOW_S, now=now):
                 return None, "ip_rate_limit"
-            self._used_today += 1
+            if kind != "raster":
+                self._used_today += 1
             self._in_flight.add(ip)
             return Lease(self, ip, kind), "ok"
 

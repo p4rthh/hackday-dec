@@ -14,6 +14,7 @@ import threading
 import time
 
 import httpx
+import shapely
 from shapely.geometry import LineString, Point, box, mapping, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
@@ -29,6 +30,7 @@ from . import config
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 USER_AGENT = "GeoAudit-hackathon"
 MAX_ROAD_KM, MIN_LINE_KM = 20.0, 0.2
+MAX_VERTICES = 2000
 GENERIC = set(
     "the of a near at in lake road drain check dam tank canal highway expressway restoration stream "
     "nala nallah kere talab village district section stretch new".split()
@@ -209,6 +211,8 @@ def _waterway(claim: Claim, lat: float, lon: float, words: list[str]):
 
 
 def _check_bounds(geom) -> tuple[float, float, float, float]:
+    if shapely.count_coordinates(geom) > MAX_VERTICES:
+        raise NotLocated(f"Geometry has too many vertices (max {MAX_VERTICES})")
     west, south, east, north = geom.bounds
     if not (math.isfinite(west) and -180 <= west <= east <= 180 and -80 <= south <= north <= 84):
         raise NotLocated("Geometry coordinates must be [longitude, latitude]")

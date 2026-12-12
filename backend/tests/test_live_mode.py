@@ -49,6 +49,10 @@ def reset_live_state(tmp_path, monkeypatch):
     monkeypatch.delenv("GEOAUDIT_DEMO", raising=False)
     monkeypatch.delenv("GEOAUDIT_LIVE_DAILY_CAP", raising=False)
     monkeypatch.delenv("GEOAUDIT_LIVE_TIMEOUT_S", raising=False)
+    monkeypatch.delenv("GEOAUDIT_HUNT_DEADLINE_S", raising=False)
+    monkeypatch.delenv("GEOAUDIT_TRUSTED_HOPS", raising=False)
+    monkeypatch.delenv("GEOAUDIT_LIVE_MAX_IN_FLIGHT", raising=False)
+    monkeypatch.delenv("GEOAUDIT_LIVE_RASTER_PER_HOUR", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(demo.time, "sleep", lambda s: None)
@@ -151,13 +155,11 @@ def test_live_mode_without_api_key_falls_back_cleanly(monkeypatch):
     assert parsed[-1][0] == "dossier"
     assert Dossier.model_validate(parsed[-1][1]).id == cases.get(ROAD).recording()["id"]
 
-    # Unknown claim text -> AuditEvent "live quota reached, showing recorded run" + recorded run
+    # Unknown claim text -> honest failed event (never substitute Hardoi/Ganga)
     resp2 = client.get("/agent/audit/stream", params={"text": "New 6 km road in Pune completed."})
     assert resp2.status_code == 200
     parsed2 = _parse_sse(resp2.text)
-    assert parsed2[-1][0] == "dossier"
-    summaries = [d["summary"] for name, d in parsed2 if name == "audit"]
-    assert any("live quota reached, showing recorded run" in s for s in summaries)
+    assert parsed2[-1][0] == "failed"
 
     # Known hunter region -> cached replay
     hunt_known = client.post("/hunter/scan", json={"region": "Hardoi"})
@@ -166,16 +168,11 @@ def test_live_mode_without_api_key_falls_back_cleanly(monkeypatch):
     assert hunt_known_events[-1][0] == "watchlist"
     assert hunt_known_events[-1][1]["region"] == "Hardoi"
 
-    # Unknown hunter region -> AuditEvent "live quota reached, showing recorded run" + recorded watchlist
+    # Unknown hunter region -> honest failed event (never substitute Hardoi)
     hunt_other = client.post("/hunter/scan", json={"region": "Pune"})
     assert hunt_other.status_code == 200
     hunt_other_events = _parse_sse(hunt_other.text)
-    assert hunt_other_events[-1][0] == "watchlist"
-    assert any(
-        "live quota reached, showing recorded run" in d["summary"]
-        for name, d in hunt_other_events
-        if name == "audit"
-    )
+    assert hunt_other_events[-1][0] == "failed"
 
 
 def test_gemini_429_and_5xx_after_retries_fall_back_never_500(monkeypatch):
@@ -193,24 +190,18 @@ def test_gemini_429_and_5xx_after_retries_fall_back_never_500(monkeypatch):
     assert parsed_known[-1][0] == "dossier"
     assert "AIzaLeakCheck123" not in resp_known.text
 
-    # Unknown text with 429 -> AuditEvent "live quota reached, showing recorded run" + recorded run
+    # Unknown text with 429 -> honest failed SSE event (never 500, never wrong place)
     _fake_live_audit_env(monkeypatch, FakeClient(down=True))
     resp_other = client.get("/agent/audit/stream", params={"text": "4.2 km Ring Road in Pune completed."})
     assert resp_other.status_code == 200
     parsed_other = _parse_sse(resp_other.text)
-    assert parsed_other[-1][0] == "dossier"
-    assert any(
-        "live quota reached, showing recorded run" in d["summary"]
-        for name, d in parsed_other
-        if name == "audit"
-    )
+    assert parsed_other[-1][0] == "failed"
 
-    # POST /agent/audit with 429 -> returns Dossier (200), never 500
+    # POST /agent/audit with 429 on unknown claim -> 503 (never 500, never wrong place)
     post_resp = client.post("/agent/audit", json={"text": "4.2 km Ring Road in Pune completed."})
-    assert post_resp.status_code == 200
-    Dossier.model_validate(post_resp.json())
+    assert post_resp.status_code == 503
 
-    # Claim Hunter with 429 during extraction -> fallback watchlist (never 500)
+    # Claim Hunter with 429 during extraction -> honest failed event (never 500, never wrong region)
     monkeypatch.setattr(
         search,
         "search_and_fetch",
@@ -231,12 +222,7 @@ def test_gemini_429_and_5xx_after_retries_fall_back_never_500(monkeypatch):
     hunt_resp = client.post("/hunter/scan", json={"region": "Pune"})
     assert hunt_resp.status_code == 200
     hunt_events = _parse_sse(hunt_resp.text)
-    assert hunt_events[-1][0] == "watchlist"
-    assert any(
-        "live quota reached, showing recorded run" in d["summary"]
-        for name, d in hunt_events
-        if name == "audit"
-    )
+    assert hunt_events[-1][0] == "failed"
 
 
 # ---------------------------------------------------------------------------
@@ -244,36 +230,35 @@ def test_gemini_429_and_5xx_after_retries_fall_back_never_500(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_per_ip_token_bucket_uses_x_forwarded_for_first_hop(monkeypatch):
+def test_per_ip_token_bucket_uses_trusted_proxy_end_of_xff(monkeypatch):
     _fake_live_audit_env(monkeypatch)
     monkeypatch.setenv("GEOAUDIT_LIVE_DAILY_CAP", "40")
 
-    # 3 live audits allowed per hour for IP 1.2.3.4 (varying downstream proxy hops)
-    for i, xff in enumerate(("1.2.3.4, 10.0.0.1", "1.2.3.4, 10.0.0.2", "1.2.3.4")):
+    # Spoofed first hops all share the same trusted proxy hop 10.0.0.1
+    for xff in ("1.1.1.1, 10.0.0.1", "2.2.2.2, 10.0.0.1", "3.3.3.3, 10.0.0.1"):
         resp = client.post("/agent/audit", json={"case": ROAD}, headers={"X-Forwarded-For": xff})
         assert resp.status_code == 200
     assert client.get("/health").json()["remaining_today"] == 37
 
-    # 4th audit for same IP hits per-IP cap -> falls back with quota AuditEvent on unknown text
+    # 4th audit with different spoofed first hop still hits 10.0.0.1's per-IP cap
     resp4 = client.get(
         "/agent/audit/stream",
         params={"text": "5 km highway in Nashik completed."},
-        headers={"X-Forwarded-For": "1.2.3.4, 10.0.0.9"},
+        headers={"X-Forwarded-For": "4.4.4.4, 10.0.0.1"},
     )
     assert resp4.status_code == 200
     parsed4 = _parse_sse(resp4.text)
-    assert parsed4[-1][0] == "dossier"
-    assert any("live quota reached, showing recorded run" in d["summary"] for n, d in parsed4 if n == "audit")
+    assert parsed4[-1][0] == "failed"
     # Daily cap did NOT decrement on the rejected 4th request
     assert client.get("/health").json()["remaining_today"] == 37
 
-    # Different first hop still has quota
-    resp_other_ip = client.post(
-        "/agent/audit",
-        json={"case": ROAD},
-        headers={"X-Forwarded-For": "5.6.7.8, 10.0.0.1"},
+    # Claim intake also counts against the global daily cap
+    claim_resp = client.post(
+        "/agent/claim",
+        json={"text": "5 km highway in Nashik completed."},
+        headers={"X-Forwarded-For": "1.2.3.4, 10.0.0.2"},
     )
-    assert resp_other_ip.status_code == 200
+    assert claim_resp.status_code == 200
     assert client.get("/health").json()["remaining_today"] == 36
 
 
@@ -294,24 +279,22 @@ def test_hunter_per_ip_limit_and_global_daily_cap(monkeypatch):
 
     assert client.get("/health").json()["remaining_today"] == 1
 
-    # 3rd hunter scan from 9.9.9.9 hits per-IP 2/hr limit -> fallback
+    # 3rd hunter scan from 9.9.9.9 hits per-IP 2/hr limit -> honest failed
     r3 = client.post("/hunter/scan", json={"region": "Pune"}, headers={"X-Forwarded-For": "9.9.9.9"})
     assert r3.status_code == 200
     events3 = _parse_sse(r3.text)
-    assert events3[-1][0] == "watchlist"
-    assert any("live quota reached, showing recorded run" in d["summary"] for n, d in events3 if n == "audit")
+    assert events3[-1][0] == "failed"
 
     # Remaining 1 global slot can be used by another IP, then global cap hits 0
     r_other = client.post("/hunter/scan", json={"region": "Nashik"}, headers={"X-Forwarded-For": "8.8.8.8"})
     assert r_other.status_code == 200
     assert client.get("/health").json()["remaining_today"] == 0
 
-    # Any new IP now hits global daily cap -> fallback
+    # Any new IP now hits global daily cap -> honest failed
     r_cap = client.post("/hunter/scan", json={"region": "Nagpur"}, headers={"X-Forwarded-For": "7.7.7.7"})
     assert r_cap.status_code == 200
     events_cap = _parse_sse(r_cap.text)
-    assert events_cap[-1][0] == "watchlist"
-    assert any("live quota reached, showing recorded run" in d["summary"] for n, d in events_cap if n == "audit")
+    assert events_cap[-1][0] == "failed"
 
 
 def test_quota_token_bucket_refill_and_daily_rollover(monkeypatch):
@@ -367,7 +350,7 @@ def test_max_one_concurrent_live_run_per_ip(monkeypatch):
     t.start()
     assert started.wait(timeout=3)
 
-    # Same IP concurrent request falls back immediately without blocking or 500
+    # Same IP concurrent request fails immediately without blocking or 500 (never wrong place)
     second = client.get(
         "/agent/audit/stream",
         params={"text": "New 3 km road in Jaipur."},
@@ -375,8 +358,7 @@ def test_max_one_concurrent_live_run_per_ip(monkeypatch):
     )
     assert second.status_code == 200
     parsed = _parse_sse(second.text)
-    assert parsed[-1][0] == "dossier"
-    assert any("live quota reached, showing recorded run" in d["summary"] for n, d in parsed if n == "audit")
+    assert parsed[-1][0] == "failed"
 
     release.set()
     t.join(timeout=5)
@@ -410,8 +392,17 @@ def test_live_stream_timeout_falls_back_cleanly(monkeypatch):
     unblock.set()
     assert resp.status_code == 200
     parsed = _parse_sse(resp.text)
-    assert parsed[-1][0] == "dossier"
-    assert any("live quota reached, showing recorded run" in d["summary"] for n, d in parsed if n == "audit")
+    assert parsed[-1][0] == "failed"
+
+    # Known case timeout -> falls back to known cached recording
+    unblock2 = threading.Event()
+    monkeypatch.setattr("backend.agent.router.run_audit", lambda *a, **k: (unblock2.wait(timeout=2), Dossier.model_validate(cases.get(ROAD).recording()))[1])
+    resp_known = client.get("/agent/audit/stream", params={"case": ROAD})
+    unblock2.set()
+    assert resp_known.status_code == 200
+    parsed_known = _parse_sse(resp_known.text)
+    assert parsed_known[-1][0] == "dossier"
+    assert Dossier.model_validate(parsed_known[-1][1]).id == cases.get(ROAD).recording()["id"]
 
 
 # ---------------------------------------------------------------------------
@@ -455,3 +446,109 @@ def test_input_limits_300_chars_india_bbox_and_aoi_area(monkeypatch):
     }
     resp_huge = client.post("/agent/audit", json={"case": ROAD, "geometry": huge_india_poly})
     assert resp_huge.status_code == 422
+
+
+def test_review_blocker_regressions(monkeypatch, tmp_path):
+    from backend.agent import context as agent_context
+    from backend.agent import tools as agent_tools
+    from backend.hunter import extract, fetch, prefilter
+    from backend.roads import router as roads_router
+
+    # B3: raster quota guard + demo mode disable
+    monkeypatch.setattr(roads_router, "audit_road", lambda *a, **k: {"ok": True})
+    req = {
+        "centreline": {"type": "LineString", "coordinates": [[80.10, 27.10], [80.12, 27.09]]},
+        "before": ["2021-02-01", "2021-03-01"],
+        "after": ["2026-02-01", "2026-03-01"],
+    }
+    for _ in range(3):
+        assert client.post("/roads/audit", json=req, headers={"X-Forwarded-For": "6.6.6.6"}).status_code == 200
+    assert client.post("/roads/audit", json=req, headers={"X-Forwarded-For": "6.6.6.6"}).status_code == 429
+
+    monkeypatch.setenv("GEOAUDIT_DEMO", "1")
+    assert client.post("/roads/audit", json=req, headers={"X-Forwarded-For": "7.7.7.7"}).status_code == 503
+    monkeypatch.delenv("GEOAUDIT_DEMO", raising=False)
+
+    # S5: client-supplied claim sources stripped and oversized place rejected
+    _fake_live_audit_env(monkeypatch)
+    bad_place = client.post(
+        "/agent/audit",
+        json={"claim": {"id": "c1", "type": "road", "text": "5 km road in Hardoi", "place": "x" * 121}},
+    )
+    assert bad_place.status_code == 422
+    monkeypatch.setattr("backend.agent.router.run_audit", lambda claim, **kw: (
+        assert_no_sources(claim), Dossier.model_validate(cases.get(ROAD).recording())
+    )[1])
+
+    def assert_no_sources(c):
+        assert c.sources == []
+
+    assert client.post(
+        "/agent/audit",
+        json={"claim": {"id": "c1", "type": "road", "text": "5 km road in Hardoi", "place": "Hardoi",
+                        "sources": [{"title": "Evil", "url": "https://evil.example"}]}},
+    ).status_code == 200
+
+    # S6: malformed search URLs wrapped as UnsafeURLError
+    with pytest.raises(fetch.UnsafeURLError):
+        fetch.validate_url("https://[bad")
+    with pytest.raises(fetch.UnsafeURLError):
+        fetch.validate_url(f"https://{'a' * 70}.example.com/path")
+
+    # S9: bare year rejected on "started in 2019", accepted on "completed in 2025"
+    win_start = prefilter.FilteredWindow(
+        url="https://example.org/a",
+        title="Road",
+        text="Work on the 5 km highway in Hardoi started in 2019.",
+        work_types=("road",),
+        places=("Hardoi",),
+        quantities=("5 km",),
+    )
+    res_start = extract.validate_candidates(
+        [{"type": "road", "claim_text": "5 km highway in Hardoi started in 2019", "place": "Hardoi",
+          "quantity_value": 5.0, "quantity_unit": "km", "raw_quantity": "5 km",
+          "completion_date": "2019-12-31", "raw_date": "2019"}],
+        win_start,
+    )
+    assert res_start.accepted == [] and res_start.rejected[0].rule == "ungrounded_date"
+
+    win_done = prefilter.FilteredWindow(
+        url="https://example.org/b",
+        title="Road",
+        text="A 5 km highway in Hardoi was completed in 2025.",
+        work_types=("road",),
+        places=("Hardoi",),
+        quantities=("5 km",),
+    )
+    res_done = extract.validate_candidates(
+        [{"type": "road", "claim_text": "5 km highway in Hardoi was completed in 2025", "place": "Hardoi",
+          "quantity_value": 5.0, "quantity_unit": "km", "raw_quantity": "5 km",
+          "completion_date": "2025-12-31", "raw_date": "2025"}],
+        win_done,
+    )
+    assert len(res_done.accepted) == 1
+
+    # S10: find_claim_sources does not expose article titles to model
+    claim = cases.get(ROAD).claim
+    ctx = agent_context.AuditContext(claim, llm.Gemini())
+    tool_out = agent_tools.find_claim_sources(ctx)
+    assert "sources" not in tool_out and tool_out["source_count"] == len(claim.sources)
+
+    # S3/S4/S7: Hunt deadline cancels run_hunt and emits failed
+    _fake_live_audit_env(monkeypatch)
+    monkeypatch.setenv("GEOAUDIT_HUNT_DEADLINE_S", "0.05")
+    seen_cancel = {}
+    unblock_hunt = threading.Event()
+
+    def slow_hunt(region, **kwargs):
+        seen_cancel["ev"] = kwargs.get("cancel")
+        unblock_hunt.wait(timeout=2)
+        return Watchlist(id="w", region=region, generated_at=dt.datetime.now(dt.timezone.utc),
+                         articles_found=0, articles_fetched=0, windows_kept=0)
+
+    monkeypatch.setattr("backend.hunter.router.run_hunt", slow_hunt)
+    hunt_timeout = client.post("/hunter/scan", json={"region": "Wayanad"})
+    unblock_hunt.set()
+    assert hunt_timeout.status_code == 200
+    assert _parse_sse(hunt_timeout.text)[-1][0] == "failed"
+    assert seen_cancel["ev"] is not None and seen_cancel["ev"].is_set()

@@ -58,7 +58,7 @@ def find_claim_sources(ctx: AuditContext) -> dict:
     if not ctx.sources:
         ctx.sources, note = claims.find_sources(ctx.claim.text, ctx.llm)
     return {
-        "sources": [s.title for s in ctx.sources],
+        "source_count": len(ctx.sources),
         "summary": f"{len(ctx.sources)} source(s). {note}",
     }
 

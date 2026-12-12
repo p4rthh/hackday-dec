@@ -9,7 +9,7 @@ from backend.agent import cases, config
 from backend.contract import Claim, Dossier
 
 _ID = re.compile(r"[A-Za-z0-9_-]+")
-_FILE_URL = re.compile(r"/roads/files/(cases|audits)/([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+\.png)$")
+_FILE_URL = re.compile(r"/(?:roads|water)/files/(cases|audits)/([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+\.png)$")
 
 
 def _path(kind: str, key: str) -> Path | None:
@@ -17,7 +17,9 @@ def _path(kind: str, key: str) -> Path | None:
 
 
 def save(dossier: Dossier) -> None:
-    _path("dossiers", dossier.id).write_text(dossier.model_dump_json(), encoding="utf-8")
+    path = _path("dossiers", dossier.id)
+    if path is not None:
+        path.write_text(dossier.model_dump_json(), encoding="utf-8")
 
 
 def load(key: str) -> Dossier | None:
@@ -32,7 +34,11 @@ def load(key: str) -> Dossier | None:
 
 
 def save_claim(claim: Claim) -> None:
-    _path("claims", claim.id).write_text(claim.model_dump_json(), encoding="utf-8")
+    if cases.get(claim.id) is not None:
+        return
+    path = _path("claims", claim.id)
+    if path is not None:
+        path.write_text(claim.model_dump_json(), encoding="utf-8")
 
 
 def case_claim(key: str) -> Claim | None:
@@ -59,7 +65,8 @@ def images(dossier: Dossier) -> dict[str, Path]:
         path = None
         if url and (match := _FILE_URL.search(url)):
             kind, slug, filename = match.groups()
-            root = cases.CASES_ROOT / "roads" if kind == "cases" else config.subdir("audits")
+            area = "water" if url.startswith("/water/") else "roads"
+            root = cases.CASES_ROOT / area if kind == "cases" else config.subdir("water-audits" if area == "water" else "audits")
             path = root / slug / filename
         if path is None or not path.is_file():
             path = config.subdir("audits") / dossier.id / f"{name}.png"

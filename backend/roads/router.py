@@ -8,13 +8,15 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from shapely.geometry import LineString
 
+from backend.agent import config
+from backend.agent.geometry import NotLocated, validate_geometry
 from backend.contract import Geometry
-from backend.core.bounds import is_inside_india
+from backend.core import quota
 
 from ..core.stac import cache_dir
 from .audit import audit_road
@@ -45,13 +47,9 @@ def _line(geometry: Geometry) -> LineString:
         raise HTTPException(422, "centreline must be a LineString")
     try:
         line = LineString(geometry.coordinates)
-        min_lon, min_lat, max_lon, max_lat = line.bounds
-    except (ValueError, TypeError) as error:
-        raise HTTPException(422, "centreline coordinates are not [longitude, latitude] pairs") from error
-    if not (-180 <= min_lon <= max_lon <= 180 and -80 <= min_lat <= max_lat <= 84):
-        raise HTTPException(422, "centreline coordinates must be [longitude, latitude]")
-    if not is_inside_india(min_lon, min_lat, max_lon, max_lat):
-        raise HTTPException(422, "centreline must be inside India")
+        validate_geometry(geometry)
+    except (NotLocated, ValueError, TypeError) as error:
+        raise HTTPException(422, str(error)) from error
     length_km = to_utm(line)[0].length / 1000
     if not MIN_LINE_KM <= length_km <= MAX_LINE_KM:
         raise HTTPException(
@@ -61,14 +59,19 @@ def _line(geometry: Geometry) -> LineString:
 
 
 @router.post("/audit")
-def post_audit(request: AuditRequest) -> dict:
+def post_audit(request: AuditRequest, http_request: Request) -> dict:
     line = _line(request.centreline)
     for window in (request.before, request.after):
         if window[0] > window[1]:
             raise HTTPException(422, "a date window starts after it ends")
     if request.before[1] >= request.after[0]:
         raise HTTPException(422, "the before window must end before the after window starts")
+    if config.demo():
+        raise HTTPException(503, "Live raster audits are disabled in demo mode")
 
+    lease, _ = quota.quota.acquire("raster", quota.client_ip(http_request))
+    if lease is None:
+        raise HTTPException(429, "Raster audit rate limit reached")
     slug = uuid.uuid4().hex[:12]
     try:
         return audit_road(
@@ -85,6 +88,8 @@ def post_audit(request: AuditRequest) -> dict:
         )
     except LookupError as error:  # no usable scene or no elevation tile
         raise HTTPException(404, str(error)) from error
+    finally:
+        lease.release()
 
 
 @router.get("/cases")
