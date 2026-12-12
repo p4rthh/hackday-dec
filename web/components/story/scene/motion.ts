@@ -1,5 +1,3 @@
-import * as THREE from "three";
-
 let query: MediaQueryList | null = null;
 
 export function reducedMotion(): boolean {
@@ -10,5 +8,6 @@ export function reducedMotion(): boolean {
 /** Critically damped approach from the current value, so any scroll reversal stays continuous. */
 export function approach(current: number, target: number, delta: number, rate = 6): number {
   if (reducedMotion()) return target;
-  return THREE.MathUtils.damp(current, target, rate, Math.min(delta, 0.1));
+  const next = current + (target - current) * (1 - Math.exp(-rate * Math.min(delta, 0.1)));
+  return Math.abs(target - next) < 1e-4 ? target : next;
 }

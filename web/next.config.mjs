@@ -6,7 +6,11 @@ export default {
   compress: false,
   devIndicators: false,
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    // a live lake audit reads several satellite scenes and takes minutes
+    proxyTimeout: 600_000,
+    agentUpgrade: false,
+  },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${api}/:path*` }];
   },

@@ -4,13 +4,13 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import Check from "@/components/Check";
-import lakeDem from "@/data/bellandur/dem.json";
-import lake from "@/data/bellandur/layers.json";
+import Profile from "@/components/Profile";
+import { drain, lake, lakeFigures } from "@/lib/water";
 import { claim, dossier, downloadText, formatDate, gate, metric, result } from "@/lib/case";
 
 import AuditLog from "./panels/AuditLog";
 import Count from "./panels/Count";
-import { DossierSheets, DrainSketch } from "./panels/StageSheets";
+import { DossierSheets } from "./panels/StageSheets";
 import {
   activeIndex,
   BEATS,
@@ -28,7 +28,7 @@ import Stage from "./Stage";
 
 /** How long each beat lasts, in viewport heights of scrolling. */
 const LENGTH: Record<Beat, number> = {
-  hero: 1.7,
+  hero: 2.4,
   claim: 1.9,
   compare: 2.1,
   audit: 3,
@@ -38,7 +38,8 @@ const LENGTH: Record<Beat, number> = {
   drain: 1.6,
 };
 
-const ROAD_HEIGHTS = "Copernicus GLO-30 surface, smoothed, heights ×7";
+/** Scroll spent moving on to the next beat, where one screen height is not enough. */
+const HANDOFF: Partial<Record<Beat, number>> = { hero: 1.8 };
 
 const useShown = (beat: Beat) =>
   useStory(() => (reducedMotion() ? activeIndex() : shownIndex()) === beatIndex(beat), beat === "hero");
@@ -119,7 +120,7 @@ function Verdict() {
   const recency = gate("recency");
   return (
     <>
-      <div className="b b-stamp">
+      <div className="b b-stamp card">
         <p className="verdict">
           <strong>{dossier.verdict.value}</strong>
           <span>
@@ -128,7 +129,7 @@ function Verdict() {
         </p>
         <p className="fine">It does not show that the road was finished, open or built to specification on any date.</p>
       </div>
-      <dl className="b b-lead figures">
+      <dl className="b b-lead card figures">
         <div className="figure-lead">
           <dt>New surface along the audited line</dt>
           <dd className="num">
@@ -137,7 +138,7 @@ function Verdict() {
           </dd>
         </div>
       </dl>
-      <div className="b b-checks">
+      <div className="b b-checks card">
         <dl className="figures">
           <div>
             <dt>Changed area</dt>
@@ -169,8 +170,8 @@ function Verdict() {
           </li>
         </ul>
         <p className="legend">
-          <span className="key key-paper">New surface</span>
-          <span className="key key-signal">Still vegetated</span>
+          <span className="key key-new">New surface</span>
+          <span className="key key-signal">No new surface</span>
           <span>
             <span className="num">{result.detail.segments.length}</span> segments of 100 m
           </span>
@@ -185,15 +186,6 @@ function Dossier() {
   return (
     <Slot beat="dossier">
       <DossierSheets active={active} />
-    </Slot>
-  );
-}
-
-function Drain() {
-  const active = useShown("drain");
-  return (
-    <Slot beat="drain">
-      <DrainSketch active={active} />
     </Slot>
   );
 }
@@ -228,7 +220,7 @@ export default function Story() {
                   Follow one audit
                 </a>
               </p>
-              <p className="note">Land and rivers from Natural Earth. The mark is the audited stretch.</p>
+              <p className="note">The pin marks the audited stretch near Hardoi.</p>
             </div>
           </Layer>
 
@@ -240,12 +232,12 @@ export default function Story() {
             <div className="b b-a">
               <ClaimCard />
             </div>
-            <p className="b b-b">
+            <p className="b b-b card">
               We audit a <span className="num">{metric("audited_length_km")} km</span> sample of it near Hardoi, Uttar
               Pradesh. Nothing here speaks for the rest of the road.
             </p>
             <p className="b b-note">
-              Sentinel-2, {formatDate(result.change.before.date)}, before the works. {ROAD_HEIGHTS}, colour adjusted.
+              Sentinel-2, {formatDate(result.change.before.date)}, before the works, on an OpenStreetMap basemap.
             </p>
           </Layer>
 
@@ -254,14 +246,14 @@ export default function Story() {
               <Words text="Same ground, five years apart." />
             </h2>
             <Slot beat="compare" />
-            <div className="b b-a">
+            <div className="b b-a card">
               <p>
                 Cloud-free Sentinel-2 composites from {formatDate(result.change.before.date)} and{" "}
                 {formatDate(result.change.after.date)}, three scenes each, from the same season.
               </p>
               <p>Keep scrolling to wipe from one to the other, or drag the handle.</p>
             </div>
-            <div className="b b-b">
+            <div className="b b-b card">
               <Scrubber />
             </div>
           </Layer>
@@ -271,13 +263,15 @@ export default function Story() {
               <Words text="Gemini runs the audit. Code does the measuring." />
             </h2>
             <Slot beat="audit" />
-            <div className="b b-a">
+            <div className="b b-a card">
               <AuditLog />
             </div>
-            <p className="b b-note">
-              Lines and patches are what the audit measured. The raised trace is the ground profile, steepest{" "}
-              <span className="num">{result.terrain.max_gradient_pct}%</span>.
-            </p>
+            <div className="b b-b card">
+              <Profile
+                points={result.detail.gradient_profile}
+                label={`Ground along the line, steepest ${result.terrain.max_gradient_pct}%`}
+              />
+            </div>
           </Layer>
 
           <Layer beat="verdict">
@@ -293,7 +287,7 @@ export default function Story() {
               <Words text="Every audit ends in a question you can file." />
             </h2>
             <Dossier />
-            <div className="b b-a">
+            <div className="b b-a card">
               <p>
                 A one-page dossier with the images, the measurements and the sources, and an application asking for the
                 completion certificate and the measurement book.
@@ -312,26 +306,30 @@ export default function Story() {
               <Words text="Water gets a harder look." />
             </h2>
             <Slot beat="water" />
-            <div className="b b-a">
-              <p>
-                A first terrain pass at Bellandur Lake, Bengaluru. The ground near the mapped shore sits around{" "}
-                <span className="num">{lake.level_m} m</span>.
-              </p>
-              <p>
-                The contour at that height spills well beyond the lake basin, so GeoAudit does not accept it as the
-                full-tank level. This is a terrain study, not a verdict.
+            <div className="b b-a card">
+              <p>Bellandur Lake, Bengaluru. Water seen inside the mapped outline:</p>
+              <dl className="figures">
+                {lake.change.water_area_series.map((point) => (
+                  <div key={point.date}>
+                    <dt>{formatDate(point.date)}</dt>
+                    <dd className="num">
+                      {point.value.toFixed(2)}
+                      <small> ha</small>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="fine">
+                Water has covered up to <span className="num">{lakeFigures.historic.toFixed(2)} ha</span> here since 1984. Two
+                snapshots do not establish restoration or desilting.
               </p>
             </div>
-            <p className="b b-note legend">
-              <span className="key key-water">Mapped lake</span>
+            <p className="b b-note card legend">
+              <span className="key key-water">Water, later image</span>
               <span className="key key-signal">
-                <span className="num">{lake.level_m}</span> m contour
+                Possible built-up, <span className="num">{lakeFigures.builtProxy.toFixed(2)} ha</span>, unverified
               </span>
-              <span className="key key-steel">Drainage from the DEM</span>
-              <span>
-                Heights <span className="num">{Math.round(lakeDem.min_m)}</span> to{" "}
-                <span className="num">{Math.round(lakeDem.max_m)}</span> m, ×9
-              </span>
+              <span className="key key-historic">Historic water</span>
             </p>
           </Layer>
 
@@ -339,18 +337,30 @@ export default function Story() {
             <h2 className="b b-head">
               <Words text="A drain has to run downhill." />
             </h2>
-            <Drain />
-            <p className="b b-a">
-              For drains and check dams the question is in the ground: does the elevation along the line let water reach
-              the outlet, and does a dam sit where water flows at all?
+            <Slot beat="drain" />
+            <p className="b b-b card">
+              A mapped drain near Bellandur, <span className="num">{Math.round(drain.detail.length_m)} m</span> long.
+              Part of it is a tunnel, and a surface model cannot see inside one.
             </p>
-            <p className="b b-note">Illustration of the check. It is not a measured drain and carries no figures.</p>
+            <div className="b b-a card">
+              <p className="verdict">
+                <strong>{drain.gate.max_verdict}</strong>
+              </p>
+              <Profile points={drain.flow.profile} label="Ground above the drain, inlet to outlet" />
+              <p className="fine">{drain.detail.note}</p>
+            </div>
           </Layer>
         </Stage>
 
         <div className="tracks">
           {BEATS.map((beat) => (
-            <section key={beat} id={beat} data-beat-track style={{ "--length": LENGTH[beat] } as CSSProperties} />
+            <section
+              key={beat}
+              id={beat}
+              data-beat-track
+              data-handoff={HANDOFF[beat]}
+              style={{ "--length": LENGTH[beat] } as CSSProperties}
+            />
           ))}
         </div>
       </div>
@@ -362,8 +372,8 @@ export default function Story() {
           Open the audit desk
         </Link>
         <p className="attribution">
-          Contains Copernicus Sentinel data (2021, 2026) and Copernicus DEM GLO-30 via Microsoft Planetary Computer. Road
-          and lake outlines © OpenStreetMap contributors. Land and rivers from Natural Earth.
+          Contains Copernicus Sentinel data and Copernicus DEM GLO-30 via Microsoft Planetary Computer. Historic water
+          from JRC Global Surface Water. Basemap from OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.
         </p>
       </footer>
     </main>

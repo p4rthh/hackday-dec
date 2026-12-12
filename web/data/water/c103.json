@@ -1,0 +1,146 @@
+{
+  "flow": {
+    "aoi_id": "c103-drain",
+    "catchment_area_ha": null,
+    "on_drainage_line": null,
+    "distance_to_drainage_m": null,
+    "runs_downhill": null,
+    "uphill_length_m": null,
+    "profile": [
+      {
+        "distance_m": 0.0,
+        "elevation_m": 877.03
+      },
+      {
+        "distance_m": 28.85,
+        "elevation_m": 877.61
+      },
+      {
+        "distance_m": 57.69,
+        "elevation_m": 877.85
+      },
+      {
+        "distance_m": 86.54,
+        "elevation_m": 877.8
+      },
+      {
+        "distance_m": 115.39,
+        "elevation_m": 877.67
+      },
+      {
+        "distance_m": 144.24,
+        "elevation_m": 877.59
+      },
+      {
+        "distance_m": 173.08,
+        "elevation_m": 877.42
+      },
+      {
+        "distance_m": 201.93,
+        "elevation_m": 876.83
+      },
+      {
+        "distance_m": 230.78,
+        "elevation_m": 875.89
+      },
+      {
+        "distance_m": 259.62,
+        "elevation_m": 875.33
+      },
+      {
+        "distance_m": 288.47,
+        "elevation_m": 875.35
+      },
+      {
+        "distance_m": 317.32,
+        "elevation_m": 875.23
+      },
+      {
+        "distance_m": 346.17,
+        "elevation_m": 875.0
+      },
+      {
+        "distance_m": 375.01,
+        "elevation_m": 875.7
+      },
+      {
+        "distance_m": 403.86,
+        "elevation_m": 875.89
+      },
+      {
+        "distance_m": 432.71,
+        "elevation_m": 875.86
+      },
+      {
+        "distance_m": 461.56,
+        "elevation_m": 875.82
+      },
+      {
+        "distance_m": 490.4,
+        "elevation_m": 876.01
+      }
+    ],
+    "catchment": null
+  },
+  "gate": {
+    "passed": false,
+    "max_verdict": "Cannot tell from space",
+    "checks": [
+      {
+        "name": "dem_resolution",
+        "passed": false,
+        "detail": "A surface elevation model cannot reveal the elevation of a buried drain.",
+        "value": 490.4,
+        "threshold": 300.0
+      }
+    ]
+  },
+  "detail": {
+    "dem": "cop-dem-glo-30",
+    "resolution_m": 30.0,
+    "length_m": 490.40236340195554,
+    "buried": true,
+    "uphill_threshold_m": 1.0,
+    "note": "A surface elevation model cannot reveal the elevation of a buried drain.",
+    "uphill_segments": [],
+    "profile_url": "/water/files/cases/c103-drain/profile.png"
+  },
+  "aoi": {
+    "id": "c103-drain",
+    "claim_id": "c103-drain-profile",
+    "name": "C103 drain",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          77.6556724,
+          12.9499179
+        ],
+        [
+          77.6558539,
+          12.9478666
+        ],
+        [
+          77.6559185,
+          12.9472083
+        ],
+        [
+          77.656215,
+          12.946724
+        ],
+        [
+          77.6569126,
+          12.9458062
+        ]
+      ]
+    },
+    "bbox": [
+      77.6556724,
+      12.9458062,
+      77.6569126,
+      12.9499179
+    ],
+    "origin": "osm",
+    "width_m": null
+  }
+}

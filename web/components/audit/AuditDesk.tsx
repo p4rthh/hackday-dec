@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 
 import Check from "@/components/Check";
-import lake from "@/data/bellandur/layers.json";
 import { claim, TOOL_LABELS, toolCalls } from "@/lib/case";
 
-import { lakeSite, roadSite, siteOf, type Site } from "./imagery";
+import { drainSite, lakeSite, roadSite, siteOf, type Site } from "./imagery";
 import MapPane from "./MapPane";
 import { useAudit } from "./useAudit";
 import VerdictPanel from "./VerdictPanel";
@@ -14,12 +13,18 @@ import WaterSlot from "./WaterSlot";
 
 const CASES = [
   { id: "road", title: "Ganga Expressway, Hardoi", note: "Road, recorded audit" },
-  { id: "lake", title: "Bellandur Lake, Bengaluru", note: "Lake, terrain study only" },
+  { id: "lake", title: "Bellandur Lake, Bengaluru", note: "Lake, water seen on two dates" },
+  { id: "drain", title: "C103 drain, Bengaluru", note: "Drain, ground profile" },
 ] as const;
+
+type CaseId = (typeof CASES)[number]["id"];
+const SITES: Record<CaseId, Site> = { road: roadSite, lake: lakeSite, drain: drainSite };
+/** width of the floating panel plus its margin, which the map has to fit around */
+const PANEL = 396;
 
 export default function AuditDesk() {
   const { audit, run, reset } = useAudit();
-  const [picked, setPicked] = useState<"road" | "lake" | null>("road");
+  const [picked, setPicked] = useState<CaseId | null>("road");
   const [text, setText] = useState(claim.text);
   const [site, setSite] = useState<Site>(roadSite);
 
@@ -35,11 +40,11 @@ export default function AuditDesk() {
   // measured layers stay hidden while the audit is still measuring them
   const measured = !running || calls.some((c) => c.tool === "road_corridor" && c.done);
 
-  const pick = (id: "road" | "lake") => {
+  const pick = (id: CaseId) => {
     reset();
     setPicked(id);
     setText(id === "road" ? claim.text : "");
-    setSite(id === "road" ? roadSite : lakeSite);
+    setSite(SITES[id]);
   };
 
   return (
@@ -83,17 +88,8 @@ export default function AuditDesk() {
           </div>
         </section>
 
-        {picked === "lake" ? (
-          <>
-            <section className="rail-part">
-              <h2>No audit recorded yet</h2>
-              <p className="muted">
-                The map shows a first terrain pass: the <span className="num">{lake.level_m} m</span> contour spills
-                beyond the basin, so it is not accepted as the full-tank level. It is not a verdict.
-              </p>
-            </section>
-            <WaterSlot />
-          </>
+        {picked === "lake" || picked === "drain" ? (
+          <WaterSlot key={picked} kind={picked} />
         ) : (
           <section className="rail-part">
             <h2>Audit log</h2>
@@ -126,7 +122,7 @@ export default function AuditDesk() {
         {audit.dossier && <VerdictPanel dossier={audit.dossier} service={audit.source === "service"} />}
       </aside>
 
-      <MapPane site={site} measured={measured} />
+      <MapPane site={site} measured={measured} inset={PANEL} />
     </main>
   );
 }

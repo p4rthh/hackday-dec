@@ -1,14 +1,21 @@
-/* The audit desk: a left rail of working parts and the map. */
+/* The audit desk: the map fills the screen and the working panel floats on it. */
 .desk {
-  display: grid;
-  grid-template-columns: 384px minmax(0, 1fr);
+  position: relative;
   height: 100svh;
   padding-top: var(--bar);
 }
 
 .rail {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bar) + 12px);
+  left: 12px;
+  bottom: 12px;
+  width: 384px;
   overflow-y: auto;
-  border-right: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  box-shadow: var(--lift);
 }
 
 .rail-part {
@@ -48,10 +55,9 @@ textarea {
   padding: 10px 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--graphite);
-  color: var(--paper);
+  background: var(--wash);
+  color: var(--text);
   font: inherit;
-  caret-color: var(--paper);
 }
 
 textarea::placeholder {
@@ -61,7 +67,7 @@ textarea::placeholder {
 .cases {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--line);
+  gap: 4px;
 }
 
 .cases button {
@@ -70,9 +76,9 @@ textarea::placeholder {
   min-height: 52px;
   padding: 9px 12px;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius);
   background: transparent;
-  color: var(--paper);
+  color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -90,17 +96,17 @@ textarea::placeholder {
 }
 
 .cases button[aria-pressed="true"] {
-  background: var(--paper);
-  color: var(--paper-ink);
+  background: var(--accent);
+  color: #fff;
 }
 
 .cases button[aria-pressed="true"] small {
-  color: #4b473f;
+  color: #dcebff;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cases button[aria-pressed="false"]:hover {
-    background: var(--graphite);
+    background: var(--wash);
   }
 }
 
@@ -137,8 +143,12 @@ textarea::placeholder {
   color: var(--muted);
 }
 
+.verdict[data-tone="ink"] strong {
+  color: var(--accent);
+}
+
 .verdict[data-tone="signal"] strong {
-  border-color: var(--signal);
+  color: var(--signal);
 }
 
 .rail .figures .figure-lead dd {
@@ -179,19 +189,67 @@ details p,
   gap: 8px;
 }
 
-.water-slot p {
+/* water panels */
+.bars {
+  display: grid;
+  gap: 10px;
+}
+
+.bars > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+}
+
+.bars dt {
   color: var(--muted);
+}
+
+.bars > div > span {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--water);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-drawer);
+}
+
+.bars > div[data-kind="historic"] > span {
+  background: #c3c7ce;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fdebe5;
+  color: var(--signal);
+  font: 600 0.6875rem/1.4 var(--sans);
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+
+.classes {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.classes img {
+  grid-area: 1 / 1;
+  width: 100%;
 }
 
 /* map */
 .map-pane {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-height: 0;
+  position: absolute;
+  inset: var(--bar) 0 0;
 }
 
 .map-frame {
-  position: relative;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
@@ -204,6 +262,14 @@ details p,
 .map-layer > div {
   width: 100%;
   height: 100%;
+}
+
+.map-layer > div {
+  transition: opacity 220ms var(--ease-out);
+}
+
+.map-frame[data-cut] .map-layer > div {
+  opacity: 0;
 }
 
 .map-over {
@@ -228,16 +294,18 @@ details p,
   top: 0;
   bottom: 0;
   left: 21.5px;
-  width: 1px;
-  background: var(--paper);
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 8px rgb(20 35 61 / 0.45);
 }
 
 .handle span {
   position: relative;
-  width: 14px;
-  height: 44px;
-  border-radius: 3px;
-  background: linear-gradient(var(--ink), var(--ink)) center / 1px 18px no-repeat var(--paper);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 2px 12px no-repeat #fff;
+  box-shadow: var(--lift);
   transition: transform 140ms var(--ease-out);
 }
 
@@ -246,20 +314,29 @@ details p,
 }
 
 .map-bar {
+  position: absolute;
+  left: calc(396px + 16px);
+  right: 16px;
+  bottom: 44px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 20px;
-  min-height: 48px;
-  padding: 10px 20px;
-  border-top: 1px solid var(--line);
+  gap: 8px;
+  pointer-events: none;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
+.map-bar p {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--lift);
+}
+
 .map-bar .num {
-  color: var(--paper);
+  color: var(--text);
 }
 
 .maplibregl-ctrl-attrib {
@@ -267,8 +344,8 @@ details p,
 }
 
 .maplibregl-ctrl-attrib.maplibregl-compact {
-  background: var(--paper);
-  color: var(--paper-ink);
+  background: var(--bg);
+  color: var(--muted);
 }
 
 @media (max-width: 860px) {
@@ -280,17 +357,28 @@ details p,
 
   .map-pane {
     order: -1;
+    position: relative;
+    inset: auto;
     height: 52svh;
     border-bottom: 1px solid var(--line);
   }
 
   .rail {
+    position: static;
+    width: auto;
     overflow: visible;
-    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .map-bar {
-    padding-inline: 14px;
-    font-size: 0.75rem;
+    left: 8px;
+    right: 8px;
+    bottom: 34px;
+    font-size: 0.6875rem;
+  }
+
+  .map-bar p {
+    padding: 5px 10px;
   }
 }

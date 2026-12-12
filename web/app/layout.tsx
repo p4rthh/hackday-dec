@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "Public-works claims checked against satellite imagery and terrain.",
 };
 
-export const viewport: Viewport = { themeColor: "#0f1115" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
