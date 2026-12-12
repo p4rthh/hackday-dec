@@ -1,0 +1,349 @@
+{
+  "baseUrl": "https://geoaudit-cyan.vercel.app",
+  "reports": [
+    {
+      "viewport": "1440x900",
+      "webglRenderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedResponses": [],
+      "beats": [
+        {
+          "beat": "hero",
+          "top": 0,
+          "pinned": 1260,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "hero",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 6 · caching"
+        },
+        {
+          "beat": "claim",
+          "top": 2160,
+          "pinned": 810,
+          "avgFps": 39.1,
+          "minFps": 4.3,
+          "maxFrameMs": 233.2,
+          "slowFrames33ms": 2,
+          "slowFrames50ms": 1,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "claim",
+          "perfMeter": "52 fps · worst 67 ms · long tasks 9 · caching"
+        },
+        {
+          "beat": "compare",
+          "top": 3870,
+          "pinned": 990,
+          "avgFps": 58.5,
+          "minFps": 29.9,
+          "maxFrameMs": 33.4,
+          "slowFrames33ms": 1,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "compare",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 9 · caching"
+        },
+        {
+          "beat": "audit",
+          "top": 5760,
+          "pinned": 1800,
+          "avgFps": 52.7,
+          "minFps": 10,
+          "maxFrameMs": 100,
+          "slowFrames33ms": 1,
+          "slowFrames50ms": 1,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "audit",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 10 · caching"
+        },
+        {
+          "beat": "verdict",
+          "top": 8460,
+          "pinned": 1080,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "verdict",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 10 · caching"
+        },
+        {
+          "beat": "dossier",
+          "top": 10440,
+          "pinned": 720,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "dossier",
+          "perfMeter": "54 fps · worst 67 ms · long tasks 10 · caching"
+        },
+        {
+          "beat": "water",
+          "top": 12060,
+          "pinned": 1080,
+          "avgFps": 58.5,
+          "minFps": 29.9,
+          "maxFrameMs": 33.4,
+          "slowFrames33ms": 1,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "water",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 10 · caching"
+        },
+        {
+          "beat": "drain",
+          "top": 14040,
+          "pinned": 540,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "drain",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 10 · caching"
+        },
+        {
+          "beat": "hunt",
+          "top": 15480,
+          "pinned": 1440,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "hunt",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 10 · caching"
+        }
+      ],
+      "cases": [
+        {
+          "title": "Ganga Expressway, Hardoi",
+          "verdict": "Verified",
+          "confidence": "0.85",
+          "swipeStart": 56,
+          "swipeAfter": 60,
+          "pdfBytes": 1734220,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1662
+        },
+        {
+          "title": "Bellandur Lake, Bengaluru",
+          "verdict": "Cannot tell from space",
+          "confidence": "0.2",
+          "swipeStart": 60,
+          "swipeAfter": 64,
+          "pdfBytes": 1221418,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1507
+        },
+        {
+          "title": "C103 drain, Bengaluru",
+          "verdict": "Cannot tell from space",
+          "confidence": "0.2",
+          "swipeStart": null,
+          "swipeAfter": null,
+          "pdfBytes": 2834,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1488
+        }
+      ],
+      "hunt": {
+        "mode": "example",
+        "watchlistCount": 6,
+        "noticeText": "This is a replay of the scan recorded on 12 December 2026."
+      }
+    },
+    {
+      "viewport": "390x844",
+      "webglRenderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedResponses": [],
+      "beats": [
+        {
+          "beat": "hero",
+          "top": 0,
+          "pinned": 1182,
+          "avgFps": 60,
+          "minFps": 59.2,
+          "maxFrameMs": 16.9,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "hero",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 2 · cached"
+        },
+        {
+          "beat": "claim",
+          "top": 2026,
+          "pinned": 760,
+          "avgFps": 44.4,
+          "minFps": 4.6,
+          "maxFrameMs": 216.6,
+          "slowFrames33ms": 1,
+          "slowFrames50ms": 1,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "claim",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "compare",
+          "top": 3629,
+          "pinned": 928,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "compare",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "audit",
+          "top": 5402,
+          "pinned": 1688,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "audit",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "verdict",
+          "top": 7934,
+          "pinned": 1013,
+          "avgFps": 60,
+          "minFps": 59.5,
+          "maxFrameMs": 16.8,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "verdict",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "dossier",
+          "top": 9790,
+          "pinned": 675,
+          "avgFps": 60,
+          "minFps": 59.2,
+          "maxFrameMs": 16.9,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "dossier",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "water",
+          "top": 11310,
+          "pinned": 1013,
+          "avgFps": 60,
+          "minFps": 58.5,
+          "maxFrameMs": 17.1,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "water",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "drain",
+          "top": 13166,
+          "pinned": 506,
+          "avgFps": 60,
+          "minFps": 58.8,
+          "maxFrameMs": 17,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "drain",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        },
+        {
+          "beat": "hunt",
+          "top": 14517,
+          "pinned": 1350,
+          "avgFps": 60,
+          "minFps": 59.2,
+          "maxFrameMs": 16.9,
+          "slowFrames33ms": 0,
+          "slowFrames50ms": 0,
+          "blankCanvas": false,
+          "incompleteImages": 0,
+          "activeLayer": "hunt",
+          "perfMeter": "60 fps · worst 17 ms · long tasks 3 · cached"
+        }
+      ],
+      "cases": [
+        {
+          "title": "Ganga Expressway, Hardoi",
+          "verdict": "Verified",
+          "confidence": "0.85",
+          "swipeStart": 56,
+          "swipeAfter": 71,
+          "pdfBytes": 1734220,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1662
+        },
+        {
+          "title": "Bellandur Lake, Bengaluru",
+          "verdict": "Cannot tell from space",
+          "confidence": "0.2",
+          "swipeStart": 71,
+          "swipeAfter": 87,
+          "pdfBytes": 1221418,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1507
+        },
+        {
+          "title": "C103 drain, Bengaluru",
+          "verdict": "Cannot tell from space",
+          "confidence": "0.2",
+          "swipeStart": null,
+          "swipeAfter": null,
+          "pdfBytes": 2834,
+          "pdfHeaderOk": true,
+          "rtiBytes": 1488
+        }
+      ],
+      "hunt": {
+        "mode": "example",
+        "watchlistCount": 6,
+        "noticeText": "This is a replay of the scan recorded on 12 December 2026."
+      }
+    }
+  ]
+}
