@@ -21,7 +21,14 @@ export default {
     return [
       // versioned: a changed bundle gets a new folder
       { source: "/map/v1/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // the list of what to preload does change in place; this rule comes second so that it wins
+      { source: "/map/v1/preload.json", headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }] },
       { source: "/maplibre/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+      // satellite images of the recorded cases; their JSON and documents still revalidate
+      ...["/data/:path*", "/cases/:path*.png"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      })),
     ];
   },
   async rewrites() {

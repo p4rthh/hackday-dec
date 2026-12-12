@@ -228,8 +228,8 @@ function HuntScan() {
 export default function Story() {
   // asked for with the page itself, ahead of the script that draws the map
   preload(`${BUNDLE}/style.json`, { as: "fetch", crossOrigin: "anonymous" });
-  preload(`${BUNDLE}/img/ganga-before.jpg`, { as: "image" });
-  preload(`${BUNDLE}/img/ganga-after.jpg`, { as: "image" });
+  preload(`${BUNDLE}/img/ganga-before.webp`, { as: "image" });
+  preload(`${BUNDLE}/img/ganga-after.webp`, { as: "image" });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => trackScroll(Array.from(root.current!.querySelectorAll<HTMLElement>("[data-beat-track]"))), []);
 

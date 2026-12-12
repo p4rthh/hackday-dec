@@ -22,7 +22,12 @@ export function DossierSheets({ active }: { active: boolean }) {
         <div className="sheet-pair">
           {(["before", "after"] as const).map((side) => (
             <figure key={side}>
-              <img src={`${BUNDLE}/img/ganga-${side}.jpg`} alt={`Satellite image ${side} the works`} />
+              <img
+                src={`${BUNDLE}/img/ganga-${side}.webp`}
+                width={996}
+                height={1548}
+                alt={`Satellite image ${side} the works`}
+              />
               <figcaption className="num">{formatDate(result.change[side].date)}</figcaption>
             </figure>
           ))}

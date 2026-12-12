@@ -46,7 +46,8 @@ with boundary lines removed. Nothing neon, nothing green-dominant. Satellite ima
   between desk sites) cut behind a short fade.
 - The story reads nothing from outside: style, tiles, fonts, sprite and imagery are bundled in
   `public/map/v1` (`node scripts/bundle-map.mjs` with the dev server up), cached as immutable and preloaded
-  on arrival. Change the camera path or an image and rerun it; a changed file needs a new version folder.
+  on arrival, first beats first. The camera rests on the hero until those are in. Change the camera path or an
+  image and rerun it; a changed file needs a new name or a new version folder.
 - Scrolling only writes transforms and opacity, once per frame. A jump to somewhere not yet drawn keeps the
   last complete frame up (`components/story/scene/hold.ts`). `?perf` shows frame rate and long tasks.
 - One entrance per beat: headline words rise in turn, then each card arrives from its own edge. Exits are quick

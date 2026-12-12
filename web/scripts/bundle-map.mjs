@@ -69,7 +69,7 @@ for (const stack of ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"])
     if (await save(`${OFM}/fonts/${encodeURIComponent(stack)}/${range}.pbf`, join(out, path))) fonts.push(path);
   }
 const images = [];
-for (const name of ["ganga/before.jpg", "ganga/after.jpg", "bellandur/before.png", "bellandur/after.png", "bellandur/overlay.png"]) {
+for (const name of ["ganga/before.webp", "ganga/after.webp", "bellandur/before.webp", "bellandur/after.webp", "bellandur/overlay.png"]) {
   const file = `img/${name.replace("/", "-")}`;
   await mkdir(join(out, "img"), { recursive: true });
   await copyFile(join(web, "public/data", name), join(out, file));
@@ -134,7 +134,7 @@ for (let z = 0; z <= 3; z++)
   for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) order.push(`${z}/${x}/${y}`);
 for (let x = 8; x <= 14; x++) for (let y = 4; y <= 7; y++) order.push(`4/${x}/${y}`);
 // keep what earlier runs found: a flight does not stop on the same frames twice
-const kept = await readFile(join(out, "manifest.json"), "utf8").then(JSON.parse, () => []);
+const kept = await readFile(join(out, "preload.json"), "utf8").then(JSON.parse, () => []);
 for (const path of kept) order.push(...(path.match(/\/tiles\/(\d+\/\d+\/\d+)\.pbf$/)?.slice(1) ?? []));
 const wanted = [...new Set(order)];
 console.log("tiles wanted:", wanted.length);
@@ -158,7 +158,7 @@ const listed = [
   "style.json", "sprite/ofm.json", "sprite/ofm.png", "sprite/ofm@2x.json", "sprite/ofm@2x.png", ...images, ...fonts,
   ...wanted.map((t) => `tiles/${t}.pbf`).filter((t) => existsSync(join(out, t))),
 ].map((path) => `/map/v1/${encodeURI(path)}`);
-await writeFile(join(out, "manifest.json"), JSON.stringify(listed));
+await writeFile(join(out, "preload.json"), JSON.stringify(listed));
 let bytes = 0;
 for (const entry of await readdir(out, { recursive: true, withFileTypes: true }))
   if (entry.isFile()) bytes += (await stat(join(entry.parentPath, entry.name))).size;

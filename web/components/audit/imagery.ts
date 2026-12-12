@@ -3,6 +3,7 @@ import segments from "@/data/ganga/segments.json";
 import drainLine from "@/data/water/c103-line.json";
 import { apiUrl, hasLiveApi } from "@/lib/api";
 import { claim, result } from "@/lib/case";
+import { BUNDLE } from "@/lib/basemap";
 import { staticCaseForDossier } from "@/lib/cases";
 import type { Dossier } from "@/lib/contract";
 import { lake } from "@/lib/water";
@@ -37,8 +38,8 @@ export const roadSite: Site = {
   key: claim.id,
   bounds: result.aoi.bbox as Site["bounds"],
   imagery: {
-    before: "/data/ganga/before.jpg",
-    after: "/data/ganga/after.jpg",
+    before: `${BUNDLE}/img/ganga-before.webp`,
+    after: `${BUNDLE}/img/ganga-after.webp`,
     beforeDate: result.change.before.date,
     afterDate: result.change.after.date,
     corners: result.detail.image_corners as Corners,
@@ -57,8 +58,8 @@ export const lakeSite: Site = {
   key: "bellandur",
   bounds: lake.aoi.bbox as Site["bounds"],
   imagery: {
-    before: "/data/bellandur/before.png",
-    after: "/data/bellandur/after.png",
+    before: `${BUNDLE}/img/bellandur-before.webp`,
+    after: `${BUNDLE}/img/bellandur-after.webp`,
     beforeDate: lake.change.before.date,
     afterDate: lake.change.after.date,
     corners: lake.detail.image_corners as Corners,
