@@ -1,0 +1,10 @@
+{
+  "aoi_id": "sample-road-aoi",
+  "catchment_area_ha": null,
+  "on_drainage_line": null,
+  "distance_to_drainage_m": 35,
+  "runs_downhill": null,
+  "uphill_length_m": null,
+  "profile": [],
+  "catchment": null
+}

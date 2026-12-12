@@ -1,0 +1,17 @@
+{
+  "id": "sample-lake",
+  "type": "desilting",
+  "text": "SAMPLE: desilting of 18 ha Sample Lake completed",
+  "place": "Sample Lake",
+  "quantity": {
+    "value": 18,
+    "unit": "ha"
+  },
+  "completion_date": "2026-05-31",
+  "sources": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ]
+}

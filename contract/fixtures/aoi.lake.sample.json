@@ -1,0 +1,40 @@
+{
+  "id": "sample-lake-aoi",
+  "claim_id": "sample-lake",
+  "name": "Sample Lake",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          77.6,
+          13.05
+        ],
+        [
+          77.608,
+          13.05
+        ],
+        [
+          77.6085,
+          13.0565
+        ],
+        [
+          77.601,
+          13.057
+        ],
+        [
+          77.6,
+          13.05
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    77.6,
+    13.05,
+    77.6085,
+    13.057
+  ],
+  "origin": "osm",
+  "width_m": 650
+}

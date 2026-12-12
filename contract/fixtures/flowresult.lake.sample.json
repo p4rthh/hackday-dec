@@ -1,0 +1,36 @@
+{
+  "aoi_id": "sample-lake-aoi",
+  "catchment_area_ha": 240,
+  "on_drainage_line": true,
+  "distance_to_drainage_m": 0,
+  "runs_downhill": null,
+  "uphill_length_m": null,
+  "profile": [],
+  "catchment": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          77.596,
+          13.046
+        ],
+        [
+          77.612,
+          13.046
+        ],
+        [
+          77.612,
+          13.062
+        ],
+        [
+          77.596,
+          13.062
+        ],
+        [
+          77.596,
+          13.046
+        ]
+      ]
+    ]
+  }
+}

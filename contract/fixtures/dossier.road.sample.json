@@ -1,0 +1,171 @@
+{
+  "id": "sample-road-dossier",
+  "generated_at": "2026-12-12T08:01:00Z",
+  "claim": {
+    "id": "sample-road",
+    "type": "road",
+    "text": "SAMPLE: 4.2 km road completed in Sample Village",
+    "place": "Sample Village",
+    "quantity": {
+      "value": 4.2,
+      "unit": "km"
+    },
+    "completion_date": "2026-03-31",
+    "sources": [
+      {
+        "title": "SAMPLE work notice (invented)",
+        "url": "https://example.org/sample-notice"
+      }
+    ]
+  },
+  "aoi": {
+    "id": "sample-road-aoi",
+    "claim_id": "sample-road",
+    "name": "Sample road",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          77.5,
+          13.1
+        ],
+        [
+          77.518,
+          13.112
+        ],
+        [
+          77.532,
+          13.124
+        ]
+      ]
+    },
+    "bbox": [
+      77.5,
+      13.1,
+      77.532,
+      13.124
+    ],
+    "origin": "osm",
+    "width_m": 24
+  },
+  "change": {
+    "aoi_id": "sample-road-aoi",
+    "before": {
+      "date": "2025-02-14",
+      "collection": "sentinel-2-l2a",
+      "cloud_cover_pct": 4.0,
+      "image_url": null
+    },
+    "after": {
+      "date": "2026-11-18",
+      "collection": "sentinel-2-l2a",
+      "cloud_cover_pct": 7.5,
+      "image_url": null
+    },
+    "changed_fraction": 0.26,
+    "changed_area_ha": 2.6,
+    "changed_length_km": 1.1,
+    "metrics": [
+      {
+        "name": "delta_ndbi",
+        "value": 0.09,
+        "unit": "index"
+      }
+    ],
+    "gaps": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.518,
+            13.112
+          ],
+          [
+            77.532,
+            13.124
+          ]
+        ]
+      }
+    ],
+    "water_area_series": [],
+    "overlay_url": null
+  },
+  "terrain": {
+    "aoi_id": "sample-road-aoi",
+    "dem": "cop-dem-glo-30",
+    "resolution_m": 30,
+    "elevation_min_m": 902,
+    "elevation_max_m": 918,
+    "mean_slope_deg": 1.4,
+    "max_gradient_pct": 2.3,
+    "profile": [
+      {
+        "distance_m": 0,
+        "elevation_m": 902
+      },
+      {
+        "distance_m": 2100,
+        "elevation_m": 911
+      },
+      {
+        "distance_m": 4200,
+        "elevation_m": 918
+      }
+    ],
+    "full_tank_level_m": null,
+    "buildings_inside_ftl": null,
+    "contours_url": null
+  },
+  "flow": null,
+  "gate": {
+    "passed": true,
+    "max_verdict": "Verified",
+    "checks": [
+      {
+        "name": "feature_width",
+        "passed": true,
+        "detail": "Feature is at least 20 m wide",
+        "value": 24,
+        "threshold": 20
+      },
+      {
+        "name": "cloud_cover",
+        "passed": true,
+        "detail": "Cloud cover is within the limit",
+        "value": 7.5,
+        "threshold": 30
+      }
+    ]
+  },
+  "verdict": {
+    "claim_id": "sample-road",
+    "value": "Partly visible",
+    "confidence": 0.7,
+    "summary": "Satellite evidence shows new surface on 1.1 km of the claimed 4.2 km.",
+    "reasons": [
+      "Change detected on part of the corridor"
+    ]
+  },
+  "narrative": "SAMPLE. Satellite evidence shows new surface on 1.1 km of the claimed 4.2 km.",
+  "rti_draft": "SAMPLE. Under the RTI Act 2005, please provide the completion certificate and measurement book for this work.",
+  "sources": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ],
+  "events": [
+    {
+      "run_id": "sample-road-run",
+      "seq": 1,
+      "timestamp": "2026-12-12T08:00:00Z",
+      "tool": "compute_change",
+      "status": "ok",
+      "args": {
+        "aoi_id": "sample-road-aoi"
+      },
+      "summary": "Compared before and after composites",
+      "duration_ms": 4200
+    }
+  ]
+}

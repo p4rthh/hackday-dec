@@ -1,0 +1,9 @@
+{
+  "claim_id": "sample-road",
+  "value": "Partly visible",
+  "confidence": 0.7,
+  "summary": "Satellite evidence shows new surface on 1.1 km of the claimed 4.2 km.",
+  "reasons": [
+    "Change detected on part of the corridor"
+  ]
+}

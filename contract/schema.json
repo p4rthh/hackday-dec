@@ -1,0 +1,920 @@
+{
+  "$defs": {
+    "AOI": {
+      "additionalProperties": false,
+      "description": "Area of interest: the site geometry that gets audited.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "bbox": {
+          "description": "west, south, east, north",
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox",
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "osm",
+            "user"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "width_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width M"
+        }
+      },
+      "required": [
+        "id",
+        "claim_id",
+        "name",
+        "geometry",
+        "bbox",
+        "origin",
+        "width_m"
+      ],
+      "title": "AOI",
+      "type": "object"
+    },
+    "AuditEvent": {
+      "additionalProperties": false,
+      "description": "One streamed tool call of the auditor agent.",
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "started",
+            "ok",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Args",
+          "type": "object"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "timestamp",
+        "tool",
+        "status",
+        "args",
+        "summary",
+        "duration_ms"
+      ],
+      "title": "AuditEvent",
+      "type": "object"
+    },
+    "ChangeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "aoi_id": {
+          "title": "Aoi Id",
+          "type": "string"
+        },
+        "before": {
+          "$ref": "#/$defs/Scene"
+        },
+        "after": {
+          "$ref": "#/$defs/Scene"
+        },
+        "changed_fraction": {
+          "title": "Changed Fraction",
+          "type": "number"
+        },
+        "changed_area_ha": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changed Area Ha"
+        },
+        "changed_length_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changed Length Km"
+        },
+        "metrics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Metric"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "gaps": {
+          "default": [],
+          "description": "Claimed parts that show no change",
+          "items": {
+            "$ref": "#/$defs/Geometry"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "water_area_series": {
+          "default": [],
+          "description": "Water spread in ha",
+          "items": {
+            "$ref": "#/$defs/TimePoint"
+          },
+          "title": "Water Area Series",
+          "type": "array"
+        },
+        "overlay_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overlay Url"
+        }
+      },
+      "required": [
+        "aoi_id",
+        "before",
+        "after",
+        "changed_fraction",
+        "changed_area_ha",
+        "changed_length_km",
+        "metrics",
+        "gaps",
+        "water_area_series",
+        "overlay_url"
+      ],
+      "title": "ChangeResult",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ClaimType"
+        },
+        "text": {
+          "description": "The claim as pasted by the user",
+          "title": "Text",
+          "type": "string"
+        },
+        "place": {
+          "title": "Place",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "completion_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion Date"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text",
+        "place",
+        "quantity",
+        "completion_date",
+        "sources"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimType": {
+      "enum": [
+        "road",
+        "lake_restoration",
+        "desilting",
+        "check_dam",
+        "drain"
+      ],
+      "title": "ClaimType",
+      "type": "string"
+    },
+    "Dossier": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "claim": {
+          "$ref": "#/$defs/Claim"
+        },
+        "aoi": {
+          "$ref": "#/$defs/AOI"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChangeResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "terrain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TerrainResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gate": {
+          "$ref": "#/$defs/GateResult"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "narrative": {
+          "title": "Narrative",
+          "type": "string"
+        },
+        "rti_draft": {
+          "title": "Rti Draft",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "events": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AuditEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "generated_at",
+        "claim",
+        "aoi",
+        "change",
+        "terrain",
+        "flow",
+        "gate",
+        "verdict",
+        "narrative",
+        "rti_draft",
+        "sources",
+        "events"
+      ],
+      "title": "Dossier",
+      "type": "object"
+    },
+    "FlowResult": {
+      "additionalProperties": false,
+      "properties": {
+        "aoi_id": {
+          "title": "Aoi Id",
+          "type": "string"
+        },
+        "catchment_area_ha": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catchment Area Ha"
+        },
+        "on_drainage_line": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Drainage Line"
+        },
+        "distance_to_drainage_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance To Drainage M"
+        },
+        "runs_downhill": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runs Downhill"
+        },
+        "uphill_length_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uphill Length M"
+        },
+        "profile": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProfilePoint"
+          },
+          "title": "Profile",
+          "type": "array"
+        },
+        "catchment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Geometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "aoi_id",
+        "catchment_area_ha",
+        "on_drainage_line",
+        "distance_to_drainage_m",
+        "runs_downhill",
+        "uphill_length_m",
+        "profile",
+        "catchment"
+      ],
+      "title": "FlowResult",
+      "type": "object"
+    },
+    "GateCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "feature_width",
+            "cloud_cover",
+            "recency",
+            "dem_resolution"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "name",
+        "passed",
+        "detail",
+        "value",
+        "threshold"
+      ],
+      "title": "GateCheck",
+      "type": "object"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "max_verdict": {
+          "$ref": "#/$defs/VerdictValue",
+          "description": "Strongest verdict the gate allows"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/GateCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "max_verdict",
+        "checks"
+      ],
+      "title": "GateResult",
+      "type": "object"
+    },
+    "Geometry": {
+      "additionalProperties": false,
+      "description": "GeoJSON geometry.",
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString",
+            "MultiLineString",
+            "Polygon",
+            "MultiPolygon"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "coordinates": {
+          "items": {},
+          "title": "Coordinates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "title": "Geometry",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "ProfilePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "distance_m": {
+          "title": "Distance M",
+          "type": "number"
+        },
+        "elevation_m": {
+          "title": "Elevation M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "distance_m",
+        "elevation_m"
+      ],
+      "title": "ProfilePoint",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "km",
+            "ha",
+            "m"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "description": "One before or after satellite composite.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "collection": {
+          "title": "Collection",
+          "type": "string"
+        },
+        "cloud_cover_pct": {
+          "title": "Cloud Cover Pct",
+          "type": "number"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Url"
+        }
+      },
+      "required": [
+        "date",
+        "collection",
+        "cloud_cover_pct",
+        "image_url"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "TerrainResult": {
+      "additionalProperties": false,
+      "properties": {
+        "aoi_id": {
+          "title": "Aoi Id",
+          "type": "string"
+        },
+        "dem": {
+          "title": "Dem",
+          "type": "string"
+        },
+        "resolution_m": {
+          "title": "Resolution M",
+          "type": "number"
+        },
+        "elevation_min_m": {
+          "title": "Elevation Min M",
+          "type": "number"
+        },
+        "elevation_max_m": {
+          "title": "Elevation Max M",
+          "type": "number"
+        },
+        "mean_slope_deg": {
+          "title": "Mean Slope Deg",
+          "type": "number"
+        },
+        "max_gradient_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Gradient Pct"
+        },
+        "profile": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProfilePoint"
+          },
+          "title": "Profile",
+          "type": "array"
+        },
+        "full_tank_level_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Tank Level M"
+        },
+        "buildings_inside_ftl": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Buildings Inside Ftl"
+        },
+        "contours_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contours Url"
+        }
+      },
+      "required": [
+        "aoi_id",
+        "dem",
+        "resolution_m",
+        "elevation_min_m",
+        "elevation_max_m",
+        "mean_slope_deg",
+        "max_gradient_pct",
+        "profile",
+        "full_tank_level_m",
+        "buildings_inside_ftl",
+        "contours_url"
+      ],
+      "title": "TerrainResult",
+      "type": "object"
+    },
+    "TimePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "date",
+        "value"
+      ],
+      "title": "TimePoint",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/VerdictValue"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "value",
+        "confidence",
+        "summary",
+        "reasons"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    },
+    "VerdictValue": {
+      "enum": [
+        "Verified",
+        "Partly visible",
+        "No evidence of change",
+        "Cannot tell from space"
+      ],
+      "title": "VerdictValue",
+      "type": "string"
+    }
+  },
+  "title": "GeoAudit contract"
+}

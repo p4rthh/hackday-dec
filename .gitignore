@@ -1,1 +1,13 @@
 .board/
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+*.egg-info/
+build/
+cache/
+.pytest_cache/
+.next/
+*.tsbuildinfo
