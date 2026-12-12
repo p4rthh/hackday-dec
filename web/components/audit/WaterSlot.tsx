@@ -8,6 +8,7 @@ import Check from "@/components/Check";
 import Profile from "@/components/Profile";
 import drainLine from "@/data/water/c103-line.json";
 import { apiUrl, checkService } from "@/lib/api";
+import { BUNDLE } from "@/lib/basemap";
 import { formatDate } from "@/lib/case";
 import { drain, lake, lakeFigures, type DrainResult, type LakeResult } from "@/lib/water";
 
@@ -84,8 +85,8 @@ function Lake() {
   const historic = metric("historic_water_extent") ?? lakeFigures.historic;
   const built = metric("new_built_up_proxy") ?? lakeFigures.builtProxy;
   const fresh = state === "fresh";
-  const scene = "/data/bellandur/after.png";
-  const overlay = fresh ? apiUrl(result.change.overlay_url) : "/data/bellandur/overlay.png";
+  const scene = `${BUNDLE}/img/bellandur-after.webp`;
+  const overlay = fresh ? apiUrl(result.change.overlay_url) : `${BUNDLE}/img/bellandur-overlay.png`;
 
   return (
     <>
@@ -119,8 +120,8 @@ function Lake() {
         {/* a live result is classified on black, so it is shown on its own */}
         <div className="classes">
           {/* eslint-disable @next/next/no-img-element */}
-          {!fresh && <img src={scene} alt="" />}
-          <img src={overlay} alt="Classified pixels around Bellandur Lake" />
+          {!fresh && <img src={scene} width={599} height={388} alt="" />}
+          <img src={overlay} width={599} height={388} alt="Classified pixels around Bellandur Lake" />
           {/* eslint-enable @next/next/no-img-element */}
         </div>
         <p className="legend">

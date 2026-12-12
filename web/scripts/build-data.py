@@ -31,7 +31,7 @@ def road() -> None:
     PUBLIC.joinpath("ganga").mkdir(parents=True, exist_ok=True)
     for name in ("before", "after"):
         Image.open(ROAD / f"{name}.png").convert("RGB").save(
-            PUBLIC / "ganga" / f"{name}.jpg", quality=88, optimize=True, progressive=True
+            PUBLIC / "ganga" / f"{name}.webp", quality=80, method=6
         )
 
 
@@ -43,7 +43,7 @@ def water() -> None:
     shutil.copyfile(WATER / "c103-drain" / "drain.geojson", target / "c103-line.json")
     PUBLIC.joinpath("bellandur").mkdir(parents=True, exist_ok=True)
     for name in ("before", "after"):
-        shutil.copyfile(WATER / "bellandur" / f"{name}.png", PUBLIC / "bellandur" / f"{name}.png")
+        Image.open(WATER / "bellandur" / f"{name}.png").save(PUBLIC / "bellandur" / f"{name}.webp", quality=80, method=6)
     # the classification is drawn on black; key that out so it can lie over the image
     classes = Image.open(WATER / "bellandur" / "overlay.png").convert("RGBA")
     classes.putdata([(r, g, b, 0 if max(r, g, b) < 16 else 255) for r, g, b, _ in classes.getdata()])

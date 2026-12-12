@@ -117,10 +117,10 @@ function partOf(path: number[][], t: number): number[][] {
 export async function addOverlays(map: MapLibreMap) {
   const [before, after, lakeBefore, lakeAfter, lakeClasses] = await Promise.all(
     [
-      `${BUNDLE}/img/ganga-before.jpg`,
-      `${BUNDLE}/img/ganga-after.jpg`,
-      `${BUNDLE}/img/bellandur-before.png`,
-      `${BUNDLE}/img/bellandur-after.png`,
+      `${BUNDLE}/img/ganga-before.webp`,
+      `${BUNDLE}/img/ganga-after.webp`,
+      `${BUNDLE}/img/bellandur-before.webp`,
+      `${BUNDLE}/img/bellandur-after.webp`,
       `${BUNDLE}/img/bellandur-overlay.png`,
     ].map(load),
   );

@@ -28,7 +28,21 @@ export function holdLastFrame(map: MapLibreMap, over: HTMLCanvasElement) {
   const context = over.getContext("2d")!;
   let kept = 0;
   let holding = false;
+  let frozen = false;
+
+  const copy = (scale: number) => {
+    const source = map.getCanvas();
+    const width = Math.round(source.width / scale);
+    const height = Math.round(source.height / scale);
+    if (over.width !== width || over.height !== height) {
+      over.width = width;
+      over.height = height;
+    } else context.clearRect(0, 0, width, height);
+    context.drawImage(source, 0, 0, width, height);
+  };
+
   map.on("render", () => {
+    if (frozen) return;
     const ready = drawn(map);
     if (ready && !holding) {
       // a copy a few times a second is enough to fall back on
@@ -36,14 +50,7 @@ export function holdLastFrame(map: MapLibreMap, over: HTMLCanvasElement) {
       if (now - kept < 300) return;
       kept = now;
       // at CSS resolution: it is only up for a moment, and a retina copy costs four times as much
-      const source = map.getCanvas();
-      const width = Math.round(source.width / devicePixelRatio);
-      const height = Math.round(source.height / devicePixelRatio);
-      if (over.width !== width || over.height !== height) {
-        over.width = width;
-        over.height = height;
-      } else context.clearRect(0, 0, width, height);
-      context.drawImage(source, 0, 0, width, height);
+      copy(devicePixelRatio);
     } else if (ready) {
       holding = false;
       over.removeAttribute("data-on");
@@ -52,4 +59,23 @@ export function holdLastFrame(map: MapLibreMap, over: HTMLCanvasElement) {
       over.dataset.on = "";
     }
   });
+
+  return {
+    /** Puts up a full-resolution still of what is on screen, whatever the map draws next. */
+    freeze: () =>
+      new Promise<void>((resolve) => {
+        map.once("render", () => {
+          copy(1);
+          frozen = true;
+          over.dataset.on = "";
+          resolve();
+        });
+        map.triggerRepaint();
+      }),
+    release() {
+      frozen = false;
+      holding = false;
+      over.removeAttribute("data-on");
+    },
+  };
 }
