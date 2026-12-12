@@ -12,18 +12,22 @@ from typing import Callable, Literal
 
 from fastapi import Request
 
-QuotaKind = Literal["audit", "hunter", "claim"]
+QuotaKind = Literal["audit", "hunter", "claim", "raster"]
 
 DEFAULT_DAILY_CAP = 40
 DEFAULT_AUDIT_PER_HOUR = 3
 DEFAULT_HUNTER_PER_HOUR = 2
 DEFAULT_CLAIM_PER_HOUR = 6
+DEFAULT_RASTER_PER_HOUR = 3
+DEFAULT_TRUSTED_HOPS = 1
+DEFAULT_MAX_IN_FLIGHT = 2
 DEFAULT_RUN_TIMEOUT_S = 90.0
+DEFAULT_HUNT_DEADLINE_S = 75.0
 DEFAULT_GEMINI_TIMEOUT_S = 30.0
 _WINDOW_S = 3600.0
 _MAX_BUCKETS = 10_000
 
-_API_KEY_RE = re.compile(r"AIza[0-9A-Za-z_-]{10,}")
+_API_KEY_RE = re.compile(r"(?:AIza[0-9A-Za-z_-]{10,}|AQ\.[0-9A-Za-z_-]{20,})")
 _QUERY_KEY_RE = re.compile(r"([?&]key=)[^&\s\"']+", re.I)
 
 
@@ -78,8 +82,24 @@ def claim_per_hour() -> int:
     return _env_int("GEOAUDIT_LIVE_CLAIM_PER_HOUR", DEFAULT_CLAIM_PER_HOUR)
 
 
+def raster_per_hour() -> int:
+    return _env_int("GEOAUDIT_LIVE_RASTER_PER_HOUR", DEFAULT_RASTER_PER_HOUR)
+
+
+def trusted_hops() -> int:
+    return _env_int("GEOAUDIT_TRUSTED_HOPS", DEFAULT_TRUSTED_HOPS)
+
+
+def max_in_flight() -> int:
+    return max(1, _env_int("GEOAUDIT_LIVE_MAX_IN_FLIGHT", DEFAULT_MAX_IN_FLIGHT))
+
+
 def run_timeout_s() -> float:
     return _env_float("GEOAUDIT_LIVE_TIMEOUT_S", DEFAULT_RUN_TIMEOUT_S)
+
+
+def hunt_deadline_s() -> float:
+    return _env_float("GEOAUDIT_HUNT_DEADLINE_S", DEFAULT_HUNT_DEADLINE_S)
 
 
 def gemini_timeout_s() -> float:
@@ -100,12 +120,15 @@ def redact_secrets(text: str) -> str:
 
 
 def client_ip(request: Request) -> str:
-    """Extract client IP using the first hop of X-Forwarded-For, falling back to peer host."""
+    """Extract client IP from the trusted-proxy end of X-Forwarded-For, falling back to peer host."""
+    hops_trusted = trusted_hops()
     forwarded = request.headers.get("x-forwarded-for") or ""
-    if forwarded:
-        first_hop = forwarded.split(",", 1)[0].strip()
-        if first_hop:
-            return first_hop
+    if hops_trusted > 0 and forwarded:
+        hops = [part.strip() for part in forwarded.split(",") if part.strip()]
+        if len(hops) >= hops_trusted:
+            return hops[-hops_trusted]
+        if hops and not (request.client and request.client.host):
+            return hops[0]
     if request.client and request.client.host:
         return request.client.host
     return "unknown"
@@ -187,6 +210,8 @@ class QuotaManager:
             return audit_per_hour()
         if kind == "hunter":
             return hunter_per_hour()
+        if kind == "raster":
+            return raster_per_hour()
         return claim_per_hour()
 
     def acquire(self, kind: QuotaKind, ip: str) -> tuple[Lease | None, str]:
@@ -199,6 +224,8 @@ class QuotaManager:
             self._rollover_day()
             if ip in self._in_flight:
                 return None, "concurrent_limit"
+            if len(self._in_flight) >= max_in_flight():
+                return None, "global_concurrent_limit"
             if self._used_today >= daily_cap():
                 return None, "daily_cap"
             capacity = self._capacity_for(kind)
@@ -211,8 +238,7 @@ class QuotaManager:
                 self._buckets[key] = bucket
             if not bucket.take(capacity=capacity, window_s=_WINDOW_S, now=now):
                 return None, "ip_rate_limit"
-            if kind in ("audit", "hunter"):
-                self._used_today += 1
+            self._used_today += 1
             self._in_flight.add(ip)
             return Lease(self, ip, kind), "ok"
 
