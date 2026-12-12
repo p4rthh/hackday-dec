@@ -16,7 +16,8 @@ from backend.agent import cases, claims, geometry, llm, tools
 from backend.agent.auditor import Run, run_audit
 from backend.agent.context import AuditContext
 from backend.agent.llm import Gemini
-from backend.contract import AOI, Claim, ClaimType, VerdictValue
+from backend.agent.registry import Registry, ToolSpec
+from backend.contract import AOI, Claim, ClaimType, Geometry, VerdictValue
 from backend.core import stac
 from backend.core.types import Composite, Grid
 from backend.dossier import pdf, store
@@ -150,6 +151,12 @@ def test_a_water_plugin_replaces_the_stub(lake, monkeypatch, tmp_path):
     assert dossier.terrain.buildings_inside_ftl == 7 and narrative in dossier.narrative
 
 
+def _offered_tools(client: FakeClient) -> list[str]:
+    agent_requests = [r for r in client.requests if r[2].tools and r[2].tools[0].function_declarations]
+    assert agent_requests
+    return [decl.name for decl in agent_requests[0][2].tools[0].function_declarations]
+
+
 def test_lake_audit_is_not_overwritten_by_compute_change(lake, monkeypatch, tmp_path):
     def lake_audit(aoi, claim, out_dir, url_prefix, before_window, after_window):
         out = Path(out_dir)
@@ -190,45 +197,51 @@ def test_lake_audit_is_not_overwritten_by_compute_change(lake, monkeypatch, tmp_
     monkeypatch.setitem(sys.modules, "fake_lake_tools", module)
     registry = tools.default_registry(plugins=False).load_plugins(["fake_lake_tools"])
 
-    # Reproduces the Bellandur sequence: lake_audit runs before compute_change.
+    # Lake claims offer lake_audit instead of compute_change and reject off-plan compute_change calls.
     plan = [("find_claim_sources", "get_geometry"), ("fetch_imagery",), ("lake_audit",), ("compute_change",)]
     client = FakeClient(
         plan=plan,
         narrative="Satellite evidence shows open water of 128.29 ha before and 6.56 ha after.",
     )
     dossier = audit(client, lake, registry=registry)
-    assert [e.status for e in dossier.events if e.tool in ("lake_audit", "compute_change") and e.status != "started"] == ["ok", "ok"]
+    assert _offered_tools(client) == ["find_claim_sources", "get_geometry", "fetch_imagery", "lake_audit"]
+    assert [e.status for e in dossier.events if e.tool in ("lake_audit", "compute_change") and e.status != "started"] == ["ok", "error"]
+    rejected = next(e for e in dossier.events if e.tool == "compute_change")
+    assert rejected.status == "error" and "not allowed" in rejected.summary.lower()
     assert [p.value for p in dossier.change.water_area_series] == [128.29, 6.56]
     assert [m.name for m in dossier.change.metrics] == ["historic_water_extent", "new_built_up_proxy"]
     assert "128.29 ha before, 6.56 ha after" in dossier.verdict.summary
     with Image.open(store.images(dossier)["overlay"]) as overlay:
         assert overlay.getpixel((0, 0)) == (10, 20, 30)
 
-    # Direct Run check: both tool results are preserved separately while ctx.change stays lake_audit's.
+    # Direct Run check: compute_change is rejected with an error AuditEvent while lake_audit succeeds.
     ctx = AuditContext(lake, Gemini(FakeClient(down=True), model="test-model"))
-    run = Run(ctx, registry, None)
+    seen = []
+    run = Run(ctx, registry, seen.append)
     run.call("get_geometry")
     run.call("lake_audit")
-    run.call("compute_change")
-    assert [p["value"] for p in run.results["lake_audit"]["change"]["water_area_series"]] == [128.29, 6.56]
-    assert run.results["compute_change"]["change"]["metrics"][0]["name"] == "water_area_before_ha"
+    rejected_result = run.call("compute_change")
+    assert "error" in rejected_result and "compute_change" not in run.results
+    assert any(e.tool == "compute_change" and e.status == "error" for e in seen)
     assert [p.value for p in ctx.change.water_area_series] == [128.29, 6.56]
 
-    # Fixed fallback plan runs lake_audit first and skips redundant compute_change.
+    # Fixed fallback plan runs lake_audit and never compute_change.
     fallback_claim = lake.model_copy(update={"id": "lake-fallback"})
     fallback = run_audit(fallback_claim, llm=Gemini(FakeClient(down=True), model="fallback-model"), registry=registry)
     assert any(e.tool == "gemini" and e.status == "error" for e in fallback.events)
     assert [p.value for p in fallback.change.water_area_series] == [128.29, 6.56]
     assert not any(e.tool == "compute_change" for e in fallback.events)
 
-    # Reverse order (compute_change then lake_audit) also ends with lake_audit authoritative.
-    reverse_claim = lake.model_copy(update={"id": "lake-reverse"})
+    # Off-plan compute_change before lake_audit (including for desilting) is rejected and still finishes with lake_audit.
+    desilting_claim = lake.model_copy(update={"id": "desilt-reverse", "type": ClaimType.DESILTING})
     reverse_client = FakeClient(plan=[("find_claim_sources", "get_geometry"), ("fetch_imagery",), ("compute_change",), ("lake_audit",)])
-    reverse = audit(reverse_client, reverse_claim, registry=registry)
+    reverse = audit(reverse_client, desilting_claim, registry=registry)
+    assert _offered_tools(reverse_client) == ["find_claim_sources", "get_geometry", "fetch_imagery", "lake_audit"]
+    assert any(e.tool == "compute_change" and e.status == "error" for e in reverse.events)
     assert [p.value for p in reverse.change.water_area_series] == [128.29, 6.56]
 
 
-def test_fetch_imagery_handles_drain_case_without_change(monkeypatch, tmp_path):
+def test_drain_and_check_dam_plans_exclude_imagery_and_compute_change(monkeypatch, tmp_path):
     root = Path(__file__).resolve().parents[2]
     c103_dir = root / "cases" / "water" / "c103-drain"
     c103_result = json.loads((c103_dir / "result.json").read_text(encoding="utf-8"))
@@ -259,28 +272,11 @@ def test_fetch_imagery_handles_drain_case_without_change(monkeypatch, tmp_path):
     (case_dir / "result.json").write_text(json.dumps(cached_result), encoding="utf-8")
     drain_case = cases.Case("c103-drain", case_dir, drain_claim)
 
-    # Direct fetch_imagery call on cached drain case without "change" skips cleanly with no STAC/errors.
-    ctx = AuditContext(drain_claim, Gemini(FakeClient(down=True), model="test-model"), case=drain_case)
-    seen = []
-    run = Run(ctx, tools.default_registry(plugins=False), seen.append)
-    run.call("get_geometry")
-    imagery_result = run.call("fetch_imagery")
-    assert imagery_result["skipped"] is True
-    imagery_ok = next(e for e in seen if e.tool == "fetch_imagery" and e.status == "ok")
-    assert "skip" in imagery_ok.summary.lower()
-    assert not any(e.status == "error" for e in seen)
-
-    # Full run_audit with cached drain case never errors on fetch_imagery or retries it twice.
-    def drain_composite(*args, **kwargs):
-        shape = (120, 90)
-        green = np.full(shape, 0.08, dtype="float32")
-        swir = np.full(shape, 0.2, dtype="float32")
-        bands = {"B02": green, "B03": green, "B04": green, "B08": swir, "B11": swir}
-        grid = Grid("EPSG:32643", (10.0, 0.0, 787800.0, 0.0, -10.0, 1433500.0), shape)
-        return Composite(bands, grid, ("2021-01-15", "2021-03-10"), [{"date": "2021-02-01"}], 0.0)
-
     monkeypatch.setattr(cases, "all_cases", lambda: [drain_case])
-    monkeypatch.setattr(stac, "fetch_composite", drain_composite)
+    monkeypatch.setattr(stac, "fetch_composite", lambda *a, **kw: pytest.fail("STAC should not be called for drain/check_dam"))
+    drain_aoi = AOI.model_validate(cached_result["aoi"])
+    monkeypatch.setattr(geometry, "locate", lambda c: (drain_aoi.model_copy(update={"claim_id": c.id}), "test drain"))
+    monkeypatch.setattr(geometry, "user_aoi", lambda c, g: drain_aoi.model_copy(update={"claim_id": c.id}))
 
     def flow_check(aoi, out_dir, url_prefix):
         return {"summary": "Surface DEM profile.", "flow": c103_result["flow"], "gate": c103_result["gate"]}
@@ -293,26 +289,113 @@ def test_fetch_imagery_handles_drain_case_without_change(monkeypatch, tmp_path):
     monkeypatch.setitem(sys.modules, "fake_drain_tools", module)
     registry = tools.default_registry(plugins=False).load_plugins(["fake_drain_tools"])
 
-    plan = [("find_claim_sources", "get_geometry"), ("fetch_imagery",), ("flow_check",), ("terrain_profile",)]
-    dossier = audit(FakeClient(plan=plan), drain_claim, registry=registry)
-    imagery_events = [e for e in dossier.events if e.tool == "fetch_imagery" and e.status != "started"]
-    assert len(imagery_events) == 1 and imagery_events[0].status == "ok"
-    assert "skip" in imagery_events[0].summary.lower()
-    assert not any(e.status == "error" for e in dossier.events)
-    assert dossier.verdict.value == VerdictValue.CANNOT_TELL
+    # Clean C103 drain run offers only drain-relevant tools and never calls fetch_imagery, compute_change, or look_at_images.
+    clean_client = FakeClient(
+        plan=[("find_claim_sources", "get_geometry"), ("flow_check",), ("terrain_profile",)],
+        narrative="Satellite evidence does not show whether this structure was built.",
+    )
+    clean = audit(clean_client, drain_claim, registry=registry)
+    assert _offered_tools(clean_client) == ["find_claim_sources", "get_geometry", "flow_check", "terrain_profile"]
+    assert "drain" in clean_client.requests[0][2].system_instruction.lower()
+    assert clean.change is None
+    assert not any(e.tool in ("fetch_imagery", "compute_change", "look_at_images") for e in clean.events)
+    assert not any(e.status == "error" for e in clean.events)
+    assert [e.tool for e in clean.events if e.status == "ok"] == [
+        "find_claim_sources", "get_geometry", "flow_check", "terrain_profile",
+        "decide_verdict", "write_narrative", "check_numbers",
+    ]
+    assert clean.verdict.value == VerdictValue.CANNOT_TELL
 
-    # Also handles result.json that lacks both "aoi" and "change" (as stored in cases/water/c103-drain/result.json).
+    # Gemini-down fallback for C103 drain also skips fetch_imagery/compute_change.
+    fallback = audit(FakeClient(down=True), drain_claim.model_copy(update={"id": "c103-fallback"}), registry=registry)
+    assert fallback.change is None
+    assert not any(e.tool in ("fetch_imagery", "compute_change", "look_at_images") for e in fallback.events)
+    assert fallback.verdict.value == VerdictValue.CANNOT_TELL
+
+    # Off-plan calls (fetch_imagery, compute_change) are rejected with error AuditEvents even if a custom registry
+    # leaves them registered for all claim types.
+    broad_registry = Registry([
+        ToolSpec("find_claim_sources", "Sources", tools.find_claim_sources),
+        ToolSpec("get_geometry", "Geometry", tools.get_geometry),
+        ToolSpec("fetch_imagery", "Imagery", lambda ctx: pytest.fail("fetch_imagery must not run")),
+        ToolSpec("compute_change", "Change", lambda ctx: pytest.fail("compute_change must not run")),
+        ToolSpec("flow_check", "Flow", flow_check, claim_types=(ClaimType.DRAIN, ClaimType.CHECK_DAM), external=True),
+        ToolSpec("terrain_profile", "Terrain", flow_check, claim_types=(ClaimType.DRAIN, ClaimType.CHECK_DAM), external=True),
+    ])
+    offplan_client = FakeClient(
+        plan=[("find_claim_sources", "get_geometry"), ("fetch_imagery", "compute_change"), ("flow_check", "terrain_profile")],
+        narrative="Satellite evidence does not show whether this structure was built.",
+    )
+    streamed = []
+    offplan = audit(offplan_client, drain_claim.model_copy(update={"id": "c103-offplan"}), registry=broad_registry, emit=streamed.append)
+    assert _offered_tools(offplan_client) == ["find_claim_sources", "get_geometry", "flow_check", "terrain_profile"]
+    assert offplan.change is None
+    for tool_name in ("fetch_imagery", "compute_change"):
+        ev = next(e for e in offplan.events if e.tool == tool_name)
+        assert ev.status == "error" and "not allowed" in ev.summary.lower()
+        assert ev in streamed
+    assert not any(e.tool == "look_at_images" for e in offplan.events)
+
+    # check_dam claims also filter out fetch_imagery/compute_change and reject off-plan calls with AuditEvents.
+    dam_claim = Claim(
+        id="dam-1",
+        type=ClaimType.CHECK_DAM,
+        text="Check dam on Arkavathi stream near Hessarghatta.",
+        place="Hessarghatta, Bengaluru",
+    )
+    dam_client = FakeClient(plan=[("find_claim_sources", "get_geometry"), ("fetch_imagery", "compute_change"), ("flow_check",)])
+    dam_dossier = audit(dam_client, dam_claim, geometry=Geometry(**drain_geo), registry=broad_registry)
+    assert _offered_tools(dam_client) == ["find_claim_sources", "get_geometry", "flow_check", "terrain_profile"]
+    assert dam_dossier.change is None
+    assert [e.status for e in dam_dossier.events if e.tool == "fetch_imagery"] == ["error"]
+    assert [e.status for e in dam_dossier.events if e.tool == "compute_change"] == ["error"]
+    assert not any(e.tool == "look_at_images" for e in dam_dossier.events)
+
+    # Also check check_dam against default_registry() (plugins=True): never offers fetch_imagery/compute_change.
+    dam_default_client = FakeClient(plan=[("find_claim_sources", "get_geometry"), ("fetch_imagery",), ("compute_change",)])
+    dam_default = run_audit(
+        dam_claim.model_copy(update={"id": "dam-default"}),
+        geometry=Geometry(**drain_geo),
+        llm=Gemini(dam_default_client, model="test-model"),
+        registry=tools.default_registry(),
+    )
+    offered_dam_default = _offered_tools(dam_default_client)
+    assert "fetch_imagery" not in offered_dam_default and "compute_change" not in offered_dam_default
+    assert [e.status for e in dam_default.events if e.tool == "fetch_imagery"] == ["error"]
+    assert [e.status for e in dam_default.events if e.tool == "compute_change"] == ["error"]
+    assert dam_default.change is None
+
+    # Low-level fetch_imagery helper still skips cleanly when invoked directly on a cached case without "change".
     no_aoi_dir = tmp_path / "c103-no-aoi"
     no_aoi_dir.mkdir()
     (no_aoi_dir / "result.json").write_text(json.dumps(c103_result), encoding="utf-8")
-    no_aoi_case = cases.Case("c103-no-aoi", no_aoi_dir, drain_claim)
-    monkeypatch.setattr(geometry, "user_aoi", lambda c, g: AOI.model_validate(cached_result["aoi"]))
     ctx2 = AuditContext(drain_claim, Gemini(FakeClient(down=True), model="test-model"))
-    ctx2.case = no_aoi_case
-    ctx2.geometry = cached_result["aoi"]["geometry"]
-    run2 = Run(ctx2, registry, None)
-    run2.call("get_geometry")
-    assert run2.call("fetch_imagery")["skipped"] is True
+    ctx2.case = cases.Case("c103-no-aoi", no_aoi_dir, drain_claim)
+    assert tools.fetch_imagery(ctx2)["skipped"] is True
+
+
+def test_claim_type_tool_filtering_across_default_registry(lake):
+    registry = tools.default_registry()
+    assert list(registry.for_claim(ClaimType.ROAD)) == ["find_claim_sources", "get_geometry", "fetch_imagery", "road_corridor"]
+    assert list(registry.for_claim(ClaimType.LAKE_RESTORATION)) == ["find_claim_sources", "get_geometry", "fetch_imagery", "lake_audit"]
+    assert list(registry.for_claim(ClaimType.DESILTING)) == ["find_claim_sources", "get_geometry", "fetch_imagery", "lake_audit"]
+    assert list(registry.for_claim(ClaimType.DRAIN)) == ["find_claim_sources", "get_geometry", "flow_check", "terrain_profile"]
+    check_dam_tools = set(registry.for_claim(ClaimType.CHECK_DAM))
+    assert "fetch_imagery" not in check_dam_tools and "compute_change" not in check_dam_tools
+
+    # Default registry (with real water plugin loaded) also rejects off-plan compute_change for lake claims.
+    seen = []
+    lake_run = Run(AuditContext(lake, Gemini(FakeClient(down=True), model="test-model")), registry, seen.append)
+    assert "compute_change" not in lake_run.specs
+    assert "error" in lake_run.call("compute_change")
+    assert [e.status for e in seen if e.tool == "compute_change"] == ["error"]
+
+    # Road claims reject off-plan water tools with an AuditEvent.
+    road_client = FakeClient(plan=[("find_claim_sources", "get_geometry"), ("lake_audit",), ("fetch_imagery",), ("road_corridor",)])
+    dossier = run_audit(cases.get(ROAD).claim, llm=Gemini(road_client, model="test-model"), registry=registry)
+    assert _offered_tools(road_client) == ["find_claim_sources", "get_geometry", "fetch_imagery", "road_corridor"]
+    assert [e.status for e in dossier.events if e.tool == "lake_audit"] == ["error"]
+    assert dossier.verdict.value == VerdictValue.VERIFIED
 
 
 def test_gemini_503_and_5xx_retry_with_backoff_then_fallback(monkeypatch):
