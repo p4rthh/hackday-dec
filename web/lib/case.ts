@@ -52,6 +52,9 @@ export const TOOL_LABELS: Record<string, string> = {
   look_at_images: "Gemini looks at the images",
   write_narrative: "Gemini drafts the findings",
   check_numbers: "Code checks every number",
+  lake_audit: "Measure the water",
+  flow_check: "Check the drain",
+  terrain_profile: "Sample the ground",
 };
 
 export function formatDate(iso: string): string {
