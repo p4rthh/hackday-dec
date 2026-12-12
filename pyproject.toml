@@ -16,6 +16,8 @@ dependencies = [
     "rasterio",
     "numpy<2.4",  # pysheds 0.5 calls np.in1d, removed in 2.4
     "shapely",
+    "pyproj",
+    "pillow",
     "pysheds",
     "scikit-image",
     "google-genai",
