@@ -1,0 +1,1153 @@
+{
+ "id": "audit-539b866fdd8b",
+ "generated_at": "2026-12-12T06:39:51.688279Z",
+ "claim": {
+  "id": "ganga-expressway",
+  "type": "road",
+  "text": "CM Yogi Adityanath, October 2025 review: the 594 km Ganga Expressway from Meerut to Prayagraj is to be completed by December 2025",
+  "place": "Hardoi district, Uttar Pradesh",
+  "quantity": null,
+  "completion_date": "2025-12-31",
+  "sources": [
+   {
+    "title": "Swarajya, 30 Oct 2025: December 2025 deadline set for the Ganga Expressway",
+    "url": "https://swarajyamag.com/news-brief/yogi-adityanath-sets-december-2025-deadline-for-completion-of-ganga-expressway-construction"
+   },
+   {
+    "title": "News On AIR, 29 Apr 2026: PM inaugurates 594-km Ganga Expressway",
+    "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+   }
+  ]
+ },
+ "aoi": {
+  "id": "ganga-expressway-hardoi",
+  "claim_id": "ganga-expressway",
+  "name": "Ganga Expressway, 5 km sample near Hardoi",
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     80.1110784,
+     27.0663359
+    ],
+    [
+     80.1114561,
+     27.0657958
+    ],
+    [
+     80.1119559,
+     27.0650646
+    ],
+    [
+     80.1123233,
+     27.0645162
+    ],
+    [
+     80.1126858,
+     27.0639654
+    ],
+    [
+     80.1130439,
+     27.0634118
+    ],
+    [
+     80.1241105,
+     27.0458375
+    ],
+    [
+     80.1244349,
+     27.0453223
+    ],
+    [
+     80.1267236,
+     27.0416873
+    ],
+    [
+     80.126828,
+     27.0415216
+    ],
+    [
+     80.1274635,
+     27.0405332
+    ],
+    [
+     80.128108,
+     27.0395493
+    ],
+    [
+     80.1287213,
+     27.0386296
+    ],
+    [
+     80.1293425,
+     27.0377141
+    ],
+    [
+     80.1299716,
+     27.0368028
+    ],
+    [
+     80.1305857,
+     27.035928
+    ],
+    [
+     80.1306098,
+     27.0358937
+    ],
+    [
+     80.1315452,
+     27.034527
+    ],
+    [
+     80.1348786,
+     27.0296568
+    ],
+    [
+     80.1354185,
+     27.0288771
+    ],
+    [
+     80.1354844,
+     27.0287819
+    ],
+    [
+     80.1364745,
+     27.027352
+    ]
+   ]
+  },
+  "bbox": [
+   80.1110784,
+   27.027352,
+   80.1364745,
+   27.0663359
+  ],
+  "origin": "osm",
+  "width_m": 22.5
+ },
+ "change": {
+  "aoi_id": "ganga-expressway-hardoi",
+  "before": {
+   "date": "2021-03-02",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/cases/ganga-expressway-hardoi/before.png"
+  },
+  "after": {
+   "date": "2026-03-06",
+   "collection": "sentinel-2-l2a",
+   "cloud_cover_pct": 0.0,
+   "image_url": "/roads/files/cases/ganga-expressway-hardoi/after.png"
+  },
+  "changed_fraction": 1.0,
+  "changed_area_ha": 12.89,
+  "changed_length_km": 5.0,
+  "metrics": [
+   {
+    "name": "claimed_length_km",
+    "value": 5.0,
+    "unit": "km"
+   },
+   {
+    "name": "audited_length_km",
+    "value": 5.0,
+    "unit": "km"
+   },
+   {
+    "name": "changed_length_km",
+    "value": 5.0,
+    "unit": "km"
+   },
+   {
+    "name": "unchanged_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "inconclusive_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "unobserved_length_km",
+    "value": 0.0,
+    "unit": "km"
+   },
+   {
+    "name": "corridor_half_width_m",
+    "value": 15.0,
+    "unit": "m"
+   },
+   {
+    "name": "corridor_area_ha",
+    "value": 14.99,
+    "unit": "ha"
+   },
+   {
+    "name": "background_changed_fraction",
+    "value": 0.05,
+    "unit": "fraction"
+   },
+   {
+    "name": "background_segment_fraction",
+    "value": 0.03,
+    "unit": "fraction"
+   },
+   {
+    "name": "delta_ndbi",
+    "value": 0.4209,
+    "unit": "index"
+   },
+   {
+    "name": "delta_ndvi",
+    "value": -0.4763,
+    "unit": "index"
+   },
+   {
+    "name": "delta_brightness",
+    "value": 0.061,
+    "unit": "reflectance"
+   },
+   {
+    "name": "mean_gradient_pct",
+    "value": 0.32,
+    "unit": "%"
+   }
+  ],
+  "gaps": [],
+  "water_area_series": [],
+  "overlay_url": "/roads/files/cases/ganga-expressway-hardoi/overlay.png"
+ },
+ "terrain": {
+  "aoi_id": "ganga-expressway-hardoi",
+  "dem": "cop-dem-glo-30",
+  "resolution_m": 30.0,
+  "elevation_min_m": 130.6,
+  "elevation_max_m": 135.3,
+  "mean_slope_deg": 0.53,
+  "max_gradient_pct": 1.14,
+  "profile": [
+   {
+    "distance_m": 0.0,
+    "elevation_m": 135.13
+   },
+   {
+    "distance_m": 29.9,
+    "elevation_m": 135.1
+   },
+   {
+    "distance_m": 59.9,
+    "elevation_m": 135.09
+   },
+   {
+    "distance_m": 89.8,
+    "elevation_m": 135.05
+   },
+   {
+    "distance_m": 119.8,
+    "elevation_m": 134.95
+   },
+   {
+    "distance_m": 149.7,
+    "elevation_m": 134.84
+   },
+   {
+    "distance_m": 179.6,
+    "elevation_m": 134.8
+   },
+   {
+    "distance_m": 209.6,
+    "elevation_m": 134.74
+   },
+   {
+    "distance_m": 239.5,
+    "elevation_m": 134.76
+   },
+   {
+    "distance_m": 269.5,
+    "elevation_m": 134.86
+   },
+   {
+    "distance_m": 299.4,
+    "elevation_m": 134.96
+   },
+   {
+    "distance_m": 329.3,
+    "elevation_m": 135.06
+   },
+   {
+    "distance_m": 359.3,
+    "elevation_m": 135.15
+   },
+   {
+    "distance_m": 389.2,
+    "elevation_m": 135.22
+   },
+   {
+    "distance_m": 419.2,
+    "elevation_m": 135.26
+   },
+   {
+    "distance_m": 449.1,
+    "elevation_m": 135.29
+   },
+   {
+    "distance_m": 479.0,
+    "elevation_m": 135.31
+   },
+   {
+    "distance_m": 509.0,
+    "elevation_m": 135.32
+   },
+   {
+    "distance_m": 538.9,
+    "elevation_m": 135.29
+   },
+   {
+    "distance_m": 568.9,
+    "elevation_m": 135.26
+   },
+   {
+    "distance_m": 598.8,
+    "elevation_m": 135.23
+   },
+   {
+    "distance_m": 628.7,
+    "elevation_m": 135.21
+   },
+   {
+    "distance_m": 658.7,
+    "elevation_m": 135.1
+   },
+   {
+    "distance_m": 688.6,
+    "elevation_m": 134.91
+   },
+   {
+    "distance_m": 718.6,
+    "elevation_m": 134.66
+   },
+   {
+    "distance_m": 748.5,
+    "elevation_m": 134.4
+   },
+   {
+    "distance_m": 778.4,
+    "elevation_m": 134.15
+   },
+   {
+    "distance_m": 808.4,
+    "elevation_m": 133.98
+   },
+   {
+    "distance_m": 838.3,
+    "elevation_m": 133.87
+   },
+   {
+    "distance_m": 868.3,
+    "elevation_m": 133.77
+   },
+   {
+    "distance_m": 898.2,
+    "elevation_m": 133.66
+   },
+   {
+    "distance_m": 928.1,
+    "elevation_m": 133.62
+   },
+   {
+    "distance_m": 958.1,
+    "elevation_m": 133.45
+   },
+   {
+    "distance_m": 988.0,
+    "elevation_m": 133.31
+   },
+   {
+    "distance_m": 1018.0,
+    "elevation_m": 133.2
+   },
+   {
+    "distance_m": 1047.9,
+    "elevation_m": 133.01
+   },
+   {
+    "distance_m": 1077.8,
+    "elevation_m": 132.74
+   },
+   {
+    "distance_m": 1107.8,
+    "elevation_m": 132.61
+   },
+   {
+    "distance_m": 1137.7,
+    "elevation_m": 132.46
+   },
+   {
+    "distance_m": 1167.7,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 1197.6,
+    "elevation_m": 132.21
+   },
+   {
+    "distance_m": 1227.5,
+    "elevation_m": 132.05
+   },
+   {
+    "distance_m": 1257.5,
+    "elevation_m": 131.84
+   },
+   {
+    "distance_m": 1287.4,
+    "elevation_m": 131.62
+   },
+   {
+    "distance_m": 1317.4,
+    "elevation_m": 131.41
+   },
+   {
+    "distance_m": 1347.3,
+    "elevation_m": 131.23
+   },
+   {
+    "distance_m": 1377.2,
+    "elevation_m": 131.1
+   },
+   {
+    "distance_m": 1407.2,
+    "elevation_m": 130.98
+   },
+   {
+    "distance_m": 1437.1,
+    "elevation_m": 130.89
+   },
+   {
+    "distance_m": 1467.1,
+    "elevation_m": 130.81
+   },
+   {
+    "distance_m": 1497.0,
+    "elevation_m": 130.74
+   },
+   {
+    "distance_m": 1526.9,
+    "elevation_m": 130.69
+   },
+   {
+    "distance_m": 1556.9,
+    "elevation_m": 130.66
+   },
+   {
+    "distance_m": 1586.8,
+    "elevation_m": 130.62
+   },
+   {
+    "distance_m": 1616.8,
+    "elevation_m": 130.6
+   },
+   {
+    "distance_m": 1646.7,
+    "elevation_m": 130.65
+   },
+   {
+    "distance_m": 1676.6,
+    "elevation_m": 130.82
+   },
+   {
+    "distance_m": 1706.6,
+    "elevation_m": 131.12
+   },
+   {
+    "distance_m": 1736.5,
+    "elevation_m": 131.51
+   },
+   {
+    "distance_m": 1766.5,
+    "elevation_m": 131.98
+   },
+   {
+    "distance_m": 1796.4,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 1826.3,
+    "elevation_m": 133.08
+   },
+   {
+    "distance_m": 1856.3,
+    "elevation_m": 133.43
+   },
+   {
+    "distance_m": 1886.2,
+    "elevation_m": 133.74
+   },
+   {
+    "distance_m": 1916.2,
+    "elevation_m": 133.99
+   },
+   {
+    "distance_m": 1946.1,
+    "elevation_m": 134.03
+   },
+   {
+    "distance_m": 1976.0,
+    "elevation_m": 134.09
+   },
+   {
+    "distance_m": 2006.0,
+    "elevation_m": 134.19
+   },
+   {
+    "distance_m": 2035.9,
+    "elevation_m": 134.23
+   },
+   {
+    "distance_m": 2065.9,
+    "elevation_m": 134.2
+   },
+   {
+    "distance_m": 2095.8,
+    "elevation_m": 134.19
+   },
+   {
+    "distance_m": 2125.8,
+    "elevation_m": 134.15
+   },
+   {
+    "distance_m": 2155.7,
+    "elevation_m": 134.09
+   },
+   {
+    "distance_m": 2185.6,
+    "elevation_m": 134.06
+   },
+   {
+    "distance_m": 2215.6,
+    "elevation_m": 134.03
+   },
+   {
+    "distance_m": 2245.5,
+    "elevation_m": 133.94
+   },
+   {
+    "distance_m": 2275.5,
+    "elevation_m": 133.84
+   },
+   {
+    "distance_m": 2305.4,
+    "elevation_m": 133.75
+   },
+   {
+    "distance_m": 2335.3,
+    "elevation_m": 133.56
+   },
+   {
+    "distance_m": 2365.3,
+    "elevation_m": 133.35
+   },
+   {
+    "distance_m": 2395.2,
+    "elevation_m": 133.15
+   },
+   {
+    "distance_m": 2425.2,
+    "elevation_m": 132.98
+   },
+   {
+    "distance_m": 2455.1,
+    "elevation_m": 132.78
+   },
+   {
+    "distance_m": 2485.0,
+    "elevation_m": 132.62
+   },
+   {
+    "distance_m": 2515.0,
+    "elevation_m": 132.49
+   },
+   {
+    "distance_m": 2544.9,
+    "elevation_m": 132.45
+   },
+   {
+    "distance_m": 2574.9,
+    "elevation_m": 132.45
+   },
+   {
+    "distance_m": 2604.8,
+    "elevation_m": 132.58
+   },
+   {
+    "distance_m": 2634.7,
+    "elevation_m": 132.75
+   },
+   {
+    "distance_m": 2664.7,
+    "elevation_m": 132.83
+   },
+   {
+    "distance_m": 2694.6,
+    "elevation_m": 132.79
+   },
+   {
+    "distance_m": 2724.6,
+    "elevation_m": 132.71
+   },
+   {
+    "distance_m": 2754.5,
+    "elevation_m": 132.52
+   },
+   {
+    "distance_m": 2784.4,
+    "elevation_m": 132.34
+   },
+   {
+    "distance_m": 2814.4,
+    "elevation_m": 132.25
+   },
+   {
+    "distance_m": 2844.3,
+    "elevation_m": 132.22
+   },
+   {
+    "distance_m": 2874.3,
+    "elevation_m": 132.26
+   },
+   {
+    "distance_m": 2904.2,
+    "elevation_m": 132.32
+   },
+   {
+    "distance_m": 2934.1,
+    "elevation_m": 132.4
+   },
+   {
+    "distance_m": 2964.1,
+    "elevation_m": 132.53
+   },
+   {
+    "distance_m": 2994.0,
+    "elevation_m": 132.71
+   },
+   {
+    "distance_m": 3024.0,
+    "elevation_m": 132.9
+   },
+   {
+    "distance_m": 3053.9,
+    "elevation_m": 133.1
+   },
+   {
+    "distance_m": 3083.8,
+    "elevation_m": 133.35
+   },
+   {
+    "distance_m": 3113.8,
+    "elevation_m": 133.57
+   },
+   {
+    "distance_m": 3143.7,
+    "elevation_m": 133.78
+   },
+   {
+    "distance_m": 3173.7,
+    "elevation_m": 134.01
+   },
+   {
+    "distance_m": 3203.6,
+    "elevation_m": 134.24
+   },
+   {
+    "distance_m": 3233.5,
+    "elevation_m": 134.4
+   },
+   {
+    "distance_m": 3263.5,
+    "elevation_m": 134.51
+   },
+   {
+    "distance_m": 3293.4,
+    "elevation_m": 134.58
+   },
+   {
+    "distance_m": 3323.4,
+    "elevation_m": 134.55
+   },
+   {
+    "distance_m": 3353.3,
+    "elevation_m": 134.48
+   },
+   {
+    "distance_m": 3383.2,
+    "elevation_m": 134.42
+   },
+   {
+    "distance_m": 3413.2,
+    "elevation_m": 134.37
+   },
+   {
+    "distance_m": 3443.1,
+    "elevation_m": 134.32
+   },
+   {
+    "distance_m": 3473.1,
+    "elevation_m": 134.34
+   },
+   {
+    "distance_m": 3503.0,
+    "elevation_m": 134.35
+   },
+   {
+    "distance_m": 3532.9,
+    "elevation_m": 134.35
+   },
+   {
+    "distance_m": 3562.9,
+    "elevation_m": 134.32
+   },
+   {
+    "distance_m": 3592.8,
+    "elevation_m": 134.3
+   },
+   {
+    "distance_m": 3622.8,
+    "elevation_m": 134.23
+   },
+   {
+    "distance_m": 3652.7,
+    "elevation_m": 134.13
+   },
+   {
+    "distance_m": 3682.6,
+    "elevation_m": 134.08
+   },
+   {
+    "distance_m": 3712.6,
+    "elevation_m": 134.11
+   },
+   {
+    "distance_m": 3742.5,
+    "elevation_m": 134.21
+   },
+   {
+    "distance_m": 3772.5,
+    "elevation_m": 134.3
+   },
+   {
+    "distance_m": 3802.4,
+    "elevation_m": 134.38
+   },
+   {
+    "distance_m": 3832.3,
+    "elevation_m": 134.48
+   },
+   {
+    "distance_m": 3862.3,
+    "elevation_m": 134.59
+   },
+   {
+    "distance_m": 3892.2,
+    "elevation_m": 134.69
+   },
+   {
+    "distance_m": 3922.2,
+    "elevation_m": 134.85
+   },
+   {
+    "distance_m": 3952.1,
+    "elevation_m": 135.04
+   },
+   {
+    "distance_m": 3982.0,
+    "elevation_m": 135.16
+   },
+   {
+    "distance_m": 4012.0,
+    "elevation_m": 135.18
+   },
+   {
+    "distance_m": 4041.9,
+    "elevation_m": 135.09
+   },
+   {
+    "distance_m": 4071.9,
+    "elevation_m": 134.89
+   },
+   {
+    "distance_m": 4101.8,
+    "elevation_m": 134.64
+   },
+   {
+    "distance_m": 4131.7,
+    "elevation_m": 134.37
+   },
+   {
+    "distance_m": 4161.7,
+    "elevation_m": 134.12
+   },
+   {
+    "distance_m": 4191.6,
+    "elevation_m": 133.91
+   },
+   {
+    "distance_m": 4221.6,
+    "elevation_m": 133.78
+   },
+   {
+    "distance_m": 4251.5,
+    "elevation_m": 133.66
+   },
+   {
+    "distance_m": 4281.4,
+    "elevation_m": 133.54
+   },
+   {
+    "distance_m": 4311.4,
+    "elevation_m": 133.44
+   },
+   {
+    "distance_m": 4341.3,
+    "elevation_m": 133.36
+   },
+   {
+    "distance_m": 4371.3,
+    "elevation_m": 133.27
+   },
+   {
+    "distance_m": 4401.2,
+    "elevation_m": 133.28
+   },
+   {
+    "distance_m": 4431.1,
+    "elevation_m": 133.33
+   },
+   {
+    "distance_m": 4461.1,
+    "elevation_m": 133.43
+   },
+   {
+    "distance_m": 4491.0,
+    "elevation_m": 133.6
+   },
+   {
+    "distance_m": 4521.0,
+    "elevation_m": 133.79
+   },
+   {
+    "distance_m": 4550.9,
+    "elevation_m": 133.91
+   },
+   {
+    "distance_m": 4580.8,
+    "elevation_m": 134.06
+   },
+   {
+    "distance_m": 4610.8,
+    "elevation_m": 134.15
+   },
+   {
+    "distance_m": 4640.7,
+    "elevation_m": 134.17
+   },
+   {
+    "distance_m": 4670.7,
+    "elevation_m": 134.18
+   },
+   {
+    "distance_m": 4700.6,
+    "elevation_m": 134.25
+   },
+   {
+    "distance_m": 4730.5,
+    "elevation_m": 134.69
+   },
+   {
+    "distance_m": 4760.5,
+    "elevation_m": 134.94
+   },
+   {
+    "distance_m": 4790.4,
+    "elevation_m": 135.1
+   },
+   {
+    "distance_m": 4820.4,
+    "elevation_m": 135.21
+   },
+   {
+    "distance_m": 4850.3,
+    "elevation_m": 135.26
+   },
+   {
+    "distance_m": 4880.2,
+    "elevation_m": 134.95
+   },
+   {
+    "distance_m": 4910.2,
+    "elevation_m": 134.81
+   },
+   {
+    "distance_m": 4940.1,
+    "elevation_m": 134.78
+   },
+   {
+    "distance_m": 4970.1,
+    "elevation_m": 134.77
+   },
+   {
+    "distance_m": 5000.0,
+    "elevation_m": 134.76
+   }
+  ],
+  "full_tank_level_m": null,
+  "buildings_inside_ftl": null,
+  "contours_url": null
+ },
+ "flow": null,
+ "gate": {
+  "passed": true,
+  "max_verdict": "Verified",
+  "checks": [
+   {
+    "name": "feature_width",
+    "passed": true,
+    "detail": "The feature is about 22.5 m wide; 10 m satellite pixels need at least 20 m.",
+    "value": 22.5,
+    "threshold": 20.0
+   },
+   {
+    "name": "cloud_cover",
+    "passed": true,
+    "detail": "0% of the area has no clear view; the limit is 30%.",
+    "value": 0.0,
+    "threshold": 30.0
+   },
+   {
+    "name": "recency",
+    "passed": true,
+    "detail": "The latest clear image is 65 days after the claimed completion; at least 60 days are needed.",
+    "value": 65.0,
+    "threshold": 60.0
+   }
+  ]
+ },
+ "verdict": {
+  "claim_id": "ganga-expressway",
+  "value": "Verified",
+  "confidence": 0.85,
+  "summary": "Satellite evidence shows new surface on 5 km of the 5 km audited.",
+  "reasons": [
+   "The claim states no length, so this covers only the line that was audited."
+  ]
+ },
+ "narrative": "Satellite evidence shows new surface on 5 km of the 5 km audited.\n\nThe claimed completion date for the road project in Hardoi district, Uttar Pradesh was 2025-12-31. Comparing imagery from 2021-03-02 to 2026-03-06, satellite evidence shows new surface on 5.0 km of the 5.0 km audited. The analysis detected 12.89 ha of changed area with 0 gaps without change. The verdict is Verified. The main limitation is that the claim states no length, so this covers only the line that was audited.\n\nVisual reading by Gemini, not a measurement: In the before image: Continuous agricultural fields across the diagonal corridor prior to construction. In the after image: Newly constructed dual-carriageway highway cutting northwest to southeast through agricultural land. In the before image: Farmland and rural tracks before interchange development. In the after image: Extensive ground disturbance and widening roadway corridor forming a major junction or interchange. In the overlay image: Linear green markers indicating detection of newly paved or built surface along the road corridor from km 0 to km 5.",
+ "rti_draft": "To: The Public Information Officer, [name of the department or implementing agency], Hardoi district, Uttar Pradesh\n\nSubject: Application under section 6(1) of the Right to Information Act, 2005\n\nSir/Madam,\n\nI request information about the following public work: \"CM Yogi Adityanath, October 2025 review: the 594 km Ganga Expressway from Meerut to Prayagraj is to be completed by December 2025\"\nLocation: Hardoi district, Uttar Pradesh (area between latitude 27.0274 to 27.0663, longitude 80.1111 to 80.1365), stated completion date 2025-12-31.\n\nSatellite imagery shows surface change consistent with this claim. It cannot show whether the work meets the sanctioned specifications, so the records below are requested. Satellite evidence shows new surface on 5 km of the 5 km audited. The images compared are Sentinel-2 scenes dated 2021-03-02 and 2026-03-06. This is a request for records, not an allegation.\n\nPlease provide certified copies of:\n1. The completion certificate of the work, with its date and the certifying officer.\n2. The measurement book entries for the work.\n3. The administrative and technical sanction, with the sanctioned length, area or depth.\n4. The work order, the name of the contractor and the payments made to date.\n5. The latitude and longitude of the start and end points, and any geo-tagged photographs.\n\nIf any of this information is held by another public authority, please transfer the application under section 6(3) and inform me. Please reply within 30 days as required by section 7(1). I enclose the application fee prescribed under the applicable RTI rules.\n\nName: [your name]\nAddress: [your address]\nDate: [date]\nSignature:\n",
+ "sources": [
+  {
+   "title": "Swarajya, 30 Oct 2025: December 2025 deadline set for the Ganga Expressway",
+   "url": "https://swarajyamag.com/news-brief/yogi-adityanath-sets-december-2025-deadline-for-completion-of-ganga-expressway-construction"
+  },
+  {
+   "title": "News On AIR, 29 Apr 2026: PM inaugurates 594-km Ganga Expressway",
+   "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+  }
+ ],
+ "events": [
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 1,
+   "timestamp": "2026-12-12T06:37:53.711074Z",
+   "tool": "find_claim_sources",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 2,
+   "timestamp": "2026-12-12T06:37:53.711123Z",
+   "tool": "find_claim_sources",
+   "status": "ok",
+   "args": {},
+   "summary": "2 source(s). Sources supplied with the claim.",
+   "duration_ms": 0
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 3,
+   "timestamp": "2026-12-12T06:37:53.713020Z",
+   "tool": "get_geometry",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 4,
+   "timestamp": "2026-12-12T06:37:53.715404Z",
+   "tool": "get_geometry",
+   "status": "ok",
+   "args": {},
+   "summary": "Site geometry from the cached case",
+   "duration_ms": 2
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 5,
+   "timestamp": "2026-12-12T06:38:04.381124Z",
+   "tool": "fetch_imagery",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 6,
+   "timestamp": "2026-12-12T06:38:04.382226Z",
+   "tool": "fetch_imagery",
+   "status": "ok",
+   "args": {},
+   "summary": "Cached Sentinel-2 composites: before 2021-03-02, after 2026-03-06",
+   "duration_ms": 1
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 7,
+   "timestamp": "2026-12-12T06:38:18.809780Z",
+   "tool": "road_corridor",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 8,
+   "timestamp": "2026-12-12T06:38:18.812554Z",
+   "tool": "road_corridor",
+   "status": "ok",
+   "args": {},
+   "summary": "New surface on 5.0 km; steepest gradient 1.14%",
+   "duration_ms": 2
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 9,
+   "timestamp": "2026-12-12T06:38:44.153961Z",
+   "tool": "decide_verdict",
+   "status": "ok",
+   "args": {},
+   "summary": "Verified: Satellite evidence shows new surface on 5 km of the 5 km audited.",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 10,
+   "timestamp": "2026-12-12T06:38:44.154028Z",
+   "tool": "look_at_images",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 11,
+   "timestamp": "2026-12-12T06:39:23.269585Z",
+   "tool": "look_at_images",
+   "status": "ok",
+   "args": {
+    "observations": [
+     {
+      "image": "before",
+      "description": "Continuous agricultural fields across the diagonal corridor prior to construction.",
+      "box_2d": [
+       0,
+       0,
+       360,
+       375
+      ]
+     },
+     {
+      "image": "after",
+      "description": "Newly constructed dual-carriageway highway cutting northwest to southeast through agricultural land.",
+      "box_2d": [
+       0,
+       0,
+       360,
+       375
+      ]
+     },
+     {
+      "image": "before",
+      "description": "Farmland and rural tracks before interchange development.",
+      "box_2d": [
+       680,
+       650,
+       1000,
+       980
+      ]
+     },
+     {
+      "image": "after",
+      "description": "Extensive ground disturbance and widening roadway corridor forming a major junction or interchange.",
+      "box_2d": [
+       680,
+       650,
+       1000,
+       980
+      ]
+     },
+     {
+      "image": "overlay",
+      "description": "Linear green markers indicating detection of newly paved or built surface along the road corridor from km 0 to km 5.",
+      "box_2d": [
+       75,
+       120,
+       925,
+       890
+      ]
+     }
+    ]
+   },
+   "summary": "Gemini described 5 visible feature(s)",
+   "duration_ms": 40608
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 12,
+   "timestamp": "2026-12-12T06:39:23.270138Z",
+   "tool": "write_narrative",
+   "status": "started",
+   "args": {},
+   "summary": "",
+   "duration_ms": null
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 13,
+   "timestamp": "2026-12-12T06:39:51.687178Z",
+   "tool": "write_narrative",
+   "status": "ok",
+   "args": {},
+   "summary": "Findings drafted",
+   "duration_ms": 29956
+  },
+  {
+   "run_id": "audit-539b866fdd8b",
+   "seq": 14,
+   "timestamp": "2026-12-12T06:39:51.688202Z",
+   "tool": "check_numbers",
+   "status": "ok",
+   "args": {
+    "flags": []
+   },
+   "summary": "Every figure matches a measurement",
+   "duration_ms": null
+  }
+ ]
+}

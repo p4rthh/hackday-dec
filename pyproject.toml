@@ -21,6 +21,7 @@ dependencies = [
     "pysheds",
     "scikit-image",
     "google-genai",
+    "fpdf2",
     "httpx",
     "python-dotenv",
     "pytest",
