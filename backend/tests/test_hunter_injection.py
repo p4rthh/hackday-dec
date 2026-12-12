@@ -16,12 +16,7 @@ from test_hunter import HunterGeminiClient, _fake_dossier, _fake_locate, _parse_
 FIXTURES = json.loads((Path(__file__).resolve().parents[2] / "cases/hunter/adversarial/articles.json").read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("article", [
-    pytest.param(article, marks=pytest.mark.xfail(
-        reason="Hunter accepts injected directive text as an unqueued candidate; owner fix pending", strict=True
-    )) if article["id"] == "delimiter_override" else article
-    for article in FIXTURES
-], ids=lambda article: article["id"])
+@pytest.mark.parametrize("article", FIXTURES, ids=lambda article: article["id"])
 def test_hostile_articles_do_not_produce_ungrounded_claims(article, monkeypatch, tmp_path):
     monkeypatch.setenv("GEOAUDIT_TEST", "1")
     monkeypatch.delenv("GEOAUDIT_DEMO", raising=False)
