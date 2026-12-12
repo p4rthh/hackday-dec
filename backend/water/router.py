@@ -4,11 +4,13 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
+import shapely
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from shapely.geometry import shape
 
+from backend.agent.geometry import NotLocated, validate_geometry
 from backend.contract import Geometry
 from backend.core.stac import cache_dir
 from backend.roads.corridor import to_utm
@@ -16,6 +18,7 @@ from .lakes import audit_lake
 from .flow import audit_drain
 
 router = APIRouter(prefix="/water", tags=["water"])
+MAX_VERTICES = 2000
 
 
 @router.get("")
@@ -38,17 +41,28 @@ class DrainRequest(BaseModel):
     buried: bool = False
 
 
+def _validate_water_geometry(geometry: Geometry, expected: tuple[str, ...], label: str):
+    if geometry.type not in expected:
+        allowed = " or ".join(expected)
+        raise HTTPException(422, f"{label} geometry must be a {allowed}")
+    try:
+        geom = shape(geometry.model_dump())
+        if geom.is_empty or not geom.is_valid or not geom.bounds:
+            raise ValueError(f"Invalid {label.lower()} geometry")
+        if shapely.count_coordinates(geom) > MAX_VERTICES:
+            raise ValueError(f"{label} geometry has too many vertices (max {MAX_VERTICES})")
+        validate_geometry(geometry)
+    except (NotLocated, ValueError, TypeError, IndexError, AttributeError) as error:
+        raise HTTPException(422, str(error)) from error
+    return geom
+
+
 @router.post("/flow/audit")
 def drain_audit(request: DrainRequest) -> dict:
-    if request.geometry.type != "LineString":
-        raise HTTPException(422, "Drain geometry must be a LineString")
+    line = _validate_water_geometry(request.geometry, ("LineString",), "Drain")
     try:
-        line = shape(request.geometry.model_dump())
-        if line.is_empty or not line.is_valid or line.length <= 0:
+        if line.length <= 0:
             raise ValueError("Drain line must have positive length")
-        west, south, east, north = line.bounds
-        if not (-180 <= west <= east <= 180 and -80 <= south <= north <= 84):
-            raise ValueError("Drain coordinates must be longitude and latitude")
         if to_utm(line)[0].length > 20000:
             raise ValueError("Drain line must be at most 20 km")
     except (ValueError, TypeError, IndexError) as error:
@@ -63,17 +77,10 @@ def drain_audit(request: DrainRequest) -> dict:
 
 @router.post("/lake/audit")
 def lake_audit(request: LakeRequest) -> dict:
-    if request.geometry.type not in ("Polygon", "MultiPolygon"):
-        raise HTTPException(422, "Lake geometry must be a Polygon or MultiPolygon")
-    try:
-        lake = shape(request.geometry.model_dump())
-        if lake.is_empty or not lake.is_valid or not lake.bounds:
-            raise ValueError("Invalid lake geometry")
-        west, south, east, north = lake.bounds
-        if not (-180 <= west < east <= 180 and -80 <= south < north <= 84):
-            raise ValueError("Lake coordinates must be longitude and latitude")
-    except (ValueError, TypeError, IndexError) as error:
-        raise HTTPException(422, str(error)) from error
+    lake = _validate_water_geometry(request.geometry, ("Polygon", "MultiPolygon"), "Lake")
+    west, south, east, north = lake.bounds
+    if not (west < east and south < north and lake.area > 0):
+        raise HTTPException(422, "Invalid lake geometry")
     if request.before[0] > request.before[1] or request.after[0] > request.after[1] or request.before[1] >= request.after[0]:
         raise HTTPException(422, "Date windows must be ordered and non-overlapping")
     slug = uuid.uuid4().hex[:12]
