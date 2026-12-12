@@ -1783,13 +1783,13 @@
    "date": "2022-10-25",
    "collection": "sentinel-2-l2a",
    "cloud_cover_pct": 0.0,
-   "image_url": "/roads/files/audits/audit-826bd1231554/before.png"
+   "image_url": "/water/files/cases/bellandur/before.png"
   },
   "after": {
    "date": "2026-11-23",
    "collection": "sentinel-2-l2a",
    "cloud_cover_pct": 0.0,
-   "image_url": "/roads/files/audits/audit-826bd1231554/after.png"
+   "image_url": "/water/files/cases/bellandur/after.png"
   },
   "changed_fraction": 0.042559899117276166,
   "changed_area_ha": 9.450000000000001,
@@ -1822,7 +1822,7 @@
     "value": 6.5600000000000005
    }
   ],
-  "overlay_url": "/roads/files/audits/audit-826bd1231554/overlay.png"
+  "overlay_url": "/water/files/cases/bellandur/overlay.png"
  },
  "terrain": {
   "aoi_id": "bellandur",
