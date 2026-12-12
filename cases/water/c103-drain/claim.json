@@ -1,0 +1,9 @@
+{
+  "id": "c103-drain-profile",
+  "type": "drain",
+  "text": "Assess the terrain profile along the mapped C103 drain near Bellandur, Bengaluru.",
+  "place": "C103 drain near Bellandur, Bengaluru",
+  "quantity": null,
+  "completion_date": null,
+  "sources": [{"title": "OpenStreetMap C103 drain", "url": "https://www.openstreetmap.org/way/133882608"}]
+}

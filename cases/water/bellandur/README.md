@@ -1,7 +1,7 @@
 # Bellandur Lake satellite comparison
 
-This case compares Sentinel-2 L2A cloud-masked composites from January–February
-2021 and February–March 2024. The OSM boundary is relation
+This case compares Sentinel-2 L2A cloud-masked composites from October 2022 and
+November 2026. The OSM boundary is relation
 [19751547](https://www.openstreetmap.org/relation/19751547). Historic water is
 the JRC Global Surface Water maximum extent from 1984–2020, limited to a 300 m
 buffer around the mapped lake. The imagery and JRC data come from

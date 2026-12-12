@@ -1,7 +1,7 @@
 {
   "aoi": {
     "id": "bellandur",
-    "claim_id": "adhoc",
+    "claim_id": "bellandur-water-comparison",
     "name": "Bellandur Lake",
     "geometry": {
       "type": "MultiPolygon",
@@ -1764,19 +1764,19 @@
   "change": {
     "aoi_id": "bellandur",
     "before": {
-      "date": "2021-02-02",
+      "date": "2022-10-25",
       "collection": "sentinel-2-l2a",
       "cloud_cover_pct": 0.0,
       "image_url": "/water/files/cases/bellandur/before.png"
     },
     "after": {
-      "date": "2024-03-23",
+      "date": "2026-11-23",
       "collection": "sentinel-2-l2a",
       "cloud_cover_pct": 0.0,
       "image_url": "/water/files/cases/bellandur/after.png"
     },
-    "changed_fraction": 0.4033381581328026,
-    "changed_area_ha": 89.17,
+    "changed_fraction": 0.042559899117276166,
+    "changed_area_ha": 9.450000000000001,
     "changed_length_km": null,
     "metrics": [
       {
@@ -1786,24 +1786,24 @@
       },
       {
         "name": "observed_historic_extent_fraction",
-        "value": 0.9956764546928482,
+        "value": 1.0,
         "unit": "fraction"
       },
       {
         "name": "new_built_up_proxy",
-        "value": 89.17,
+        "value": 9.450000000000001,
         "unit": "ha"
       }
     ],
     "gaps": [],
     "water_area_series": [
       {
-        "date": "2021-02-02",
-        "value": 9.55
+        "date": "2022-10-25",
+        "value": 128.29
       },
       {
-        "date": "2024-03-23",
-        "value": 50.79
+        "date": "2026-11-23",
+        "value": 6.5600000000000005
       }
     ],
     "overlay_url": "/water/files/cases/bellandur/overlay.png"
@@ -1829,61 +1829,61 @@
         "name": "cloud_cover",
         "passed": true,
         "detail": "0% of the area has no clear view; the limit is 30%.",
-        "value": 0.4,
+        "value": 0.0,
         "threshold": 30.0
       }
     ]
   },
   "detail": {
     "historic_source": "JRC Global Surface Water maximum extent, 1984-2020, within 300 m of mapped lake",
-    "valid_fraction": 0.9956764546928482,
+    "valid_fraction": 1.0,
     "water_threshold": "MNDWI > 0",
     "built_proxy_threshold": "after NDBI > 0 and increase > 0.1",
     "limitations": "Two snapshots do not establish restoration or desilting. NDBI also responds to bare ground and changes in water or vegetation, so this is not confirmed construction or encroachment. The 300 m buffer may include other water. Areas cover jointly observed pixels only.",
     "before_scenes": [
       {
-        "id": "S2B_MSIL2A_20210118T051149_R019_T43PGQ_20210125T103159",
-        "date": "2021-01-18",
-        "scene_cloud_cover": 0.45,
-        "aoi_clear_fraction": 1.0,
-        "processing_baseline": "02.12"
+        "id": "S2A_MSIL2A_20221015T050801_R019_T43PGQ_20240723T143930",
+        "date": "2022-10-15",
+        "scene_cloud_cover": 62.64,
+        "aoi_clear_fraction": 0.793,
+        "processing_baseline": "05.10"
       },
       {
-        "id": "S2A_MSIL2A_20210123T051121_R019_T43PGQ_20210131T195702",
-        "date": "2021-01-23",
-        "scene_cloud_cover": 0.68,
-        "aoi_clear_fraction": 1.0,
-        "processing_baseline": "02.12"
+        "id": "S2B_MSIL2A_20221020T050829_R019_T43PGQ_20240721T233054",
+        "date": "2022-10-20",
+        "scene_cloud_cover": 52.41,
+        "aoi_clear_fraction": 0.703,
+        "processing_baseline": "05.10"
       },
       {
-        "id": "S2A_MSIL2A_20210202T051031_R019_T43PGQ_20210202T213753",
-        "date": "2021-02-02",
-        "scene_cloud_cover": 0.58,
-        "aoi_clear_fraction": 0.989,
-        "processing_baseline": "02.12"
+        "id": "S2A_MSIL2A_20221025T050901_R019_T43PGQ_20240724T102838",
+        "date": "2022-10-25",
+        "scene_cloud_cover": 0.02,
+        "aoi_clear_fraction": 1.0,
+        "processing_baseline": "05.10"
       }
     ],
     "after_scenes": [
       {
-        "id": "S2A_MSIL2A_20240207T051001_R019_T43PGQ_20240207T101743",
-        "date": "2024-02-07",
-        "scene_cloud_cover": 0.0,
+        "id": "S2B_MSIL2A_20261029T050929_R019_T43PGQ_20261029T105708",
+        "date": "2026-10-29",
+        "scene_cloud_cover": 0.02,
         "aoi_clear_fraction": 1.0,
-        "processing_baseline": "05.10"
+        "processing_baseline": "05.13"
       },
       {
-        "id": "S2B_MSIL2A_20240313T050649_R019_T43PGQ_20240313T171334",
-        "date": "2024-03-13",
-        "scene_cloud_cover": 0.0,
+        "id": "S2B_MSIL2A_20261118T051109_R019_T43PGQ_20261118T084845",
+        "date": "2026-11-18",
+        "scene_cloud_cover": 5.93,
         "aoi_clear_fraction": 1.0,
-        "processing_baseline": "05.10"
+        "processing_baseline": "05.13"
       },
       {
-        "id": "S2B_MSIL2A_20240323T050649_R019_T43PGQ_20240323T095105",
-        "date": "2024-03-23",
-        "scene_cloud_cover": 0.01,
+        "id": "S2C_MSIL2A_20261123T051121_R019_T43PGQ_20261123T095510",
+        "date": "2026-11-23",
+        "scene_cloud_cover": 0.0,
         "aoi_clear_fraction": 1.0,
-        "processing_baseline": "05.10"
+        "processing_baseline": "05.13"
       }
     ],
     "image_corners": [
