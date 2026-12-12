@@ -150,7 +150,11 @@ def search_scenes(aoi: BaseGeometry, window: tuple[str, str], max_cloud: float =
 def _single_tile(items: list, aoi: BaseGeometry) -> list:
     """Where one MGRS tile covers the whole AOI, drop the overlapping neighbours (half the download)."""
     covering = sorted(
-        {i.properties.get("s2:mgrs_tile") for i in items if shape(i.geometry).contains(aoi)}
+        {
+            tile
+            for i in items
+            if (tile := i.properties.get("s2:mgrs_tile")) and shape(i.geometry).contains(aoi)
+        }
     )
     if not covering:
         return items
