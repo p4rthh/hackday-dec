@@ -26,7 +26,6 @@ export default function Stage({ children }: { children: ReactNode }) {
   return (
     <div className="stage" ref={stage} data-beat={beat}>
       <MapScene visible={visible} />
-      <div className="veil" />
       <p className="map-credit">
         <a href="https://openfreemap.org" target="_blank" rel="noreferrer">
           OpenFreeMap

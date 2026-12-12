@@ -264,6 +264,14 @@ details p,
   height: 100%;
 }
 
+.map-layer > div {
+  transition: opacity 220ms var(--ease-out);
+}
+
+.map-frame[data-cut] .map-layer > div {
+  opacity: 0;
+}
+
 .map-over {
   pointer-events: none;
 }

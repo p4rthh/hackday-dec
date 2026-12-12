@@ -9,7 +9,8 @@ shadows, one warm colour for what does not add up.
   composes its subject into (`scene/camera.ts`), and copy sits on white cards in the space left over, moving
   from corner to corner between beats. Phones: heading, subject, cards, stacked.
 - Headlines sit straight on the map over a soft pool of white. Everything else sits on a card.
-- Satellite images are rounded tiles lying on the map, never a cut block or a wedge.
+- Satellite images lie flat with soft edges that melt into the basemap (`lib/feather.ts`). While one is
+  visible the camera looks straight down, on both pages: tilted, a rectangle reads as a wedge.
 - Desk: the map fills the screen; a 384 px panel floats on it; dates float along the bottom. Phones: map first.
 - One map subject per viewport. No eyebrows above headings, no card grids, no glass, gradient text or emoji.
 
@@ -36,8 +37,10 @@ with boundary lines removed. Nothing neon, nothing green-dominant. Satellite ima
 ## Motion
 
 - Curves: `--ease-out` `cubic-bezier(.23,1,.32,1)`, `--ease-in-out` `(.77,0,.175,1)`, `--ease-drawer` `(.32,.72,0,1)`.
-- Scroll is the timeline: one damped number drives the camera, so reversing is always continuous. Flights
-  keep the destination steady and pull back for long hops.
+- Scroll is the timeline: one damped number drives the camera, so reversing is always continuous. A move
+  keeps its destination steady and never zooms out to come back in: distant places (dossier to lake, and
+  between desk sites) cut behind a short fade.
+- Tiles for every beat and for the dive from the globe are fetched ahead (`lib/tiles.ts`).
 - One entrance per beat: headline words rise in turn, then each card arrives from its own edge. Exits are quick
   and together. Between beats there is no copy while the camera travels.
 - `prefers-reduced-motion`: one fixed shot per beat, no flights; CSS keeps opacity and colour only.

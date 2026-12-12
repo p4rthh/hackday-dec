@@ -90,13 +90,13 @@ function Lake() {
           {result.change.water_area_series.map((point) => (
             <div key={point.date}>
               <dt>{formatDate(point.date)}</dt>
-              <dd className="num">{point.value} ha</dd>
+              <dd className="num">{point.value.toFixed(2)} ha</dd>
               <span style={{ transform: `scaleX(${Math.min(1, point.value / historic)})` }} />
             </div>
           ))}
           <div data-kind="historic">
             <dt>Water at its widest, 1984 to 2020</dt>
-            <dd className="num">{historic} ha</dd>
+            <dd className="num">{historic.toFixed(2)} ha</dd>
             <span />
           </div>
         </dl>
@@ -104,7 +104,7 @@ function Lake() {
       </section>
       <section className="rail-part">
         <h2>
-          Possible built-up: <span className="num">{built} ha</span>
+          Possible built-up: <span className="num">{built.toFixed(2)} ha</span>
           <span className="tag">Unverified</span>
         </h2>
         <p className="muted">

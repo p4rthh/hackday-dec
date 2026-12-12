@@ -28,7 +28,7 @@ import Stage from "./Stage";
 
 /** How long each beat lasts, in viewport heights of scrolling. */
 const LENGTH: Record<Beat, number> = {
-  hero: 1.7,
+  hero: 2.4,
   claim: 1.9,
   compare: 2.1,
   audit: 3,
@@ -37,6 +37,9 @@ const LENGTH: Record<Beat, number> = {
   water: 2.2,
   drain: 1.6,
 };
+
+/** Scroll spent moving on to the next beat, where one screen height is not enough. */
+const HANDOFF: Partial<Record<Beat, number>> = { hero: 1.8 };
 
 const useShown = (beat: Beat) =>
   useStory(() => (reducedMotion() ? activeIndex() : shownIndex()) === beatIndex(beat), beat === "hero");
@@ -310,21 +313,21 @@ export default function Story() {
                   <div key={point.date}>
                     <dt>{formatDate(point.date)}</dt>
                     <dd className="num">
-                      {point.value}
+                      {point.value.toFixed(2)}
                       <small> ha</small>
                     </dd>
                   </div>
                 ))}
               </dl>
               <p className="fine">
-                Water has covered up to <span className="num">{lakeFigures.historic} ha</span> here since 1984. Two
+                Water has covered up to <span className="num">{lakeFigures.historic.toFixed(2)} ha</span> here since 1984. Two
                 snapshots do not establish restoration or desilting.
               </p>
             </div>
             <p className="b b-note card legend">
               <span className="key key-water">Water, later image</span>
               <span className="key key-signal">
-                Possible built-up, <span className="num">{lakeFigures.builtProxy} ha</span>, unverified
+                Possible built-up, <span className="num">{lakeFigures.builtProxy.toFixed(2)} ha</span>, unverified
               </span>
               <span className="key key-historic">Historic water</span>
             </p>
@@ -351,7 +354,13 @@ export default function Story() {
 
         <div className="tracks">
           {BEATS.map((beat) => (
-            <section key={beat} id={beat} data-beat-track style={{ "--length": LENGTH[beat] } as CSSProperties} />
+            <section
+              key={beat}
+              id={beat}
+              data-beat-track
+              data-handoff={HANDOFF[beat]}
+              style={{ "--length": LENGTH[beat] } as CSSProperties}
+            />
           ))}
         </div>
       </div>

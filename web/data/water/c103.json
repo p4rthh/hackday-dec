@@ -104,5 +104,43 @@
     "note": "A surface elevation model cannot reveal the elevation of a buried drain.",
     "uphill_segments": [],
     "profile_url": "/water/files/cases/c103-drain/profile.png"
+  },
+  "aoi": {
+    "id": "c103-drain",
+    "claim_id": "c103-drain-profile",
+    "name": "C103 drain",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          77.6556724,
+          12.9499179
+        ],
+        [
+          77.6558539,
+          12.9478666
+        ],
+        [
+          77.6559185,
+          12.9472083
+        ],
+        [
+          77.656215,
+          12.946724
+        ],
+        [
+          77.6569126,
+          12.9458062
+        ]
+      ]
+    },
+    "bbox": [
+      77.6556724,
+      12.9458062,
+      77.6569126,
+      12.9499179
+    ],
+    "origin": "osm",
+    "width_m": null
   }
 }

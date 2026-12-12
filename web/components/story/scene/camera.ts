@@ -20,7 +20,6 @@ const around = (points: number[][]): Bounds => [
 
 const ROAD = around(result.detail.image_corners);
 const LAKE = around(lake.detail.image_corners);
-const LAKE_CLOSE = lake.aoi.bbox as Bounds;
 const PIPE = around(DRAIN);
 
 interface Shot {
@@ -39,17 +38,23 @@ const shot = (bounds: Bounds | null, pitch: number, bearing: number, fill: numbe
   fill,
 });
 
-/** One move per beat: [start of the pinned part, end of it]. */
+/**
+ * One move per beat: [start of the pinned part, end of it]. Wherever a satellite image is
+ * on screen the camera looks straight down, so the image stays a window and not a wedge.
+ */
 const SHOTS: Record<Beat, [Shot, Shot]> = {
   hero: [shot(null, 0, 0, 1), shot(null, 0, 0, 1.14)],
-  claim: [shot(ROAD, 48, -28, 0.98), shot(ROAD, 40, -12, 1.04)],
-  compare: [shot(ROAD, 0, 0, 0.98), shot(ROAD, 0, 0, 1.04)],
-  audit: [shot(ROAD, 48, 22, 1.02), shot(ROAD, 56, 38, 1.08)],
-  verdict: [shot(ROAD, 38, -14, 0.98), shot(ROAD, 30, 0, 1.04)],
+  claim: [shot(ROAD, 0, 0, 0.94), shot(ROAD, 0, 0, 1.04)],
+  compare: [shot(ROAD, 0, 0, 1), shot(ROAD, 0, 0, 1.08)],
+  audit: [shot(ROAD, 0, 0, 1.02), shot(ROAD, 0, 0, 1.14)],
+  verdict: [shot(ROAD, 0, 0, 1), shot(ROAD, 0, 0, 1.06)],
   dossier: [shot(ROAD, 0, 0, 0.8), shot(ROAD, 0, 0, 0.8)],
-  water: [shot(LAKE, 30, -12, 1.04), shot(LAKE_CLOSE, 50, 10, 0.98)],
-  drain: [shot(PIPE, 56, 24, 0.82), shot(PIPE, 56, 52, 0.86)],
+  water: [shot(LAKE, 0, 0, 1), shot(LAKE, 0, 0, 1.14)],
+  drain: [shot(PIPE, 52, 24, 0.82), shot(PIPE, 56, 52, 0.86)],
 };
+
+/** Between these two the sites are far apart, so the scene cuts behind the veil instead of flying. */
+export const CUT = BEATS.indexOf("dossier");
 
 export interface Camera {
   lng: number;
@@ -89,46 +94,36 @@ function compose(view: Shot, slot: Slot, height: number): Camera {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** A flight from one camera to another that keeps the destination steady on screen. */
+/** One continuous move that keeps the destination steady on screen while zooming. */
 function fly(a: Camera, b: Camera, t: number): Camera {
   const dz = b.zoom - a.zoom;
-  const far = Math.hypot(b.lng - a.lng, b.lat - a.lat);
   let along = t;
-  let zoom = lerp(a.zoom, b.zoom, t);
-  if (far > 1 && Math.abs(dz) < 4) {
-    // a long hop between sites: pull back, cross, and come down again
-    zoom -= Math.max(0, Math.min(a.zoom, b.zoom) - 4.6) * Math.sin(Math.PI * t);
-    along = smooth(range(t, 0.22, 0.78));
-  } else if (dz > 0.5) {
-    along = (1 - 2 ** (-dz * t)) / (1 - 2 ** -dz);
-  } else if (dz < -0.5) {
-    along = 1 - (1 - 2 ** (dz * (1 - t))) / (1 - 2 ** dz);
-  }
+  if (dz > 0.5) along = (1 - 2 ** (-dz * t)) / (1 - 2 ** -dz);
+  else if (dz < -0.5) along = 1 - (1 - 2 ** (dz * (1 - t))) / (1 - 2 ** dz);
+  // stay flat until the image underneath has faded
+  const tilt = smooth(range(t, 0.45, 1));
   return {
     lng: lerp(a.lng, b.lng, along),
     lat: lerp(a.lat, b.lat, along),
-    zoom,
-    pitch: lerp(a.pitch, b.pitch, t),
-    bearing: lerp(a.bearing, b.bearing, t),
+    zoom: lerp(a.zoom, b.zoom, t),
+    pitch: lerp(a.pitch, b.pitch, tilt),
+    bearing: lerp(a.bearing, b.bearing, tilt),
     x: lerp(a.x, b.x, t),
     y: lerp(a.y, b.y, t),
   };
 }
 
 const mix = (a: Shot, b: Shot, t: number) =>
-  shot(a.bounds && b.bounds ? (t < 0.5 ? a.bounds : b.bounds) : a.bounds, lerp(a.pitch, b.pitch, t), lerp(a.bearing, b.bearing, t), lerp(a.fill, b.fill, t));
+  shot(a.bounds, lerp(a.pitch, b.pitch, t), lerp(a.bearing, b.bearing, t), lerp(a.fill, b.fill, t));
 
 /** The camera for beat `index`, `q` through its pinned part and `h` into the next. */
 export function cameraAt(index: number, q: number, h: number, width: number, height: number): Camera {
   const slot = (beat: Beat) => story.slots[beat] ?? { x: 0, y: 0, w: width, h: height };
   const beat = BEATS[index];
   const [from, to] = SHOTS[beat];
-  const eased = smooth(q);
-  // the lake shot changes what it frames, so fly between the two ends
-  const own =
-    from.bounds === to.bounds
-      ? compose(mix(from, to, eased), slot(beat), height)
-      : fly(compose(from, slot(beat), height), compose(to, slot(beat), height), eased);
   const next = BEATS[index + 1];
-  return next && h > 0 ? fly(own, compose(SHOTS[next][0], slot(next), height), smooth(h)) : own;
+  if (index === CUT && h >= 0.5) return compose(SHOTS[next][0], slot(next), height);
+  const own = compose(mix(from, to, smooth(q)), slot(beat), height);
+  if (index === CUT || !next || h <= 0) return own;
+  return fly(own, compose(SHOTS[next][0], slot(next), height), smooth(h));
 }

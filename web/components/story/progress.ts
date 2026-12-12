@@ -66,24 +66,29 @@ export const auditRows = (total: number) =>
 
 /** Each section is an empty stretch of scroll belonging to one beat. */
 export function trackScroll(sections: HTMLElement[]): () => void {
-  let frames: { top: number; pinned: number }[] = [];
+  let frames: { top: number; pinned: number; handoff: number }[] = [];
   let view = 1;
   const update = () => {
     const y = window.scrollY;
     let index = 0;
     for (let i = 0; i < frames.length; i++) if (y >= frames[i].top - 1) index = i;
-    const { top, pinned } = frames[index];
+    const { top, pinned, handoff } = frames[index];
     story.index = index;
     story.q = clamp01((y - top) / pinned);
-    story.h = index < frames.length - 1 ? clamp01((y - top - pinned) / view) : 0;
+    story.h = index < frames.length - 1 ? clamp01((y - top - pinned) / handoff) : 0;
     emit();
   };
   const measure = () => {
     view = window.innerHeight;
-    frames = sections.map((section) => ({
-      top: section.getBoundingClientRect().top + window.scrollY,
-      pinned: Math.max(section.offsetHeight - view, 1),
-    }));
+    frames = sections.map((section) => {
+      // some moves cover more ground and get more scroll (in screen heights)
+      const handoff = view * Number(section.dataset.handoff ?? 1);
+      return {
+        top: section.getBoundingClientRect().top + window.scrollY,
+        pinned: Math.max(section.offsetHeight - handoff, 1),
+        handoff,
+      };
+    });
     update();
   };
   const onScroll = () => {

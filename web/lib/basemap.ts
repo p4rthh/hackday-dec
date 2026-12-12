@@ -66,13 +66,15 @@ const BLANK: StyleSpecification = {
   layers: [{ id: "background", type: "background", paint: { "background-color": PALETTE.land } }],
 };
 
-export async function basemap({ globe = false } = {}): Promise<StyleSpecification> {
+/** `quiet` drops street names, whose placement is the costliest thing to redo while the camera moves. */
+export async function basemap({ globe = false, quiet = false } = {}): Promise<StyleSpecification> {
   let style = BLANK;
   try {
     const response = await fetch(STYLE, { signal: AbortSignal.timeout(8000) });
     const loaded = (await response.json()) as StyleSpecification;
     const layers = loaded.layers
       .filter((layer) => !/boundary|admin|shield|airport/.test(layer.id))
+      .filter((layer) => !(quiet && /highway-name/.test(layer.id)))
       .map(repaint);
     const labels = layers.findIndex((layer) => layer.type === "symbol");
     layers.splice(labels < 0 ? layers.length : labels, 0, BUILDINGS);

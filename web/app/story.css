@@ -42,11 +42,7 @@ body:has(.story) .bar {
   background: #eef1f5;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 500ms var(--ease-out);
-}
-
-.stage[data-beat="dossier"] .veil {
-  opacity: 0.88;
+  transition: opacity 260ms var(--ease-out);
 }
 
 .map-credit {

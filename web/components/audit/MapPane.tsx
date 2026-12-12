@@ -5,19 +5,36 @@ import { useEffect, useRef, useState } from "react";
 
 import { basemap, PALETTE } from "@/lib/basemap";
 import { formatDate } from "@/lib/case";
+import { featherMask, loadImage } from "@/lib/feather";
 
 import type { Site } from "./imagery";
 
 const LAYERS = ["area", "patch", "patch-edge", "outline-casing", "outline", "drain-casing", "drain", "imagery"];
 
+/** The satellite image, soft-edged, under the measured layers. */
+async function addImagery(map: MapLibreMap, site: Site, side: "before" | "after") {
+  const image = await loadImage(site.imagery![side]).catch(() => null);
+  // the site may have changed, or the map gone, while the image loaded
+  if (!image || map.getSource("imagery") || (map as { wanted?: string }).wanted !== site.imagery![side]) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext("2d")!;
+  context.drawImage(image, 0, 0);
+  context.globalCompositeOperation = "destination-in";
+  context.drawImage(featherMask(image.width, image.height), 0, 0);
+  map.addSource("imagery", { type: "canvas", canvas, coordinates: site.imagery!.corners, animate: false });
+  map.addLayer(
+    { id: "imagery", type: "raster", source: "imagery", paint: { "raster-fade-duration": 0 } },
+    map.getLayer("outline-casing") ? "outline-casing" : undefined,
+  );
+}
+
 function draw(map: MapLibreMap, site: Site, side: "before" | "after", measured: boolean) {
+  (map as { wanted?: string }).wanted = site.imagery?.[side];
   for (const id of LAYERS) if (map.getLayer(id)) map.removeLayer(id);
   for (const id of ["site", "imagery"]) if (map.getSource(id)) map.removeSource(id);
 
-  if (site.imagery) {
-    map.addSource("imagery", { type: "image", url: site.imagery[side], coordinates: site.imagery.corners });
-    map.addLayer({ id: "imagery", type: "raster", source: "imagery", paint: { "raster-fade-duration": 0 } });
-  }
   map.addSource("site", { type: "geojson", data: { type: "FeatureCollection", features: site.features } });
 
   const kind = (name: string) => ["==", ["get", "kind"], name] as ["==", ["get", string], string];
@@ -34,6 +51,7 @@ function draw(map: MapLibreMap, site: Site, side: "before" | "after", measured: 
   stroke("outline", "outline", PALETTE.accent, 2.2);
   stroke("drain-casing", "drain", "#ffffff", 11);
   stroke("drain", "drain", PALETTE.accent, 5.5);
+  if (site.imagery) void addImagery(map, site, side);
   if (side === "before" && site.imagery) return;
 
   stroke("area", "area", PALETTE.accent, 3);
@@ -95,12 +113,31 @@ export default function MapPane({ site, measured, inset }: { site: Site; measure
       ? { top: 16, bottom: 16, left: 16, right: 16 }
       : { top: 72, bottom: 88, left: inset + 40, right: 64 };
     const small = east - west < 0.005;
-    maps.current[0].fitBounds([west, south, east, north], {
-      padding,
-      duration: reduce ? 0 : 900,
-      pitch: small ? 45 : 0,
-      maxZoom: 16.5,
-    });
+    // satellite images are only ever seen from straight above; tilted, they read as a wedge
+    for (const map of maps.current) map.setMaxPitch(site.imagery ? 0 : 60);
+    const main = maps.current[0];
+    const bounds: [number, number, number, number] = [west, south, east, north];
+    const options = { padding, pitch: small && !site.imagery ? 45 : 0, maxZoom: 16.5 };
+    const view = main.getBounds();
+    // a far site: cut behind a fade rather than zooming out across the country and back in
+    const far = west > view.getEast() || east < view.getWest() || south > view.getNorth() || north < view.getSouth();
+    if (reduce || !far) {
+      main.fitBounds(bounds, { ...options, duration: reduce ? 0 : 700, linear: true });
+      return;
+    }
+    const node = frame.current!;
+    const show = () => delete node.dataset.cut;
+    let timer = window.setTimeout(() => {
+      main.fitBounds(bounds, { ...options, duration: 0 });
+      main.once("idle", show);
+      timer = window.setTimeout(show, 2000);
+    }, 180);
+    node.dataset.cut = "";
+    return () => {
+      window.clearTimeout(timer);
+      main.off("idle", show);
+      show();
+    };
   }, [ready, site.key, inset]);
 
   const drag = (clientX: number) => {
