@@ -6,12 +6,15 @@ The free tier allows very few requests a day, so an identical request never goes
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import re
 import time
 
 from google import genai
 from google.genai import errors, types
+
+from backend.core.quota import gemini_timeout_s, redact_secrets
 
 from . import config
 
@@ -47,7 +50,12 @@ class Gemini:
             key = config.api_key()
             if not key:
                 raise GeminiUnavailable("GEMINI_API_KEY is not set")
-            self._client = genai.Client(api_key=key)
+            params = inspect.signature(genai.Client).parameters
+            if "http_options" in params:
+                timeout_ms = max(1000, int(gemini_timeout_s() * 1000))
+                self._client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=timeout_ms))
+            else:
+                self._client = genai.Client(api_key=key)
         return self._client
 
     def generate(self, contents: list, cfg: types.GenerateContentConfig) -> types.GenerateContentResponse:
@@ -69,12 +77,14 @@ class Gemini:
             except errors.APIError as error:
                 wait = _retry_after(error, attempt)
                 if wait is None or attempt == 2:
-                    raise GeminiUnavailable(f"Gemini {error.code}: {str(error.message)[:200]}") from error
+                    msg = redact_secrets(f"Gemini {error.code}: {str(error.message)[:200]}")
+                    raise GeminiUnavailable(msg) from error
                 time.sleep(wait)
             except GeminiUnavailable:
                 raise
             except Exception as error:  # network failure, timeout
-                raise GeminiUnavailable(f"Gemini request failed: {type(error).__name__}") from error
+                msg = redact_secrets(f"Gemini request failed: {type(error).__name__}")
+                raise GeminiUnavailable(msg) from error
 
     def structured(self, parts: list, schema: type, system: str):
         """One request whose answer is validated against ``schema``."""
