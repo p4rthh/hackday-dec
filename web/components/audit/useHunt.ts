@@ -14,16 +14,18 @@ export interface Hunt {
   events: AuditEvent[];
   watchlist: Watchlist | null;
   error: string | null;
+  /** why the recorded scan is showing when a live one was asked for */
+  note: string | null;
 }
 
-const IDLE: Hunt = { status: "idle", source: null, region: "", events: [], watchlist: null, error: null };
+const IDLE: Hunt = { status: "idle", source: null, region: "", events: [], watchlist: null, error: null, note: null };
 
 export function useHunt() {
   const [hunt, setHunt] = useState<Hunt>(IDLE);
   const cancel = useRef<() => void>(() => {});
 
-  const example = useCallback((region: string) => {
-    setHunt({ ...IDLE, status: "running", source: "example", region });
+  const example = useCallback((region: string, note: string | null = null) => {
+    setHunt({ ...IDLE, status: "running", source: "example", region, note });
     const timers = EXAMPLE.events.map((event, i) =>
       window.setTimeout(() => setHunt((h) => ({ ...h, events: [...h.events, event] })), 350 * (i + 1)),
     );
@@ -47,7 +49,14 @@ export function useHunt() {
       const { up } = await checkService();
       if (abort.signal.aborted) return;
       if (!up) return example(region);
-      const fail = (error: string) => setHunt((h) => ({ ...h, status: "failed", error }));
+      const fail = (error: string) => {
+        // the recorded district falls back to its own scan; no other place is shown in its stead
+        if (region.toLowerCase() === EXAMPLE.region.toLowerCase()) {
+          abort.abort();
+          return example(region, "The live scan did not go through.");
+        }
+        setHunt((h) => ({ ...h, status: "failed", error }));
+      };
       try {
         const response = await fetch(apiUrl("/hunter/scan"), {
           method: "POST",
@@ -69,7 +78,9 @@ export function useHunt() {
         if (!response.body) return fail("The hunter service sent nothing back.");
         let finished = false;
         await readScan(response.body, {
-          event: (event) => setHunt((h) => ({ ...h, events: [...h.events, event] })),
+          event: (event) => {
+            if (!abort.signal.aborted) setHunt((h) => ({ ...h, events: [...h.events, event] }));
+          },
           watchlist: (watchlist) => {
             finished = true;
             setHunt((h) => ({ ...h, status: "done", watchlist }));

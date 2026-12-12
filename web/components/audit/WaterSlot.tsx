@@ -52,7 +52,7 @@ function RunAgain({ state, run, wait }: { state: Run; run: () => void; wait: str
             cached: "Showing the cached result of this case.",
             running: wait,
             fresh: "Measured just now by the audit service.",
-            failed: "The audit service did not answer, so the cached result stays on screen.",
+            failed: "The audit service could not measure this just now, so the cached result stays on screen.",
           }[state]
         }
       </p>

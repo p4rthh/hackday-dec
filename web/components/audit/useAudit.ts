@@ -84,12 +84,16 @@ export function useAudit() {
         stream?.close();
         setAudit((a) => ({ ...a, status: "failed", error }));
       };
-      const unanswered = "The audit service did not answer, so this is the recorded audit of this case.";
+      // a recorded case always has something true to show for itself; anything else does not
+      const recorded = (slug: string) => {
+        stream?.close();
+        replay(slug, "The live run did not go through, so this is the recorded audit of this case.");
+      };
 
       checkService().then(({ up }) => {
         if (cancelled) return;
         if (!up) {
-          if (cached) return replay(cached.slug, unanswered);
+          if (cached) return recorded(cached.slug);
           return fail("The audit service is asleep or unreachable. Try again in a minute, or pick a cached case.");
         }
         const params = new URLSearchParams("case" in query && cached ? { case: cached.slug } : query);
@@ -105,12 +109,15 @@ export function useAudit() {
           const dossier = JSON.parse((message as MessageEvent).data) as Dossier;
           setAudit((a) => ({ ...a, status: "done", dossier }));
         });
-        stream.addEventListener("failed", (message) => fail(JSON.parse((message as MessageEvent).data).message));
+        stream.addEventListener("failed", (message) => {
+          if (cached) return recorded(cached.slug);
+          fail(JSON.parse((message as MessageEvent).data).message);
+        });
         stream.onerror = () => {
+          if (cached) return recorded(cached.slug);
           if (received) return fail("The connection to the audit service dropped. Run the audit again.");
-          stream?.close();
-          if (cached) return replay(cached.slug, unanswered);
-          fail("The audit service did not take this claim. It may be in demo mode, which only audits recorded cases.");
+          // busy, over quota and demo mode all look the same to an event stream
+          fail("The audit service could not take this claim just now. Try again later, or pick a cached case.");
         };
       });
     },
