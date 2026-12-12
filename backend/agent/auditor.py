@@ -132,7 +132,7 @@ class Run:
         except Exception as error:  # reported to the model and the log, never fatal
             if not isinstance(error, (LookupError, ValueError)):
                 log.exception("Tool %s failed", name)
-            message = f"{error}"[:200] or type(error).__name__
+            message = redact_secrets(f"{error}")[:200] or type(error).__name__
             self.event(name, "error", message, args, started)
             return {"error": message}
         summary = result.get("summary", "")

@@ -5,6 +5,7 @@ from __future__ import annotations
 import email.utils
 import json
 import re
+import threading
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
@@ -113,7 +114,8 @@ def search_google_news(region: str, *, client: httpx.Client | None = None, limit
         max_bytes=SEARCH_MAX_BYTES,
         client=client,
     )
-    if "<!DOCTYPE" in response.text[:1024].upper() or "<!ENTITY" in response.text[:1024].upper():
+    upper_body = response.text.upper()
+    if "<!DOCTYPE" in upper_body or "<!ENTITY" in upper_body:
         raise FetchError("Blocked XML document with DOCTYPE/ENTITY declaration")
     try:
         root = ET.fromstring(response.text)
@@ -145,6 +147,7 @@ def search_and_fetch(
     *,
     client: httpx.Client | None = None,
     max_articles: int = MAX_ARTICLES,
+    cancel: threading.Event | None = None,
 ) -> tuple[list[SearchHit], list[FetchedArticle], list[str]]:
     """Query GDELT + Google News RSS, dedupe up to max_articles, and fetch HTML pages strictly."""
     clean_region = sanitize_region(region)
@@ -152,9 +155,11 @@ def search_and_fetch(
     raw_hits: list[SearchHit] = []
 
     for name, fn in (("GDELT", search_gdelt), ("Google News RSS", search_google_news)):
+        if cancel is not None and cancel.is_set():
+            raise TimeoutError("Claim Hunter scan cancelled after deadline")
         try:
             raw_hits.extend(fn(clean_region, client=client, limit=max_articles))
-        except FetchError as error:
+        except (FetchError, ValueError) as error:
             warnings.append(f"{name}: {error}")
 
     deduped: list[SearchHit] = []
@@ -162,7 +167,7 @@ def search_and_fetch(
     for hit in raw_hits:
         try:
             valid = validate_url(hit.url)
-        except FetchError:
+        except (FetchError, ValueError):
             continue
         if valid in seen_urls:
             continue
@@ -173,6 +178,8 @@ def search_and_fetch(
 
     articles: list[FetchedArticle] = []
     for hit in deduped:
+        if cancel is not None and cancel.is_set():
+            raise TimeoutError("Claim Hunter scan cancelled after deadline")
         try:
             page = fetch_html(hit.url, client=client)
             cleaned = clean_html(page.text)
@@ -189,7 +196,7 @@ def search_and_fetch(
                 continue
         except UnsafeURLError as error:
             warnings.append(f"Blocked {hit.url[:80]}: {error}")
-        except FetchError as error:
+        except (FetchError, ValueError) as error:
             if (
                 hit.provider == "google_news_rss"
                 and hit.url.startswith("https://news.google.com/")

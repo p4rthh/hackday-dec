@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import socket
+import time
 import urllib.parse
 from dataclasses import dataclass
 
@@ -71,7 +72,7 @@ def _check_hostname_and_dns(host: str, port: int = 443) -> None:
 
     try:
         infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
-    except socket.gaierror as error:
+    except (socket.gaierror, UnicodeError) as error:
         raise UnsafeURLError(f"DNS resolution failed for {host}") from error
 
     if not infos:
@@ -95,18 +96,18 @@ def validate_url(url: str) -> str:
     if not cleaned or any(ord(ch) < 32 or ch.isspace() for ch in cleaned):
         raise UnsafeURLError("URL contains whitespace or control characters")
 
-    parsed = urllib.parse.urlsplit(cleaned)
+    try:
+        parsed = urllib.parse.urlsplit(cleaned)
+        host = parsed.hostname
+        port = parsed.port
+    except (ValueError, UnicodeError) as error:
+        raise UnsafeURLError("Invalid URL syntax") from error
     if parsed.scheme.lower() != "https":
         raise UnsafeURLError(f"Only https URLs are allowed (got {parsed.scheme or 'none'})")
     if parsed.username is not None or parsed.password is not None:
         raise UnsafeURLError("Credentials in URLs are not allowed")
-    host = parsed.hostname
     if not host:
         raise UnsafeURLError("URL must include a hostname")
-    try:
-        port = parsed.port
-    except ValueError as error:
-        raise UnsafeURLError("Invalid port in URL") from error
     if port not in (None, 443):
         raise UnsafeURLError(f"Only standard HTTPS port 443 is allowed (got {port})")
 
@@ -141,6 +142,7 @@ def safe_fetch(
 
     owns_client = client is None
     session = client or httpx.Client(follow_redirects=False, timeout=timeout)
+    deadline = time.monotonic() + timeout
     try:
         for redirects in range(MAX_REDIRECTS + 1):
             current = validate_url(current)
@@ -176,6 +178,8 @@ def safe_fetch(
                     chunks: list[bytes] = []
                     total = 0
                     for chunk in response.iter_bytes():
+                        if time.monotonic() > deadline:
+                            raise FetchLimitError(f"Request timed out after {timeout}s")
                         if not chunk:
                             continue
                         total += len(chunk)

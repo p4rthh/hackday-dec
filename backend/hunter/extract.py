@@ -63,6 +63,11 @@ _SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 _MONTH_NAME = "|".join(sorted(MONTHS, key=len, reverse=True))
 _MONTH_YEAR_RE = re.compile(rf"\b({_MONTH_NAME})\s*,?\s*(\d{{4}})\b", re.I)
 _YEAR_RE = re.compile(r"\b(19\d{2}|20\d{2})\b")
+_COMPLETION_YEAR_RE = re.compile(
+    r"\b(?:completed|complete|completion|inaugurated|opened|finished|commissioned|built|deadline|target|by)\b"
+    r"(?:\s+(?:in|by|on|during|of))?\s+(19\d{2}|20\d{2})\b",
+    re.I,
+)
 
 _UNIT_ALIASES: dict[str, tuple[str, ...]] = {
     "km": ("km", "kms", "kilometre", "kilometres", "kilometer", "kilometers"),
@@ -225,9 +230,9 @@ def _grounded_date(completion_date: str | None, raw_date: str | None, window_tex
             if MONTHS[m.group(1).lower()] == parsed.month and int(m.group(2)) == parsed.year:
                 return True, parsed
 
-    # 5. Bare year (last day of year convention).
-    if parsed.month == 12 and parsed.day == 31:
-        if str(parsed.year) in _YEAR_RE.findall(window_text):
+    # 5. Bare year (last day of year convention): only when paired with raw_date and a completion word.
+    if parsed.month == 12 and parsed.day == 31 and raw_date and str(parsed.year) in raw_date:
+        if any(int(y) == parsed.year for y in _COMPLETION_YEAR_RE.findall(window_text)):
             return True, parsed
 
     return False, None

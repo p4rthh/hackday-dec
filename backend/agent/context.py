@@ -61,7 +61,8 @@ class AuditContext:
         self.case = case if case and case.result() and not (geometry or before or after) else None
         default_before, default_after = default_windows(claim.completion_date, today or dt.date.today())
         self.before_window, self.after_window = before or default_before, after or default_after
-        key = [claim.model_dump(mode="json", exclude={"sources"}), geometry and geometry.model_dump(),
+        exclude = {"sources"} if self.case is not None else set()
+        key = [claim.model_dump(mode="json", exclude=exclude), geometry and geometry.model_dump(),
                self.before_window, self.after_window]
         self.id = "audit-" + hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()[:12]
         self.sources = list(claim.sources)

@@ -44,14 +44,6 @@ def _find_known_recording(region: str) -> tuple[Path, Watchlist] | None:
         return None
 
 
-def _default_recording() -> tuple[Path, Watchlist]:
-    recordings = demo.list_recordings()
-    if not recordings:
-        raise LookupError("No recorded Claim Hunter scan is available")
-    _, folder, watchlist = recordings[0]
-    return folder, watchlist
-
-
 def _replay_fallback(
     emit,
     known: tuple[Path, Watchlist] | None,
@@ -59,7 +51,9 @@ def _replay_fallback(
     announce_quota: bool,
     start_seq: int = 1,
 ) -> Watchlist:
-    folder, watchlist = known or _default_recording()
+    if known is None:
+        raise LookupError("Live Claim Hunter scan is unavailable right now and no recorded scan exists for this region.")
+    folder, watchlist = known
     demo._hydrate_dossiers(folder, watchlist)
     replay_events(
         watchlist.events,
@@ -73,7 +67,7 @@ def _replay_fallback(
     return watchlist
 
 
-def _prepare(request: ScanRequest, client_ip: str = "unknown"):
+def _prepare(request: ScanRequest, client_ip: str = "unknown", cancel: threading.Event | None = None):
     if request.articles_override is not None and os.environ.get("GEOAUDIT_TEST") != "1":
         raise HTTPException(403, "articles_override is only allowed when GEOAUDIT_TEST=1")
 
@@ -113,6 +107,7 @@ def _prepare(request: ScanRequest, client_ip: str = "unknown"):
                     articles_override=overrides,
                     emit=tracked_emit,
                     raise_on_gemini_error=True,
+                    cancel=cancel,
                 )
             except GeminiUnavailable:
                 return _replay_fallback(
@@ -121,16 +116,20 @@ def _prepare(request: ScanRequest, client_ip: str = "unknown"):
                     announce_quota=(known is None),
                     start_seq=emitted + 1,
                 )
-            except (ValueError, PermissionError):
+            except (ValueError, PermissionError, TimeoutError):
                 raise
             except Exception as error:
-                log.error("Live Claim Hunter failed, falling back to recorded run: %s", redact_secrets(str(error)))
-                return _replay_fallback(
-                    tracked_emit,
-                    known,
-                    announce_quota=(known is None),
-                    start_seq=emitted + 1,
-                )
+                log.error("Live Claim Hunter failed: %s", redact_secrets(str(error)))
+                if known is not None:
+                    return _replay_fallback(
+                        tracked_emit,
+                        known,
+                        announce_quota=False,
+                        start_seq=emitted + 1,
+                    )
+                raise LookupError(
+                    "Live Claim Hunter scan is unavailable right now and no recorded scan exists for this region."
+                ) from error
             finally:
                 lease.release()
 
@@ -142,30 +141,33 @@ def _prepare(request: ScanRequest, client_ip: str = "unknown"):
         limit=request.limit,
         articles_override=overrides,
         emit=emit,
+        cancel=cancel,
     )
 
 
 @router.post("/scan")
 def post_scan(request: ScanRequest, http_request: Request) -> StreamingResponse:
     """Stream AuditEvents followed by the final Watchlist over SSE."""
-    runner = _prepare(request, quota.client_ip(http_request))
+    cancel = threading.Event()
+    runner = _prepare(request, quota.client_ip(http_request), cancel=cancel)
     live_mode = config.live_requested()
     known = getattr(runner, "_live_known", None)
     return StreamingResponse(
         stream_sse(
             runner,
             result_event="watchlist",
-            user_errors=(ValueError, PermissionError),
+            user_errors=(ValueError, PermissionError, LookupError),
             unexpected_message="The Claim Hunter scan failed unexpectedly",
             log=log,
             redact_fn=redact_secrets,
-            timeout_s=quota.run_timeout_s() if live_mode else None,
+            timeout_s=quota.hunt_deadline_s() if live_mode else None,
             on_timeout=(
                 (lambda emit, seq: _replay_fallback(emit, known, announce_quota=(known is None), start_seq=seq))
-                if live_mode
+                if live_mode and known is not None
                 else None
             ),
             timeout_message="The Claim Hunter scan timed out",
+            cancel=cancel,
         ),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},

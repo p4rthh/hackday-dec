@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import os
+import threading
 import time
 import urllib.parse
 from dataclasses import dataclass
@@ -26,6 +27,8 @@ from backend.contract import (
 
 from . import clean, extract, prefilter, score, search, store
 from .fetch import MAX_ARTICLES, FetchError
+
+MAX_WINDOWS = 8
 
 
 @dataclass(frozen=True)
@@ -54,8 +57,13 @@ def run_hunt(
     emit: Callable[[AuditEvent], None] | None = None,
     today: dt.date | None = None,
     raise_on_gemini_error: bool = False,
+    cancel: threading.Event | None = None,
 ) -> Watchlist:
     """Discover, validate, score, and queue top N checkable claims for a region."""
+    def check_cancelled() -> None:
+        if cancel is not None and cancel.is_set():
+            raise TimeoutError("Claim Hunter scan cancelled after deadline")
+
     active_locate = locate_fn if locate_fn is not None else geometry.locate
     active_audit = audit_fn if audit_fn is not None else auditor.run_audit
     clean_region = search.sanitize_region(region)
@@ -120,7 +128,9 @@ def run_hunt(
         t0 = time.monotonic()
         emit_event("search", "started", f"Searching GDELT and Google News RSS for '{clean_region}'", {"region": clean_region})
         try:
-            hits, fetched_articles, warnings = search.search_and_fetch(clean_region, client=http_client, max_articles=MAX_ARTICLES)
+            hits, fetched_articles, warnings = search.search_and_fetch(
+                clean_region, client=http_client, max_articles=MAX_ARTICLES, cancel=cancel
+            )
         except FetchError as error:
             emit_event("search", "error", str(error)[:200], started=t0)
             hits, fetched_articles, warnings = [], [], [str(error)]
@@ -160,6 +170,7 @@ def run_hunt(
                 continue
             seen_win_sigs.append((places_sig, qty_sig, tokens))
             windows.append(win)
+    windows = windows[:MAX_WINDOWS]
     emit_event(
         "filtered",
         "ok",
@@ -177,6 +188,7 @@ def run_hunt(
     rejected: list[RejectedClaim] = []
 
     for window in windows:
+        check_cancelled()
         try:
             result = extract.extract_from_window(window, gemini, seen_keys=seen_keys)
         except GeminiUnavailable as error:
@@ -207,6 +219,7 @@ def run_hunt(
     emit_event("scored", "started", f"Scoring checkability for {len(candidates)} candidate claim(s)")
     scored_pairs: list[tuple[WatchlistItem, tuple[float, float, float, float] | None]] = []
     for candidate in candidates:
+        check_cancelled()
         checkability, bbox = score.score_candidate(candidate, locate_fn=active_locate, today=today)
         scored_pairs.append(
             (
@@ -233,6 +246,7 @@ def run_hunt(
     # Step 7: Audit top N checkable claims via backend.agent.auditor (no article text passed!)
     queued_count = 0
     for idx, item in enumerate(items):
+        check_cancelled()
         if queued_count >= limit or not item.checkability.checkable:
             continue
         queued_count += 1
