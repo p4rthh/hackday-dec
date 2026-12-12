@@ -30,6 +30,7 @@ FIXTURES = Path(__file__).resolve().parents[2] / "contract" / "fixtures"
 ROAD = (ClaimType.ROAD,)
 LAKES = (ClaimType.LAKE_RESTORATION, ClaimType.DESILTING)
 FLOWS = (ClaimType.CHECK_DAM, ClaimType.DRAIN)
+IMAGERY = ROAD + LAKES
 WATER = LAKES + FLOWS
 
 
@@ -254,23 +255,31 @@ def _stub(name: str, description: str, claim_types: tuple, keys: tuple) -> ToolS
     return ToolSpec(name, description, func, claim_types=claim_types, stub=True)
 
 
+def compute_change_spec() -> ToolSpec:
+    """Internal fallback spec used only when the lake_audit plug-in is stubbed."""
+    return ToolSpec(
+        "compute_change",
+        "Measure open-water area and new built surface inside the site, before and after "
+        "(fallback when lake_audit is not installed).",
+        compute_change,
+        claim_types=(),
+    )
+
+
 def default_registry(*, plugins: bool = True) -> Registry:
     registry = Registry([
         ToolSpec("find_claim_sources", "Find and list the source notices behind the claim.", find_claim_sources),
         ToolSpec("get_geometry", "Locate the site and load its OpenStreetMap geometry. Needed before measuring.",
                  get_geometry),
         ToolSpec("fetch_imagery", "Fetch cloud-free Sentinel-2 composites from before and after the claim.",
-                 fetch_imagery),
+                 fetch_imagery, claim_types=IMAGERY),
         ToolSpec("road_corridor", "Measure how much of the road corridor shows new surface, and its gradient.",
                  road_corridor, claim_types=ROAD),
-        ToolSpec("compute_change",
-                 "Measure open-water area and new built surface inside the site, before and after "
-                 "(fallback when lake_audit does not provide water history).",
-                 compute_change, claim_types=WATER),
+        compute_change_spec(),
         _stub("lake_audit", "Lake water-spread history and encroachment inside the lake-level contour.",
               LAKES, ("change", "gate")),
         _stub("flow_check", "Whether a dam sits on a drainage line, or a drain runs downhill.", FLOWS, ("flow",)),
         _stub("terrain_profile", "Elevation, slope and profile from the free 30 m elevation model.",
-              WATER, ("terrain",)),
+              FLOWS, ("terrain",)),
     ])
     return registry.load_plugins() if plugins else registry
