@@ -51,7 +51,7 @@ function unpack(buffer) {
   return values;
 }
 
-const foreign = (key) => /^name[:_]/.test(key) && !/^name([:_](latin|nonlatin|en|int))$/.test(key);
+const foreign = (key) => /^name[:_]/.test(key) && !/^name([:_](latin|en|int))$/.test(key);
 
 export function slimTile(tile, layers) {
   const out = [];

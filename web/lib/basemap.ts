@@ -49,6 +49,12 @@ function repaint(layer: LayerSpecification): LayerSpecification {
   return layer;
 }
 
+/** Latin names only: other scripts are drawn on the main thread, mid-flight. */
+function latinOnly(layer: LayerSpecification): LayerSpecification {
+  if (layer.type !== "symbol" || !JSON.stringify(layer.layout?.["text-field"] ?? "").includes("name")) return layer;
+  return { ...layer, layout: { ...layer.layout, "text-field": ["coalesce", ["get", "name:latin"], ["get", "name_en"]] } };
+}
+
 const BUILDINGS: LayerSpecification = {
   id: "buildings-3d",
   type: "fill-extrusion",
@@ -89,7 +95,7 @@ export async function basemap({ globe = false, quiet = false, local = false } = 
       style = {
         ...style,
         sources: { openmaptiles },
-        layers: style.layers.filter((layer) => !("source" in layer) || layer.source === "openmaptiles"),
+        layers: style.layers.filter((layer) => !("source" in layer) || layer.source === "openmaptiles").map(latinOnly),
         glyphs: `${at}/fonts/{fontstack}/{range}.pbf`,
         sprite: `${at}/sprite/ofm`,
       };

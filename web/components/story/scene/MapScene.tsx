@@ -8,6 +8,7 @@ import { preloadStory } from "@/lib/preload";
 
 import { activeIndex, BEATS, range, smooth, story } from "../progress";
 import { cameraAt, CUT } from "./camera";
+import { holdLastFrame } from "./hold";
 import { approach, reducedMotion } from "./motion";
 import { addOverlays } from "./overlays";
 
@@ -15,6 +16,7 @@ import { addOverlays } from "./overlays";
 export default function MapScene({ visible }: { visible: boolean }) {
   const node = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
+  const hold = useRef<HTMLCanvasElement>(null);
   const live = useRef(visible);
   const [failed, setFailed] = useState(false);
 
@@ -53,6 +55,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
           pixelRatio: Math.min(window.devicePixelRatio, 1.5),
           maxTileCacheSize: 400,
         });
+        holdLastFrame(map, hold.current!);
         // not "load", which waits for every basemap tile: a slow tile server must not hold up the audit layers
         map.once("style.load", async () => {
           const update = await addOverlays(map!);
@@ -149,6 +152,7 @@ export default function MapScene({ visible }: { visible: boolean }) {
   return (
     <>
       <div ref={node} className="map-scene" />
+      <canvas ref={hold} className="map-hold" aria-hidden="true" />
       <div ref={veil} className="veil" />
     </>
   );

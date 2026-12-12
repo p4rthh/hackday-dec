@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Check from "@/components/Check";
 import HuntFeed from "@/components/HuntFeed";
 import { apiUrl, hasLiveApi } from "@/lib/api";
-import { EXAMPLE_NOTE, huntSteps, liveRows, watchRows, type WatchItem } from "@/lib/hunter";
+import { EXAMPLE, EXAMPLE_DATE, huntSteps, liveRows, watchRows, type WatchItem } from "@/lib/hunter";
 
 import type { Hunt } from "./useHunt";
 
@@ -75,7 +75,9 @@ export default function HuntPanel({ hunt, run, example, open }: Props) {
         )}
         {hunt.source === "example" && (
           <p className="notice" role="status">
-            Nothing was searched for {hunt.region}. {EXAMPLE_NOTE}
+            {hunt.region.toLowerCase() === EXAMPLE.region.toLowerCase()
+              ? `This is a replay of the scan recorded on ${EXAMPLE_DATE}.`
+              : `Nothing was searched for ${hunt.region}. This is the scan of ${EXAMPLE.region} recorded on ${EXAMPLE_DATE}.`}
           </p>
         )}
         {hunt.error && (
@@ -84,7 +86,7 @@ export default function HuntPanel({ hunt, run, example, open }: Props) {
               {hunt.error}
             </p>
             <button className="button button-line" type="button" onClick={() => example(hunt.region)}>
-              Show an example scan
+              Show the recorded scan of {EXAMPLE.region}
             </button>
           </>
         )}
@@ -102,7 +104,7 @@ export default function HuntPanel({ hunt, run, example, open }: Props) {
                   <span>{item.candidate.text}</span>
                   <small>
                     {item.candidate.type.replace("_", " ")}
-                    {item.verdict ? ` · ${item.verdict.value}` : ""} · Open audit
+                    {item.verdict ? ` · ${item.verdict.value} · Open audit` : " · Run audit"}
                   </small>
                 </button>
               </li>

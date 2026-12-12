@@ -62,11 +62,12 @@ export default function AuditDesk() {
     setPicked(null);
     setText(item.candidate.text);
     setTab("check");
-    // the example's claims are invented, so there is nothing to audit
-    if (hunt.source !== "service") return;
+    // a recorded scan's audits are also shipped as files, for when there is no service
+    const live = hunt.source === "service";
     if (item.dossier_id) {
-      const response = await fetch(apiUrl(`/dossier/${encodeURIComponent(item.dossier_id)}`)).catch(() => null);
-      if (response?.ok) return show(await response.json());
+      const id = encodeURIComponent(item.dossier_id);
+      const response = await fetch(live ? apiUrl(`/dossier/${id}`) : `/hunter/${id}.json`).catch(() => null);
+      if (response?.ok) return show(await response.json(), live ? "service" : "replay");
     }
     run({ text: item.candidate.text });
   };
@@ -113,10 +114,7 @@ export default function AuditDesk() {
               <button className="button" disabled={!text.trim() || running}>
                 {running ? "Auditing" : "Run audit"}
               </button>
-              {hunt.source === "example" && /Example district/.test(text) && (
-                <p className="notice">This claim is from the invented example scan. There is nothing real to audit.</p>
-              )}
-            </form>
+                </form>
 
             <section className="rail-part">
               <h2>Cached cases</h2>

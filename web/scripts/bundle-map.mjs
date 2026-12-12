@@ -64,7 +64,7 @@ for (const file of ["ofm.json", "ofm.png", "ofm@2x.json", "ofm@2x.png"])
 const fonts = [];
 for (const stack of ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"])
   // Latin, then the Devanagari and Kannada names the two cities carry
-  for (const range of ["0-255", "256-511", "2304-2559", "3072-3327", "3328-3583", "7680-7935", "8192-8447", "64256-64511", "65024-65279"]) {
+  for (const range of ["0-255", "256-511", "512-767", "768-1023", "7680-7935", "8192-8447"]) {
     const path = `fonts/${stack}/${range}.pbf`;
     if (await save(`${OFM}/fonts/${encodeURIComponent(stack)}/${range}.pbf`, join(out, path))) fonts.push(path);
   }
@@ -90,13 +90,52 @@ try {
     await page.close();
     console.log(`camera path at ${width}x${height}: read`);
   }
+  // then scroll the story for real: the globe and the flights ask for tiles the sums above miss
+  for (const [width, height] of [[1440, 900], [1536, 730], [390, 844]]) {
+    const context = await browser.newContext({ viewport: { width, height } });
+    // nothing is drawn, so the camera keeps up with the scroll as it would on a graphics card
+    await context.addInitScript(() => {
+      for (const name of ["drawArrays", "drawElements", "drawArraysInstanced", "drawElementsInstanced"])
+        WebGL2RenderingContext.prototype[name] = () => {};
+    });
+    context.on("request", (request) => {
+      const tile = request.url().match(/\/map\/v1\/tiles\/(\d+\/\d+\/\d+)\.pbf/);
+      if (tile) order.push(tile[1]);
+    });
+    const page = await context.newPage();
+    await page.goto(`http://localhost:${process.env.PORT ?? 3102}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(9000);
+    for (const seconds of [30, 12])
+      await page.evaluate(async (seconds) => {
+        const end = document.querySelector(".closing").offsetTop - innerHeight;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        await new Promise((done) => {
+          let start;
+          requestAnimationFrame(function step(now) {
+            start ??= now;
+            const p = Math.min(1, (now - start) / (seconds * 1000));
+            window.scrollTo({ top: end * p, behavior: "instant" });
+            if (p < 1) requestAnimationFrame(step);
+            else done();
+          });
+        });
+      }, seconds);
+    await context.close();
+    console.log(`scrolled the story at ${width}x${height}`);
+  }
 } finally {
   await browser.close();
 }
 // the whole world at the three lowest zooms, for the globe
 for (let z = 0; z <= 2; z++) for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) order.unshift(`${z}/${x}/${y}`);
-// the far side of the globe, which the camera maths above does not reach
-for (let x = 0; x < 8; x++) order.push(`3/${x}/1`);
+// how much of the globe is in view depends on the screen and the frame the flight is caught
+// on, so take the whole world to zoom 3 and the band over Asia at zoom 4
+for (let z = 0; z <= 3; z++)
+  for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) order.push(`${z}/${x}/${y}`);
+for (let x = 8; x <= 14; x++) for (let y = 4; y <= 7; y++) order.push(`4/${x}/${y}`);
+// keep what earlier runs found: a flight does not stop on the same frames twice
+const kept = await readFile(join(out, "manifest.json"), "utf8").then(JSON.parse, () => []);
+for (const path of kept) order.push(...(path.match(/\/tiles\/(\d+\/\d+\/\d+)\.pbf$/)?.slice(1) ?? []));
 const wanted = [...new Set(order)];
 console.log("tiles wanted:", wanted.length);
 let done = 0;

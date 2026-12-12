@@ -110,9 +110,9 @@ export function useAudit() {
   }, []);
 
   /** Shows an audit that has already been run, such as one from a scan's watchlist. */
-  const show = useCallback((dossier: Dossier) => {
+  const show = useCallback((dossier: Dossier, source: "service" | "replay" = "service") => {
     cancel.current();
-    setAudit({ ...IDLE, status: "done", source: "service", events: dossier.events, dossier });
+    setAudit({ ...IDLE, status: "done", source, events: dossier.events, dossier });
   }, []);
 
   useEffect(() => () => cancel.current(), []);

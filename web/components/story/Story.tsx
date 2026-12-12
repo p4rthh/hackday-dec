@@ -10,7 +10,7 @@ import Profile from "@/components/Profile";
 import { BUNDLE } from "@/lib/basemap";
 import { drain, lake, lakeFigures } from "@/lib/water";
 import { claim, dossier, downloadText, formatDate, gate, metric, result } from "@/lib/case";
-import { EXAMPLE, EXAMPLE_NOTE, watchRows } from "@/lib/hunter";
+import { EXAMPLE, EXAMPLE_NOTE, highlights } from "@/lib/hunter";
 
 import AuditLog from "./panels/AuditLog";
 import Count from "./panels/Count";
@@ -208,7 +208,7 @@ function Dossier() {
 
 /** The claims arrive one by one as you scroll: each is read, then kept or struck out. */
 function HuntScan() {
-  const rows = watchRows(EXAMPLE);
+  const rows = highlights(EXAMPLE);
   const shown = useStory(() => Math.floor(range(progressOf("hunt"), 0, 0.82) * (rows.length + 1) + 1e-6), 0);
   // the first few are already there when the beat arrives
   const count = Math.max(shown, 2);
