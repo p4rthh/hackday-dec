@@ -1,0 +1,17 @@
+{
+  "claim_id": "cand-sample-road",
+  "score": 1.0,
+  "checkable": true,
+  "type_supported": true,
+  "expected_width_ok": true,
+  "date_ok": true,
+  "osm_located": true,
+  "osm_geometry_type": "LineString",
+  "expected_width_m": 22.0,
+  "reasons": [
+    "Supported claim type: road",
+    "Expected width >= 20 m (highway)",
+    "Completion date is at least 60 days old and after 2017",
+    "Matched LineString in OpenStreetMap"
+  ]
+}

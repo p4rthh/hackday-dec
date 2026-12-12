@@ -1,0 +1,18 @@
+{
+  "id": "cand-sample-road",
+  "type": "road",
+  "text": "SAMPLE: 4.2 km highway road completed in Sample Village",
+  "place": "Sample Village",
+  "quantity": {
+    "value": 4.2,
+    "unit": "km"
+  },
+  "raw_quantity": "4.2 km",
+  "completion_date": "2026-03-31",
+  "raw_date": "March 2026",
+  "source": {
+    "title": "SAMPLE work notice (invented)",
+    "url": "https://example.org/sample-notice"
+  },
+  "snippet": "SAMPLE: 4.2 km highway road completed in Sample Village in March 2026."
+}

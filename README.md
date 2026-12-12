@@ -78,6 +78,20 @@ flowchart TD
 
 ---
 
+## Claim Hunter: code first, LLM last
+
+Claim Hunter ([`backend/hunter/`](backend/hunter/README.md)) discovers public-works claims across a district or region (`POST /hunter/scan`) while treating every external page as hostile data. Deterministic Python enforces every security, grounding, and checkability gate before and after a single narrow LLM extraction step:
+
+1. **Deterministic search & SSRF-guarded fetch (`fetch.py`, `search.py`)**: Queries only GDELT DOC 2.0 and Google News RSS (never fetches URLs emitted by an LLM). Enforces `https://` only, max `25` articles, `10 s` timeout, `200 KB` max page size, `text/html` content-type only, at most `2` redirects, DNS resolution IP checks blocking private/loopback/link-local/reserved IPs on every hop, no cookies, and fixed `User-Agent: GeoAudit-ClaimHunter`.
+2. **Deterministic HTML & Unicode sanitization (`clean.py`)**: Strips `<script>`, `<style>`, comments, and all attributes (`alt`, `title`, etc.), NFKC-normalizes Unicode, drops zero-width, bidi override, and tag characters, collapses whitespace, and caps at `8,000` chars.
+3. **Rule-based pre-filter (`prefilter.py`, `places.py`)**: Keeps only windows containing a work-type keyword, a quantity regex (`km`, `ha`, `acre`, `m`, `crore`, `lakh`), and an Indian place match. Everything else is dropped before Gemini sees it.
+4. **Narrow structured LLM extraction (`extract.py`)**: Uses `gemini-3.5-flash-lite` structured JSON output (`CandidateClaimList`, `temperature=0`) with **no tools, no function calling, and no browsing**. Article text is wrapped inside `<UNTRUSTED_ARTICLE_DATA>` tags with delimiters escaped/stripped.
+5. **Deterministic post-validation (`extract.py`)**: Rejects any claim whose quantity, place, or date does not appear verbatim (after normalization) in the source window, clamps `ClaimType` enums, drops URLs/markdown/HTML, rejects directive/injection strings, dedupes, and logs every failure as `rejected:<rule>`.
+6. **Code-only checkability scoring (`score.py`)**: Scores claim type support, expected width `>= 20 m` (highways/expressways/`>= 2` lanes and lakes, rejecting narrow/buried drains), completion date (`>= 60` days ago and after `2017`), and OpenStreetMap line/polygon match.
+7. **Isolated audit queue (`pipeline.py`)**: Sends the top `N` (default `3`) checkable claims to `backend/agent` using only the synthesized structured `Claim` and source citation URL — never raw article text.
+
+---
+
 ## Ganga Expressway result (`cases/roads/ganga-expressway-hardoi/`)
 
 All numbers below come directly from [`cases/roads/ganga-expressway-hardoi/result.json`](cases/roads/ganga-expressway-hardoi/result.json), [`claim.json`](cases/roads/ganga-expressway-hardoi/claim.json), [`recording.json`](cases/roads/ganga-expressway-hardoi/recording.json), and [`README.md`](cases/roads/ganga-expressway-hardoi/README.md). This audits a **5.0 km sample** (OSM way `1282502212`, km 5 to 10) near Hardoi, Uttar Pradesh, of the 594 km Meerut–Prayagraj expressway (December 2025 deadline; inaugurated 29 April 2026) and says nothing about the remaining 589 km.

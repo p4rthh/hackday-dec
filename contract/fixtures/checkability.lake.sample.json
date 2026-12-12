@@ -1,0 +1,17 @@
+{
+  "claim_id": "cand-sample-lake",
+  "score": 1.0,
+  "checkable": true,
+  "type_supported": true,
+  "expected_width_ok": true,
+  "date_ok": true,
+  "osm_located": true,
+  "osm_geometry_type": "Polygon",
+  "expected_width_m": 120.0,
+  "reasons": [
+    "Supported claim type: desilting",
+    "Expected lake width >= 20 m",
+    "Completion date is at least 60 days old and after 2017",
+    "Matched Polygon in OpenStreetMap"
+  ]
+}

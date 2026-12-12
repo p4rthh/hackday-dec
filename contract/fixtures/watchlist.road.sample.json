@@ -1,0 +1,85 @@
+{
+  "id": "hunt-sample-road",
+  "region": "Sample District",
+  "generated_at": "2026-12-12T08:00:00Z",
+  "articles_found": 2,
+  "articles_fetched": 2,
+  "windows_kept": 1,
+  "articles": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ],
+  "items": [
+    {
+      "candidate": {
+        "id": "cand-sample-road",
+        "type": "road",
+        "text": "SAMPLE: 4.2 km highway road completed in Sample Village",
+        "place": "Sample Village",
+        "quantity": {
+          "value": 4.2,
+          "unit": "km"
+        },
+        "raw_quantity": "4.2 km",
+        "completion_date": "2026-03-31",
+        "raw_date": "March 2026",
+        "source": {
+          "title": "SAMPLE work notice (invented)",
+          "url": "https://example.org/sample-notice"
+        },
+        "snippet": "SAMPLE: 4.2 km highway road completed in Sample Village in March 2026."
+      },
+      "checkability": {
+        "claim_id": "cand-sample-road",
+        "score": 1.0,
+        "checkable": true,
+        "type_supported": true,
+        "expected_width_ok": true,
+        "date_ok": true,
+        "osm_located": true,
+        "osm_geometry_type": "LineString",
+        "expected_width_m": 22.0,
+        "reasons": [
+          "Supported claim type: road",
+          "Expected width >= 20 m (highway)"
+        ]
+      },
+      "queued": true,
+      "claim_id": "sample-road",
+      "dossier_id": "sample-road-dossier",
+      "verdict": {
+        "claim_id": "sample-road",
+        "value": "Partly visible",
+        "confidence": 0.7,
+        "summary": "Satellite evidence shows new surface on 1.1 km of the claimed 4.2 km.",
+        "reasons": [
+          "Change detected on part of the corridor"
+        ]
+      },
+      "aoi_bbox": [
+        80.0,
+        27.0,
+        80.05,
+        27.05
+      ],
+      "audit_error": null
+    }
+  ],
+  "rejected": [],
+  "events": [
+    {
+      "run_id": "hunt-sample-road",
+      "seq": 1,
+      "timestamp": "2026-12-12T08:00:00Z",
+      "tool": "search",
+      "status": "ok",
+      "args": {
+        "region": "Sample District"
+      },
+      "summary": "Found 2 candidate articles",
+      "duration_ms": 120
+    }
+  ]
+}

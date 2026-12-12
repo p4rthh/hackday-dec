@@ -1,0 +1,18 @@
+{
+  "id": "cand-sample-lake",
+  "type": "desilting",
+  "text": "SAMPLE: desilting of 18 ha Sample Lake completed",
+  "place": "Sample Lake",
+  "quantity": {
+    "value": 18,
+    "unit": "ha"
+  },
+  "raw_quantity": "18 ha",
+  "completion_date": "2026-05-31",
+  "raw_date": "May 2026",
+  "source": {
+    "title": "SAMPLE work notice (invented)",
+    "url": "https://example.org/sample-notice"
+  },
+  "snippet": "SAMPLE: desilting of 18 ha Sample Lake completed in May 2026."
+}
