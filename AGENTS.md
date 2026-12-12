@@ -43,3 +43,4 @@ Fill this in at kickoff so every agent knows whose files are whose.
 | Deployment, demo-case tests, README water section | SCATTERSHOT711 | Dockerfile, .dockerignore, backend/tests/test_cases_*.py, README.md (water section only) |
 | Claim Hunter pipeline, API, demo recordings | p4rthh | backend/hunter/, cases/hunter/ |
 | Claim Hunter injection & adversarial tests | SCATTERSHOT711 | backend/tests/test_hunter_injection.py, cases/hunter/adversarial/ |
+| QA: e2e smoke tests and QA notes | SCATTERSHOT711 | e2e/, docs/QA.md, docs/QA/ |
