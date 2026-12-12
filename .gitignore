@@ -11,3 +11,5 @@ cache/
 .pytest_cache/
 .next/
 *.tsbuildinfo
+web/public/maplibre/
+web/next-env.d.ts

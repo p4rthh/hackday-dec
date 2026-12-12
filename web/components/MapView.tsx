@@ -1,14 +1,16 @@
 "use client";
 
-import maplibregl from "maplibre-gl";
+import { Map as MapLibreMap, setWorkerUrl } from "maplibre-gl";
 import { useEffect, useRef } from "react";
+
+setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 export default function MapView() {
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!container.current) return;
-    const map = new maplibregl.Map({
+    const map = new MapLibreMap({
       container: container.current,
       style: "https://demotiles.maplibre.org/style.json",
       center: [78.9, 22.5],

@@ -2,7 +2,10 @@
   "name": "geoaudit-web",
   "private": true,
   "scripts": {
+    "copy:maplibre": "node scripts/copy-maplibre.mjs",
+    "predev": "npm run copy:maplibre",
     "dev": "next dev",
+    "prebuild": "npm run copy:maplibre",
     "build": "next build",
     "start": "next start"
   },
