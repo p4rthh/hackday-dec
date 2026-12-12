@@ -1,0 +1,86 @@
+{
+  "id": "hunt-sample-lake",
+  "region": "Sample Lake Basin",
+  "generated_at": "2026-12-12T08:00:00Z",
+  "articles_found": 2,
+  "articles_fetched": 2,
+  "windows_kept": 1,
+  "articles": [
+    {
+      "title": "SAMPLE work notice (invented)",
+      "url": "https://example.org/sample-notice"
+    }
+  ],
+  "items": [
+    {
+      "candidate": {
+        "id": "cand-sample-lake",
+        "type": "desilting",
+        "text": "SAMPLE: desilting of 18 ha Sample Lake completed",
+        "place": "Sample Lake",
+        "quantity": {
+          "value": 18,
+          "unit": "ha"
+        },
+        "raw_quantity": "18 ha",
+        "completion_date": "2026-05-31",
+        "raw_date": "May 2026",
+        "source": {
+          "title": "SAMPLE work notice (invented)",
+          "url": "https://example.org/sample-notice"
+        },
+        "snippet": "SAMPLE: desilting of 18 ha Sample Lake completed in May 2026."
+      },
+      "checkability": {
+        "claim_id": "cand-sample-lake",
+        "score": 1.0,
+        "checkable": true,
+        "type_supported": true,
+        "expected_width_ok": true,
+        "date_ok": true,
+        "osm_located": true,
+        "osm_geometry_type": "Polygon",
+        "expected_width_m": 120.0,
+        "reasons": [
+          "Supported claim type: desilting",
+          "Expected lake width >= 20 m"
+        ]
+      },
+      "queued": true,
+      "claim_id": "sample-lake",
+      "dossier_id": "sample-lake-dossier",
+      "verdict": {
+        "claim_id": "sample-lake",
+        "value": "Partly visible",
+        "confidence": 0.45,
+        "summary": "Satellite evidence shows a small increase in water spread; it cannot show desilted depth.",
+        "reasons": [
+          "Water spread rose by 1.1 ha",
+          "Depth is not observable from space"
+        ]
+      },
+      "aoi_bbox": [
+        77.6,
+        12.9,
+        77.65,
+        12.95
+      ],
+      "audit_error": null
+    }
+  ],
+  "rejected": [],
+  "events": [
+    {
+      "run_id": "hunt-sample-lake",
+      "seq": 1,
+      "timestamp": "2026-12-12T08:00:00Z",
+      "tool": "search",
+      "status": "ok",
+      "args": {
+        "region": "Sample Lake Basin"
+      },
+      "summary": "Found 2 candidate articles",
+      "duration_ms": 120
+    }
+  ]
+}

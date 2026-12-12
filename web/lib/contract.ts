@@ -21,6 +21,19 @@ export interface AuditEvent {
   duration_ms: number | null;
 }
 
+export interface CandidateClaim {
+  id: string;
+  type: ClaimType;
+  text: string;
+  place: string;
+  quantity: Quantity | null;
+  raw_quantity: string | null;
+  completion_date: string | null;
+  raw_date: string | null;
+  source: Source;
+  snippet: string;
+}
+
 export interface ChangeResult {
   aoi_id: string;
   before: Scene;
@@ -32,6 +45,19 @@ export interface ChangeResult {
   gaps: Geometry[];
   water_area_series: TimePoint[];
   overlay_url: string | null;
+}
+
+export interface Checkability {
+  claim_id: string;
+  score: number;
+  checkable: boolean;
+  type_supported: boolean;
+  expected_width_ok: boolean;
+  date_ok: boolean;
+  osm_located: boolean;
+  osm_geometry_type: string | null;
+  expected_width_m: number | null;
+  reasons: string[];
 }
 
 export interface Claim {
@@ -108,6 +134,14 @@ export interface Quantity {
   unit: "km" | "ha" | "m";
 }
 
+export interface RejectedClaim {
+  rule: string;
+  detail: string;
+  text: string;
+  place: string;
+  source_url: string;
+}
+
 export interface Scene {
   date: string;
   collection: string;
@@ -148,3 +182,27 @@ export interface Verdict {
 }
 
 export type VerdictValue = "Verified" | "Partly visible" | "No evidence of change" | "Cannot tell from space";
+
+export interface Watchlist {
+  id: string;
+  region: string;
+  generated_at: string;
+  articles_found: number;
+  articles_fetched: number;
+  windows_kept: number;
+  articles: Source[];
+  items: WatchlistItem[];
+  rejected: RejectedClaim[];
+  events: AuditEvent[];
+}
+
+export interface WatchlistItem {
+  candidate: CandidateClaim;
+  checkability: Checkability;
+  queued: boolean;
+  claim_id: string | null;
+  dossier_id: string | null;
+  verdict: Verdict | null;
+  aoi_bbox: [number, number, number, number] | null;
+  audit_error: string | null;
+}

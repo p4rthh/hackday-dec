@@ -140,6 +140,97 @@
       "title": "AuditEvent",
       "type": "object"
     },
+    "CandidateClaim": {
+      "additionalProperties": false,
+      "description": "A public-works claim extracted from a news article and validated against its source text.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ClaimType"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "place": {
+          "title": "Place",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "raw_quantity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Quantity"
+        },
+        "completion_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion Date"
+        },
+        "raw_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Date"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "snippet": {
+          "default": "",
+          "title": "Snippet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text",
+        "place",
+        "quantity",
+        "raw_quantity",
+        "completion_date",
+        "raw_date",
+        "source",
+        "snippet"
+      ],
+      "title": "CandidateClaim",
+      "type": "object"
+    },
     "ChangeResult": {
       "additionalProperties": false,
       "properties": {
@@ -233,6 +324,88 @@
         "overlay_url"
       ],
       "title": "ChangeResult",
+      "type": "object"
+    },
+    "Checkability": {
+      "additionalProperties": false,
+      "description": "Deterministic rule-based assessment of whether a candidate claim can be audited from space.",
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "checkable": {
+          "title": "Checkable",
+          "type": "boolean"
+        },
+        "type_supported": {
+          "title": "Type Supported",
+          "type": "boolean"
+        },
+        "expected_width_ok": {
+          "title": "Expected Width Ok",
+          "type": "boolean"
+        },
+        "date_ok": {
+          "title": "Date Ok",
+          "type": "boolean"
+        },
+        "osm_located": {
+          "title": "Osm Located",
+          "type": "boolean"
+        },
+        "osm_geometry_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Osm Geometry Type"
+        },
+        "expected_width_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Width M"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "score",
+        "checkable",
+        "type_supported",
+        "expected_width_ok",
+        "date_ok",
+        "osm_located",
+        "osm_geometry_type",
+        "expected_width_m",
+        "reasons"
+      ],
+      "title": "Checkability",
       "type": "object"
     },
     "Claim": {
@@ -688,6 +861,44 @@
       "title": "Quantity",
       "type": "object"
     },
+    "RejectedClaim": {
+      "additionalProperties": false,
+      "description": "A candidate claim dropped by deterministic post-validation guards.",
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "place": {
+          "default": "",
+          "title": "Place",
+          "type": "string"
+        },
+        "source_url": {
+          "default": "",
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "detail",
+        "text",
+        "place",
+        "source_url"
+      ],
+      "title": "RejectedClaim",
+      "type": "object"
+    },
     "Scene": {
       "additionalProperties": false,
       "description": "One before or after satellite composite.",
@@ -914,6 +1125,190 @@
       ],
       "title": "VerdictValue",
       "type": "string"
+    },
+    "Watchlist": {
+      "additionalProperties": false,
+      "description": "Output of one Claim Hunter regional scan.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "articles_found": {
+          "default": 0,
+          "title": "Articles Found",
+          "type": "integer"
+        },
+        "articles_fetched": {
+          "default": 0,
+          "title": "Articles Fetched",
+          "type": "integer"
+        },
+        "windows_kept": {
+          "default": 0,
+          "title": "Windows Kept",
+          "type": "integer"
+        },
+        "articles": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Articles",
+          "type": "array"
+        },
+        "items": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/WatchlistItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "rejected": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RejectedClaim"
+          },
+          "title": "Rejected",
+          "type": "array"
+        },
+        "events": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AuditEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "region",
+        "generated_at",
+        "articles_found",
+        "articles_fetched",
+        "windows_kept",
+        "articles",
+        "items",
+        "rejected",
+        "events"
+      ],
+      "title": "Watchlist",
+      "type": "object"
+    },
+    "WatchlistItem": {
+      "additionalProperties": false,
+      "description": "One validated candidate claim paired with its checkability score and optional audit verdict.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateClaim"
+        },
+        "checkability": {
+          "$ref": "#/$defs/Checkability"
+        },
+        "queued": {
+          "default": false,
+          "title": "Queued",
+          "type": "boolean"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Id"
+        },
+        "dossier_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dossier Id"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "aoi_bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aoi Bbox"
+        },
+        "audit_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audit Error"
+        }
+      },
+      "required": [
+        "candidate",
+        "checkability",
+        "queued",
+        "claim_id",
+        "dossier_id",
+        "verdict",
+        "aoi_bbox",
+        "audit_error"
+      ],
+      "title": "WatchlistItem",
+      "type": "object"
     }
   },
   "title": "GeoAudit contract"

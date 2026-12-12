@@ -185,6 +185,74 @@ class Dossier(Model):
     events: list[AuditEvent] = []
 
 
+class CandidateClaim(Model):
+    """A public-works claim extracted from a news article and validated against its source text."""
+
+    id: str
+    type: ClaimType
+    text: str
+    place: str
+    quantity: Quantity | None = None
+    raw_quantity: str | None = None
+    completion_date: dt.date | None = None
+    raw_date: str | None = None
+    source: Source
+    snippet: str = ""
+
+
+class Checkability(Model):
+    """Deterministic rule-based assessment of whether a candidate claim can be audited from space."""
+
+    claim_id: str
+    score: float = Field(ge=0, le=1)
+    checkable: bool
+    type_supported: bool
+    expected_width_ok: bool
+    date_ok: bool
+    osm_located: bool
+    osm_geometry_type: str | None = None
+    expected_width_m: float | None = None
+    reasons: list[str] = []
+
+
+class WatchlistItem(Model):
+    """One validated candidate claim paired with its checkability score and optional audit verdict."""
+
+    candidate: CandidateClaim
+    checkability: Checkability
+    queued: bool = False
+    claim_id: str | None = None
+    dossier_id: str | None = None
+    verdict: Verdict | None = None
+    aoi_bbox: tuple[float, float, float, float] | None = None
+    audit_error: str | None = None
+
+
+class RejectedClaim(Model):
+    """A candidate claim dropped by deterministic post-validation guards."""
+
+    rule: str
+    detail: str
+    text: str = ""
+    place: str = ""
+    source_url: str = ""
+
+
+class Watchlist(Model):
+    """Output of one Claim Hunter regional scan."""
+
+    id: str
+    region: str
+    generated_at: dt.datetime
+    articles_found: int = 0
+    articles_fetched: int = 0
+    windows_kept: int = 0
+    articles: list[Source] = []
+    items: list[WatchlistItem] = []
+    rejected: list[RejectedClaim] = []
+    events: list[AuditEvent] = []
+
+
 MODELS: tuple[type[Model], ...] = (
     Claim,
     AOI,
@@ -195,4 +263,7 @@ MODELS: tuple[type[Model], ...] = (
     Verdict,
     AuditEvent,
     Dossier,
+    CandidateClaim,
+    Checkability,
+    Watchlist,
 )
