@@ -1,0 +1,57 @@
+.survey-shell {
+  min-height: 100vh;
+  background-color: #f3efe6;
+  background-image: url("/concepts/b/vellum-paper.png");
+  background-size: 512px 512px;
+  color: #17191c;
+}
+
+.survey-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.survey-stage-col {
+  position: sticky;
+  top: 56px;
+  height: 44vh;
+  border-bottom: 1px solid #d1c9ba;
+  background: #eae3d4;
+  z-index: 15;
+}
+
+.survey-editorial-col {
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 980px) {
+  .survey-grid {
+    grid-template-columns: minmax(420px, 44%) 1fr;
+  }
+
+  .survey-stage-col {
+    order: 2;
+    top: 56px;
+    height: calc(100vh - 56px);
+    border-bottom: none;
+    border-left: 1px solid #d1c9ba;
+  }
+
+  .survey-editorial-col {
+    order: 1;
+  }
+}
+
+.survey-stamp {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1.5px solid #c83228;
+  color: #c83228;
+  font-family: var(--font-martian), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-1.4deg);
+  background: rgba(250, 247, 240, 0.9);
+}
