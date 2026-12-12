@@ -1,10 +1,10 @@
 "use client";
 
-// One audit at a time: streamed from the service, or replayed from the cached recording
-// when the service is not configured or unreachable. Starting a new one cancels the last.
+// One audit at a time. A recorded case replays from the cached recording unless a live run is
+// asked for; everything else is streamed from the service. Starting a new one cancels the last.
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { apiUrl, hasLiveApi } from "@/lib/api";
+import { apiUrl, checkService, hasLiveApi } from "@/lib/api";
 import { findStaticCase, loadStaticRecording } from "@/lib/cases";
 import type { AuditEvent, Dossier } from "@/lib/contract";
 
@@ -17,15 +17,17 @@ export interface Audit {
   events: AuditEvent[];
   dossier: Dossier | null;
   error: string | null;
+  /** why a replay is showing when something else was asked for */
+  note: string | null;
 }
 
-const IDLE: Audit = { status: "idle", source: null, events: [], dossier: null, error: null };
+const IDLE: Audit = { status: "idle", source: null, events: [], dossier: null, error: null, note: null };
 
 export function useAudit() {
   const [audit, setAudit] = useState<Audit>(IDLE);
   const cancel = useRef<() => void>(() => {});
 
-  const replay = useCallback((slug: string) => {
+  const replay = useCallback((slug: string, note: string | null = null) => {
     const controller = new AbortController();
     const timers: number[] = [];
     let cancelled = false;
@@ -35,7 +37,7 @@ export function useAudit() {
       timers.forEach(clearTimeout);
     };
 
-    setAudit({ ...IDLE, status: "running", source: "replay" });
+    setAudit({ ...IDLE, status: "running", source: "replay", note });
 
     loadStaticRecording(slug, controller.signal)
       .then((recording) => {
@@ -57,49 +59,60 @@ export function useAudit() {
   }, []);
 
   const run = useCallback(
-    (query: Query) => {
+    (query: Query, { live = false } = {}) => {
       cancel.current();
       const cached = findStaticCase(query);
 
+      if (cached && !live) return replay(cached.slug);
       if (!hasLiveApi) {
-        if (cached) return replay(cached.slug);
         setAudit({
           ...IDLE,
           status: "failed",
-          error:
-            "Static demo mode only replays the cached cases. Pick a cached case on the left, or set NEXT_PUBLIC_GEOAUDIT_API to audit live claims.",
+          error: "Static demo mode only replays the cached cases. Pick a cached case below.",
         });
         return;
       }
 
-      const params = new URLSearchParams("case" in query && cached ? { case: cached.slug } : query);
-      const stream = new EventSource(apiUrl(`/agent/audit/stream?${params}`));
-      let received = 0;
-      cancel.current = () => stream.close();
+      let stream: EventSource | null = null;
+      let cancelled = false;
+      cancel.current = () => {
+        cancelled = true;
+        stream?.close();
+      };
       setAudit({ ...IDLE, status: "running", source: "service" });
       const fail = (error: string) => {
-        stream.close();
+        stream?.close();
         setAudit((a) => ({ ...a, status: "failed", error }));
       };
-      stream.addEventListener("audit", (message) => {
-        received++;
-        const event = JSON.parse((message as MessageEvent).data) as AuditEvent;
-        setAudit((a) => ({ ...a, events: [...a.events, event] }));
+      const unanswered = "The audit service did not answer, so this is the recorded audit of this case.";
+
+      checkService().then(({ up }) => {
+        if (cancelled) return;
+        if (!up) {
+          if (cached) return replay(cached.slug, unanswered);
+          return fail("The audit service is asleep or unreachable. Try again in a minute, or pick a cached case.");
+        }
+        const params = new URLSearchParams("case" in query && cached ? { case: cached.slug } : query);
+        stream = new EventSource(apiUrl(`/agent/audit/stream?${params}`));
+        let received = 0;
+        stream.addEventListener("audit", (message) => {
+          received++;
+          const event = JSON.parse((message as MessageEvent).data) as AuditEvent;
+          setAudit((a) => ({ ...a, events: [...a.events, event] }));
+        });
+        stream.addEventListener("dossier", (message) => {
+          stream?.close();
+          const dossier = JSON.parse((message as MessageEvent).data) as Dossier;
+          setAudit((a) => ({ ...a, status: "done", dossier }));
+        });
+        stream.addEventListener("failed", (message) => fail(JSON.parse((message as MessageEvent).data).message));
+        stream.onerror = () => {
+          if (received) return fail("The connection to the audit service dropped. Run the audit again.");
+          stream?.close();
+          if (cached) return replay(cached.slug, unanswered);
+          fail("The audit service did not take this claim. It may be in demo mode, which only audits recorded cases.");
+        };
       });
-      stream.addEventListener("dossier", (message) => {
-        stream.close();
-        const dossier = JSON.parse((message as MessageEvent).data) as Dossier;
-        setAudit((a) => ({ ...a, status: "done", dossier }));
-      });
-      stream.addEventListener("failed", (message) => fail(JSON.parse((message as MessageEvent).data).message));
-      stream.onerror = () => {
-        if (received) return fail("The connection to the audit service dropped. Run the audit again.");
-        stream.close();
-        if (cached) return replay(cached.slug);
-        fail(
-          "The audit service did not take this claim. It may not be running, or it is in demo mode, which only audits the recorded cases.",
-        );
-      };
     },
     [replay],
   );
