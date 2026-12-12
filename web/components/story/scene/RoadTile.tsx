@@ -9,7 +9,7 @@ import centreline from "@/data/ganga/centreline.json";
 import demJson from "@/data/ganga/dem.json";
 import { dossier, result, toolCalls } from "@/lib/case";
 
-import { auditRows, progressOf, range, smooth, story, wipePosition, beatIndex } from "../progress";
+import { activeIndex, auditRows, beatIndex, progressOf, range, smooth, story, wipePosition } from "../progress";
 import { approach, reducedMotion } from "./motion";
 import { buildBlock, wallMaterial, type Dem } from "./terrain";
 
@@ -150,7 +150,8 @@ export default function RoadTile() {
     // the block leaves before the dossier sheets arrive, so the two never share the frame
     const inRoad = story.index >= beatIndex("claim") && story.index <= beatIndex("verdict");
     const leaving = story.index === beatIndex("verdict") ? smooth(range(story.h, 0, 0.45)) : 0;
-    const show = story.index > beatIndex("claim") ? 1 : smooth(range(claimQ, 0.2, 0.75));
+    const rising = still ? Number(activeIndex() >= beatIndex("claim")) : smooth(range(claimQ, 0.2, 0.75));
+    const show = story.index > beatIndex("claim") ? 1 : rising;
     s.show = approach(s.show, inRoad ? show * (1 - leaving) : 0, delta, 9);
 
     const done = auditRows(rows.length);

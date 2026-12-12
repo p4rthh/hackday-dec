@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 import { result } from "@/lib/case";
 
-import { progressOf, range, smooth, story } from "../progress";
+import { activeIndex, progressOf, range, smooth, story } from "../progress";
 import { approach, reducedMotion } from "./motion";
 
 const rad = THREE.MathUtils.degToRad;
@@ -68,8 +68,10 @@ export default function Globe() {
     const arrive = 1 - Math.pow(1 - entrance.current, 3);
     const hero = smooth(range(progressOf("hero"), 0.05, 1));
     const claim = smooth(range(progressOf("claim"), 0, 0.3));
-    s.zoom = approach(s.zoom, hero * 0.75 + claim * 0.25, delta, 5);
-    const show = story.index === 0 ? 1 : story.index === 1 ? 1 - smooth(range(progressOf("claim"), 0.12, 0.34)) : 0;
+    const still = reducedMotion();
+    s.zoom = approach(s.zoom, still ? 0 : hero * 0.75 + claim * 0.25, delta, 5);
+    const leaving = story.index === 1 ? smooth(range(progressOf("claim"), 0.12, 0.34)) : story.index > 1 ? 1 : 0;
+    const show = still ? Number(activeIndex() === 0) : 1 - leaving;
     s.show = approach(s.show, show, delta, 10);
     material.uniforms.uOpacity.value = s.show;
     if (!group.current) return;

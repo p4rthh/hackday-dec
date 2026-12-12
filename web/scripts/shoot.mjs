@@ -5,6 +5,7 @@
 //
 // SHOOT_URL (default http://localhost:3102), SHOOT_OUT (default /tmp/claude-shots),
 // SHOOT_ONLY=desktop|phone, SHOOT_BEATS=hero,claim to limit the run.
+// SHOOT_CLICK="Run audit" presses that button on an unpinned page and shoots again.
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 
@@ -45,7 +46,15 @@ try {
     const height = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
 
     if (!beats.length) {
-      await shoot("top", 0, 1000);
+      await shoot("top", 0, 9000);
+      const press = process.env.SHOOT_CLICK;
+      if (press) {
+        await page.getByRole("button", { name: press }).first().click();
+        await page.waitForTimeout(3500);
+        await page.screenshot({ path: `${out}/${name}-running.png` });
+        await page.waitForTimeout(16000);
+        await page.screenshot({ path: `${out}/${name}-after.png`, fullPage: name === "phone" });
+      }
     } else {
       for (const { beat, top, pinned } of beats) {
         if (beatFilter && !beatFilter.includes(beat)) continue;

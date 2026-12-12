@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { activeIndex, BEATS, smooth, story, useStory, type Beat } from "../progress";
 import Globe from "./Globe";
 import LakeTile from "./LakeTile";
-import { approach } from "./motion";
+import { approach, reducedMotion } from "./motion";
 import RoadTile from "./RoadTile";
 
 interface Shot {
@@ -51,7 +51,8 @@ function Rig() {
     const beat = BEATS[story.index];
     const next = BEATS[story.index + 1] ?? beat;
     const own = mix(SHOTS[beat][0], SHOTS[beat][1], smooth(story.q));
-    const goal = mix(own, SHOTS[next][0], smooth(story.h));
+    // reduced motion: one fixed shot per beat, no travel tied to the scroll
+    const goal = reducedMotion() ? SHOTS[BEATS[activeIndex()]][1] : mix(own, SHOTS[next][0], smooth(story.h));
     const c = current.current;
     const eased: Shot = {
       azimuth: approach(c.azimuth, goal.azimuth, delta),

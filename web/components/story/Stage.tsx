@@ -2,16 +2,31 @@
 
 // The framed stage: one visual subject at a time, with its caption on solid ink beneath.
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 
 import lakeDem from "@/data/bellandur/dem.json";
 import lake from "@/data/bellandur/layers.json";
 import { formatDate, result } from "@/lib/case";
 
 import { DossierSheets, DrainSketch } from "./panels/StageSheets";
-import { activeIndex, BEATS, emit, story, useStory, wipePosition, type Beat } from "./progress";
+import { activeIndex, BEATS, emit, progressOf, story, useStory, wipePosition, type Beat } from "./progress";
 
 const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
+
+/** Without WebGL the story still reads; only the model is missing. */
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p className="no-scene">This browser could not start the 3D view.</p>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 const ROAD_HEIGHTS = "Copernicus GLO-30 surface, smoothed, heights ×7";
 
@@ -87,7 +102,11 @@ function Caption({ beat }: { beat: Beat }) {
 }
 
 export default function Stage() {
-  const beat = useStory(() => BEATS[activeIndex()], "hero");
+  // the caption follows what is on screen: the globe stays until the claim beat is under way
+  const beat = useStory(() => {
+    const active = BEATS[activeIndex()];
+    return active === "claim" && progressOf("claim") < 0.22 ? "hero" : active;
+  }, "hero");
   const frame = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   useEffect(() => {
@@ -100,7 +119,9 @@ export default function Stage() {
     <div className="stage">
       <div className="frame" ref={frame}>
         <div className="canvas" data-hidden={beat === "drain"}>
-          <Scene visible={visible} />
+          <SceneBoundary>
+            <Scene visible={visible} />
+          </SceneBoundary>
         </div>
         <DossierSheets active={beat === "dossier"} />
         <DrainSketch active={beat === "drain"} />
