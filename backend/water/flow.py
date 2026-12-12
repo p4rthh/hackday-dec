@@ -33,11 +33,12 @@ def audit_drain(line, *, out_dir, aoi_id="drain", url_prefix=None, buried=False)
     # One metre is a display threshold, not a measurement uncertainty estimate.
     rises = np.diff(elevation) > 1.0
     uphill_length = float(np.diff(distance)[rises].sum())
-    resolvable = length >= 300 and not buried
+    resolvable = length >= 300 and buried is False
     profile = [ProfilePoint(distance_m=round(float(d), 2), elevation_m=round(float(z), 2)) for d, z in zip(distance, elevation)]
     flow = FlowResult(aoi_id=aoi_id, runs_downhill=bool(not rises.any()) if resolvable else None,
                       uphill_length_m=uphill_length if resolvable else None, profile=profile)
-    detail = ("A surface elevation model cannot reveal the elevation of a buried drain." if buried else
+    detail = ("Burial status is unknown; surface elevation does not establish the drain bed elevation." if buried is None else
+              "A surface elevation model cannot reveal the elevation of a buried drain." if buried else
               "The 30 m elevation model is too coarse for a drain shorter than 300 m." if length < 300 else
               "Coordinates define assumed flow direction. DEM elevations can be influenced by buildings, vegetation and noise; outlet connectivity is not assessed.")
     gate = GateResult(passed=resolvable, max_verdict=VerdictValue.PARTLY_VISIBLE if resolvable else VerdictValue.CANNOT_TELL,
