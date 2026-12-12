@@ -88,7 +88,7 @@ export default function HuntPanel({ hunt, run, example, open, live }: Props) {
         {hunt.source === "example" && (
           <p className="notice" role="status">
             {hunt.region.toLowerCase() === EXAMPLE.region.toLowerCase()
-              ? `This is a replay of the scan recorded on ${EXAMPLE_DATE}.`
+              ? `${hunt.note ? `${hunt.note} ` : ""}This is a replay of the scan recorded on ${EXAMPLE_DATE}.`
               : `Nothing was searched for ${hunt.region}. This is the scan of ${EXAMPLE.region} recorded on ${EXAMPLE_DATE}.`}
           </p>
         )}
