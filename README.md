@@ -40,7 +40,7 @@ flowchart TD
     Agent["Function-Calling Auditor Loop + Deterministic Plan Fallback"]
     OSM["Geometry Lookup (Nominatim + Overpass / OpenStreetMap)"]
     STAC["Raster & Terrain Fetch (Microsoft Planetary Computer STAC)"]
-    Engine["Deterministic Change & Hydrology Engine (NumPy, Rasterio, pysheds)"]
+    Engine["Deterministic Change & Terrain Engine (NumPy, Rasterio, Shapely)"]
     Gate["Honesty Gate & Verdict Code (Code Decides Verdict)"]
     Vision["Multimodal Reading & Prose Draft (Gemini)"]
     NumCheck["Numbers Check & Anti-Accusation Filter (Regex + Tool Whitelist)"]
@@ -93,8 +93,8 @@ Live mode is controlled in [`backend/core/quota.py`](backend/core/quota.py), [`b
   - Measures `100 m` corridor segments (`±15 m` half-width) using four pixel criteria (`ΔNDBI >= 0.10`, `ΔNDVI <= -0.15`, `after NDVI <= 0.25`, `after brightness >= 0.07`).
   - Only reports a gap (`unchanged`) when vegetation was growing both before and after (`NDVI >= 0.35` on `>= 50%` of clear pixels); already-bare ground is marked `inconclusive`, never "not built".
   - Runs the identical test on control strips `250 m` either side of the road: if `> 25%` of control segments pass, a seasonal mismatch is flagged (`reliable = False`) and the verdict is capped at `Cannot tell from space`. Over `50%` inconclusive/unobserved length also caps at `Cannot tell from space`.
-- **Verdict logic ([`backend/agent/verdict.py`](backend/agent/verdict.py)):** `decide()` assigns `Verified`, `Partly visible`, `No evidence of change`, or `Cannot tell from space` with confidence (`0.1`–`0.85`) purely from `ChangeResult`, `FlowResult`, and `GateResult`. Road claims covering `< 1/1.2` of claimed length are capped at `Partly visible`, and lake restorations require `> 2` dates in `water_area_series` to reach `Verified`.
-- **Numbers check & anti-accusation filter ([`backend/agent/numbers.py`](backend/agent/numbers.py)):** `check_narrative()` parses Gemini's narrative and visual descriptions sentence by sentence. Every number, spelled-out quantity, and calendar date must match a real tool output, claim fact, gate value, or verdict figure (bulk arrays and IDs excluded via `SKIP_KEYS`). Any sentence with an ungrounded number or accusatory wording (`fraud`, `scam`, `corrupt`, `never built`, etc.) is dropped and logged in `check_numbers` (`args.flags`). Findings always say *"satellite evidence shows"* or *"satellite evidence does not show"*, never accusing individuals.
+- **Verdict logic ([`backend/agent/verdict.py`](backend/agent/verdict.py)):** `decide()` assigns `Verified`, `Partly visible`, `No evidence of change`, or `Cannot tell from space` with confidence (`0.1`–`0.85`) purely from `ChangeResult`, `FlowResult`, and `GateResult`. Road claims covering `< 1/1.2` of claimed length are capped at `Partly visible`, lake restorations require `> 2` dates in `water_area_series` to reach `Verified`, and check-dam claims (no measurement tools yet) or buried drains (`30 m` DEM limit) return `Cannot tell from space`.
+- **Numbers check & anti-accusation filter ([`backend/agent/numbers.py`](backend/agent/numbers.py)):** `check_narrative()` parses Gemini's narrative and visual descriptions sentence by sentence. Every number, spelled-out quantity before a unit, and calendar date must match a real tool output, claim fact, gate value, or verdict figure (bulk arrays and IDs excluded via `SKIP_KEYS`). Any sentence with an ungrounded number or accusatory wording (`fraud`, `scam`, `corrupt`, `never built`, etc.) is dropped and logged in `check_numbers` (`args.flags`). Findings always say *"satellite evidence shows"* or *"satellite evidence does not show"*, never accusing individuals.
 
 ---
 
