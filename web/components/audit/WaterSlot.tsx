@@ -7,6 +7,7 @@ import { useState } from "react";
 import Check from "@/components/Check";
 import Profile from "@/components/Profile";
 import drainLine from "@/data/water/c103-line.json";
+import { apiUrl, hasLiveApi } from "@/lib/api";
 import { formatDate } from "@/lib/case";
 import { drain, lake, lakeFigures, type DrainResult, type LakeResult } from "@/lib/water";
 
@@ -17,9 +18,13 @@ function useRun<T>(initial: T, path: string, body: () => unknown) {
   const [result, setResult] = useState(initial);
   const [state, setState] = useState<Run>("cached");
   const run = async () => {
+    if (!hasLiveApi) {
+      setState("failed");
+      return;
+    }
     setState("running");
     try {
-      const response = await fetch(`/api${path}`, {
+      const response = await fetch(apiUrl(path), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body()),
@@ -80,7 +85,7 @@ function Lake() {
   const built = metric("new_built_up_proxy") ?? lakeFigures.builtProxy;
   const fresh = state === "fresh";
   const scene = "/data/bellandur/after.png";
-  const overlay = fresh ? `/api${result.change.overlay_url}` : "/data/bellandur/overlay.png";
+  const overlay = fresh ? apiUrl(result.change.overlay_url) : "/data/bellandur/overlay.png";
 
   return (
     <>
